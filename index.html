@@ -15395,7 +15395,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 487;
+const APP_BUILD = 488;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -28408,11 +28408,11 @@ function rtpCompte(user, udoc){
   }
   const c = rtpLireCache(), loc = (c && c.uid === user.uid && c.doc) || null;
   const d = JSON.parse(JSON.stringify(r));
-  /* une progression locale plus avancée (écriture pas encore arrivée au cloud) l'emporte, et repart */
-  if(loc && (loc.faites || 0) > (d.faites || 0)){
-    d.faites = loc.faites; d.journal = Object.assign({}, d.journal || {}, loc.journal || {});
-    setTimeout(() => { if(RTP && RTP.mode === 'eleve') rtpPousser({faites:d.faites, journal:d.journal}); }, 0);
-  }
+  /* une étape finie en local mais pas encore arrivée au cloud (hors ligne) est gardée, et repart */
+  const lj = (loc && loc.journal) || {}, cj = d.journal = d.journal || {}, manque = {};
+  for(const k in lj){ if(lj[k] && lj[k].fin && !(cj[k] && cj[k].fin)){ cj[k] = lj[k]; manque[k] = lj[k]; } }
+  d.faites = Object.keys(cj).filter(k => cj[k] && cj[k].fin).length;
+  if(Object.keys(manque).length) setTimeout(() => { if(RTP && RTP.mode === 'eleve') rtpPousser({faites:d.faites, journal:manque}); }, 0);
   if(RTP && RTP.mode === 'eleve' && RTP.uid === user.uid){
     RTP.doc = Object.assign(RTP.doc, d); rtpEcrireCache();
     if(RTP.ecran === 'accueil' && !RTP.sortie) rtpRendre();
@@ -28449,7 +28449,7 @@ function rtpOuvrir(o){
   }
   RTP = {mode:o.mode, uid:o.uid || null, doc:o.doc || {}, vue:o.vue || 'eleve', ecran:'accueil', e:0, i:0, file:[], revele:false,
          rep:null, erreurs:{}, premier:{}, nbJuste:0, revoir:null, cartes:[], rappel:[], reprise:o.reprise || null,
-         continuer:false, sortie:false, derniereVue:o.derniereVue || null};
+         sortie:false, derniereVue:o.derniereVue || null};
   app.hidden = false;
   document.body.classList.add('rtp-on');
   try{ aurHistPush({rtp:1}); }catch(e){}
@@ -28506,54 +28506,53 @@ function rtpVueEleve(){
     default: return rtpAccueil();
   }
 }
-function rtpFaites(){ return Math.min(RTP.doc.faites || 0, RTP_TOTAL); }
-function rtpFiniAuj(){
-  if(RTP.continuer) return false;
-  const t = new Date().toDateString(), j = RTP.doc.journal || {};
-  return Object.keys(j).some(k => j[k] && j[k].fin && new Date(j[k].fin).toDateString() === t);
-}
+/* Parcours LIBRE (30/11, demande d'Arthur) : chaque matière avance de son côté, l'élève choisit laquelle elle fait ;
+   dans une matière, l'ordre conseillé est proposé, mais toute étape reste ouvrable depuis la liste. */
+function rtpFaitesSet(){ const j = RTP.doc.journal || {}; return new Set(Object.keys(j).filter(k => j[k] && j[k].fin).map(Number)); }
+function rtpFaites(){ return rtpFaitesSet().size; }
+function rtpBlocs(){ let k = 0; return RTP_CHEMIN.map(b => { const d = k; k += b.titres.length; return {m:b.m, c:b.c, titres:b.titres, debut:d, fin:k}; }); }
+function rtpBlocDe(n){ return rtpBlocs().find(b => n >= b.debut && n < b.fin) || null; }
+function rtpProchaine(b, faites){ for(let n = b.debut; n < Math.min(b.fin, RTP_ETAPES.length); n++) if(!faites.has(n)) return n; return -1; }
+function rtpNbAuj(){ const t = new Date().toDateString(), j = RTP.doc.journal || {}; return Object.keys(j).filter(k => j[k] && j[k].fin && new Date(j[k].fin).toDateString() === t).length; }
+const RTP_MAT_MIN = {SI:'SI', Physique:'physique', Maths:'maths'};
 /* Cartes des étapes déjà faites que la révision donne à revoir aujourd'hui (8 au plus). */
 function rtpDues(){
   if(RTP.mode !== 'eleve' || typeof SRS === 'undefined') return [];
   let dues; try{ dues = new Set(SRS.due().map(x => x.h)); }catch(e){ return []; }
   const out = [];
-  for(let n = 0; n < Math.min(rtpFaites(), RTP_ETAPES.length); n++) rtpCartes(n).forEach(c => { if(dues.has(qHash(c.q))) out.push(c); });
+  [...rtpFaitesSet()].sort((a, b) => a - b).forEach(n => { if(n < RTP_ETAPES.length) rtpCartes(n).forEach(c => { if(dues.has(qHash(c.q))) out.push(c); }); });
   return out.slice(0, 8);
 }
 
 function rtpAccueil(){
-  const f = rtpFaites(), date = new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  const faites = rtpFaitesSet(), f = faites.size, date = new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
   const prenom = RTP.doc.prenom ? ' ' + rtpEsc(RTP.doc.prenom) : '';
-  const fini = rtpFiniAuj();
-  const sub = fini ? "Tu as bien travaillé aujourd'hui. Reviens demain pour la suite !" : "Une étape par jour, environ 10 minutes. Petit à petit, tout va s'éclairer.";
-  let carte;
-  if(f >= RTP_ETAPES.length){
-    carte = `<section class="rtp-today"><div class="rtp-fait">${rtpIc('coeur')}</div><h2>Tout est rattrapé !</h2>
-      <p>SI, physique et maths : tu as fait les ${RTP_TOTAL} étapes. Les cartes continueront de revenir de temps en temps, pour que tout reste en tête.</p></section>`;
-  } else if(fini){
-    carte = `<section class="rtp-today"><div class="rtp-fait">${rtpIc('coeur')}</div><h2>C'est fait pour aujourd'hui !</h2>
-      <p>Demain : <b>${rtpTitre(f)}</b></p><button type="button" class="rtp-btn soft" data-a="continuer">J'ai envie de continuer</button></section>`;
-  } else {
-    const X = RTP_ETAPES[f], dues = rtpDues().length;
-    carte = `<section class="rtp-today" aria-labelledby="rtpAuj"><span class="rtp-tag">${X.tag}</span><h2 id="rtpAuj">${X.titre}</h2>
-      <p class="rtp-objectif"><b>Objectif :</b> ${X.objectif}</p>
-      <ol class="rtp-trio">${dues ? `<li><span class="n">0</span>Rappel : ${dues} carte${dues > 1 ? 's' : ''} d'avant</li>` : ''}
-        <li><span class="n">1</span>Comprendre, écran par écran</li><li><span class="n">2</span>Retenir l'essentiel</li><li><span class="n">3</span>Vérifier que c'est acquis</li></ol>
-      <p class="rtp-duree">Environ 10 minutes</p>
-      <button type="button" class="rtp-btn main" data-a="commencer">${RTP.reprise ? 'Reprendre où j\'en étais' : 'Commencer'} ${rtpIc('fl')}</button></section>`;
-  }
+  const auj = rtpNbAuj(), dues = rtpDues().length, blocs = rtpBlocs();
+  const sub = f >= RTP_ETAPES.length ? 'Tout est rattrapé : bravo !'
+    : auj ? `Bravo, ${auj} étape${auj > 1 ? 's' : ''} aujourd'hui. Tu peux t'arrêter là, ou en faire une autre.`
+    : 'Une étape, environ 10 minutes. Choisis la matière qui te tente.';
+  const cartes = blocs.map(b => {
+    const nb = b.fin - b.debut, faitesB = [...faites].filter(n => n >= b.debut && n < b.fin).length, n = rtpProchaine(b, faites);
+    if(n < 0) return `<section class="rtp-mat ${b.c} fini"><div class="rtp-mat-h"><span class="rtp-tag">${b.m}</span><span class="rtp-mat-n">${nb} / ${nb}</span></div>
+      <p class="rtp-mat-t">${rtpIc('ok')} Tout est fait en ${RTP_MAT_MIN[b.m] || b.m} !</p></section>`;
+    const X = RTP_ETAPES[n], reprise = !!(RTP.reprise && RTP.reprise.e === n);
+    return `<section class="rtp-mat ${b.c}"><div class="rtp-mat-h"><span class="rtp-tag">${X.tag}</span><span class="rtp-mat-n">${faitesB} / ${nb}</span></div>
+      <h2>${X.titre}</h2>
+      <button type="button" class="rtp-btn main" data-a="commencer" data-n="${n}">${reprise ? 'Reprendre où j\'en étais' : 'Commencer'} ${rtpIc('fl')}</button></section>`;
+  }).join('');
   let k = 0;
   const lignes = RTP_CHEMIN.map(b => `<div class="rtp-ligne ${b.c}"><span class="lab">${b.m}</span><span class="rtp-points">${
-    b.titres.map(() => { const n = k++; return `<span class="pt ${n < f ? 'fait' : n === f ? 'cours' : ''}"></span>`; }).join('')}</span></div>`).join('');
+    b.titres.map(() => { const n = k++; return `<span class="pt ${faites.has(n) ? 'fait' : ''}"></span>`; }).join('')}</span></div>`).join('');
   k = 0;
   const liste = RTP_CHEMIN.map(b => `<li class="mat">${b.m}</li>` + b.titres.map(t => { const n = k++;
-    return `<li class="${n === f ? 'cours' : ''}">${t}${n < f ? ' — fait' : ''}</li>`; }).join('')).join('');
+    return `<li>${n < RTP_ETAPES.length ? `<button type="button" data-a="commencer" data-n="${n}">${t}</button>` : t}${faites.has(n) ? ' — fait' : ''}</li>`; }).join('')).join('');
   return `<header class="rtp-hello"><p class="date">${date}</p><h1>Bonjour${prenom}</h1><p class="sub">${sub}</p></header>
     ${RTP.doc.mot ? `<div class="rtp-mot"><span>Un mot d'Arthur</span>${rtpEsc(RTP.doc.mot)}</div>` : ''}
-    ${carte}
+    ${dues ? `<p class="rtp-note">Avant ta prochaine étape, un petit rappel : ${dues} carte${dues > 1 ? 's' : ''} d'avant, 1 minute.</p>` : ''}
+    <div class="rtp-mats">${cartes}</div>
     <section class="rtp-chemin" aria-label="Ton chemin"><h3>Ton chemin</h3>${lignes}
-      <p class="compte">${f ? `${f} étape${f > 1 ? 's' : ''} faite${f > 1 ? 's' : ''} sur ${RTP_TOTAL}` : `Étape 1 sur ${RTP_TOTAL}`}</p>
-      <details><summary>Voir toutes les étapes</summary><ol>${liste}</ol></details></section>
+      <p class="compte">${f} étape${f > 1 ? 's' : ''} faite${f > 1 ? 's' : ''} sur ${RTP_TOTAL}</p>
+      <details><summary>Choisir une autre étape</summary><p class="rtp-choisir">Tu peux ouvrir n'importe quelle étape, dans l'ordre que tu veux :</p><ol>${liste}</ol></details></section>
     ${RTP.mode === 'eleve' ? `<button type="button" class="rtp-lien rtp-site" data-a="sortir">Aller sur le site complet</button>` : ''}`;
 }
 
@@ -28577,7 +28576,8 @@ function rtpEcranLecon(){
       <div class="rtp-actions"><button type="button" class="rtp-btn main" data-a="revenir">${rtpIc('fg')} Revenir ${RTP.revoir.ecran === 'quiz' ? 'à la question' : 'à la carte'}</button></div>`;
   }
   const dernier = RTP.i === n - 1;
-  return `${rtpBarreHaut(0, (RTP.i + 1) / n)}<main class="rtp-ecran"><h2>${L.t}</h2>${corps}</main>
+  const objectif = RTP.i === 0 ? `<div class="rtp-bandeau"><b>${X.tag}</b><br>Objectif : ${X.objectif}</div>` : '';
+  return `${rtpBarreHaut(0, (RTP.i + 1) / n)}<main class="rtp-ecran">${objectif}<h2>${L.t}</h2>${corps}</main>
     <div class="rtp-actions">${RTP.i > 0 ? `<button type="button" class="rtp-btn soft" data-a="precedent">${rtpIc('fg')} Retour</button>` : ''}
       <button type="button" class="rtp-btn main" data-a="suivant">${dernier ? "C'est compris, aux cartes !" : 'Suivant ' + rtpIc('fl')}</button></div>
     ${L.bilan ? '' : `<button type="button" class="rtp-lien rtp-perdu" data-a="perdu">Je ne comprends pas cet écran</button>`}`;
@@ -28628,25 +28628,29 @@ function rtpEcranQuiz(){
     ${RTP.rep === null ? '' : `<div class="rtp-actions"><button type="button" class="rtp-btn main" data-a="continuer-q">Continuer ${rtpIc('fl')}</button></div>`}`;
 }
 function rtpEcranFin(){
-  const X = RTP_ETAPES[RTP.e], n = RTP.e + 1;
+  const X = RTP_ETAPES[RTP.e], b = rtpBlocDe(RTP.e), faites = rtpFaitesSet();
   const sansFaute = X.quiz.every((_, j) => RTP.premier[j]);
-  const bloc = {6:'toute la SI que tu avais manquée', 12:'toute la physique que tu avais manquée', 17:'les maths que tu avais manquées : tout ton rattrapage est fait'}[n];
+  const suite = b ? rtpProchaine(b, faites) : -1, mat = b ? (RTP_MAT_MIN[b.m] || b.m) : '';
+  const tout = faites.size >= RTP_ETAPES.length;
   const prenom = RTP.doc.prenom ? ', ' + rtpEsc(RTP.doc.prenom) : '';
-  return `<main class="rtp-ecran rtp-fin"><div class="rond">${rtpIc('ok')}</div><h2>Étape ${n} terminée, bravo${prenom} !</h2>
+  const msg = tout ? 'Et avec elle, tout ton rattrapage est fait. Chapeau !'
+    : suite < 0 && b ? `Et avec elle, tout ce que tu avais manqué en ${mat}. Chapeau !` : 'Une étape de plus dans ta poche.';
+  return `<main class="rtp-ecran rtp-fin"><div class="rond">${rtpIc('ok')}</div><h2>Étape terminée, bravo${prenom} !</h2>
       ${sansFaute ? `<p class="marcus">${X.quiz.length} sur ${X.quiz.length} du premier coup. Miracle ? Non : du travail.</p>` : ''}
-      <p class="sub">${bloc ? `Et avec elle, ${bloc}. Chapeau !` : 'Une étape de plus dans ta poche.'} Les cartes reviendront dans quelques jours, pour que tu ne les oublies pas.</p>
+      <p class="sub">${msg} Les cartes reviendront dans quelques jours, pour que tu ne les oublies pas.</p>
       <ul class="rtp-bilan">${X.bilan.map(x => `<li>${rtpIc('ok')}<div>${x}</div></li>`).join('')}</ul>
-      ${n < RTP_TOTAL ? `<div class="rtp-demain"><span>Demain</span>${rtpTitre(n)}</div>` : ''}</main>
+      ${suite >= 0 ? `<div class="rtp-demain"><span>La suite en ${mat}</span>${rtpTitre(suite)}</div>` : ''}
+      ${tout ? '' : `<p class="rtp-choisir">Tu peux aussi changer de matière : tout est sur l'accueil.</p>`}</main>
     <div class="rtp-actions"><button type="button" class="rtp-btn main" data-a="accueil">Revenir à l'accueil</button></div>`;
 }
 
 /* ---------- Vue de suivi (prof) ---------- */
 function rtpVueSuivi(){
-  const f = rtpFaites(), j = RTP.doc.journal || {}, nom = rtpEsc(RTP.doc.prenom || 'l\'élève');
+  const faites = rtpFaitesSet(), f = faites.size, j = RTP.doc.journal || {}, nom = rtpEsc(RTP.doc.prenom || 'l\'élève');
   let k = 0, signales = 0;
   const blocs = RTP_CHEMIN.map(b => `<h3>${b.m}</h3>` + b.titres.map(t => { const n = k++;
-    const st = n < f ? ['faite', 'Faite'] : n === f ? ['cours', 'À faire'] : ['', 'À venir'];
     const e = j[n] || {}, E = RTP_ETAPES[n];
+    const st = faites.has(n) ? ['faite', 'Faite le ' + new Date(e.fin).toLocaleDateString('fr-FR', {day:'2-digit', month:'2-digit'})] : ['', 'Pas encore'];
     const rates = (E && Array.isArray(e.premier)) ? E.quiz.filter((_, q) => e.premier[q] === false).map(q => '« ' + q.q.replace(/\$[^$]*\$/g, '…').slice(0, 34) + '… »') : [];
     const sig = Array.isArray(e.signales) ? e.signales : []; signales += sig.length;
     const detail = [rates.length ? `raté au 1er essai : ${rates.join(', ')}` : '', sig.length ? `pas clair : ${sig.map(rtpEsc).join(', ')}` : ''].filter(Boolean).join(' · ');
@@ -28713,28 +28717,32 @@ function rtpArreter(){
 }
 function rtpReprendre(){
   const r = RTP.reprise; RTP.reprise = null;
-  if(!r || r.e !== rtpFaites() || r.e >= RTP_ETAPES.length){ rtpDemarrer(rtpFaites()); return; }   // la reprise ne vaut que pour l'étape du jour
+  if(!r || !(r.e >= 0 && r.e < RTP_ETAPES.length)) return false;
   rtpDemarrer(r.e);
   RTP.rappel = (r.rappel || []).map(s => { const [q, n] = s.split('\u0001'); return rtpCartes(+n).find(c => c.q === q); }).filter(Boolean);
   Object.assign(RTP, {ecran:r.ecran, i:r.i, file:r.file || [], revele:!!r.revele, rep:r.rep == null ? null : r.rep, erreurs:r.erreurs || {}, premier:r.premier || {}, nbJuste:r.nbJuste || 0});
   const liste = RTP.ecran === 'rappel' ? RTP.rappel : RTP.ecran === 'carte' ? RTP.cartes : RTP.ecran === 'quiz' ? RTP_ETAPES[RTP.e].quiz : null;
   if(liste && (!RTP.file.length || RTP.file.some(k => !liste[k]))){ RTP.ecran = 'lecon'; RTP.i = 0; }   // reprise devenue incohérente
+  return true;
 }
 function rtpFinEtape(){
   const n = RTP.e, X = RTP_ETAPES[n];
   RTP.ecran = 'fin';
   if(RTP.mode === 'apercu') return;
-  RTP.doc.faites = Math.max(rtpFaites(), n + 1);
-  RTP.continuer = false;
   const e = rtpJournal(n);
-  e.fin = Date.now(); e.premier = X.quiz.map((_, j) => RTP.premier[j] !== false);
+  e.fin = Date.now();
+  if(!Array.isArray(e.premier)) e.premier = X.quiz.map((_, j) => RTP.premier[j] !== false);   // une étape refaite garde son 1er essai
+  RTP.doc.faites = rtpFaites();
   if(RTP.mode === 'eleve') rtpPousser({faites:RTP.doc.faites, journal:{[n]: e}});
 }
 function rtpClic(ev){
   const b = ev.target.closest('[data-a]'); if(!b || !RTP || !b.closest('#rtpIn')) return;
   const a = b.dataset.a, X = RTP_ETAPES[RTP.e];
-  if(a === 'commencer'){ if(RTP.reprise) rtpReprendre(); else rtpDemarrer(rtpFaites()); }
-  else if(a === 'continuer'){ RTP.continuer = true; }
+  if(a === 'commencer'){
+    const n = +b.dataset.n;
+    if(!(n >= 0 && n < RTP_ETAPES.length)) return;
+    if(!(RTP.reprise && RTP.reprise.e === n && rtpReprendre())){ RTP.reprise = null; rtpDemarrer(n); }
+  }
   else if(a === 'suivant'){ if(RTP.i < X.lecons.length - 1) RTP.i++; else rtpVersCartes(); }
   else if(a === 'precedent'){ if(RTP.i > 0) RTP.i--; }
   else if(a === 'vrep'){ b.hidden = true; if(b.nextElementSibling) b.nextElementSibling.hidden = false; return; }
@@ -28771,7 +28779,7 @@ function rtpClic(ev){
   else if(a === 'sortir'){ rtpSortir(); return; }
   else if(a === 'fermer'){ rtpFermer(); return; }
   else if(a === 'suivi'){ RTP.vue = 'suivi'; RTP.ecran = 'accueil'; }
-  else if(a === 'apercu'){ RTP.vue = 'eleve'; RTP.ecran = 'accueil'; RTP.continuer = true; }
+  else if(a === 'apercu'){ RTP.vue = 'eleve'; RTP.ecran = 'accueil'; }
   else if(a === 'enregistrer'){
     const t = (document.getElementById('rtpMot').value || '').trim().slice(0, 300);
     if(RTP.mode === 'apercu' && rtpSuiveur() && RTP.uid){
@@ -28806,8 +28814,10 @@ window.rtpPopstate = function(){
   try{
     const p = new URLSearchParams(location.search);
     if(p.has('rattrapage') && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){
-      const n = Math.max(0, Math.min(RTP_TOTAL, parseInt(p.get('rattrapage'), 10) || 0));
-      setTimeout(() => rtpOuvrir({mode:'demo', doc:{actif:true, prenom:'Démo', faites:n, journal:{}}}), 400);
+      /* ?rattrapage=0,6,12 : étapes déjà faites (numérotées depuis 0), pour voir l'accueil à un état donné */
+      const hier = Date.now() - 86400000, journal = {};
+      String(p.get('rattrapage') || '').split(',').map(x => parseInt(x, 10)).filter(x => x >= 0 && x < RTP_TOTAL).forEach(x => { journal[x] = {fin:hier}; });
+      setTimeout(() => rtpOuvrir({mode:'demo', doc:{actif:true, prenom:'Démo', faites:Object.keys(journal).length, journal}}), 400);
       return;
     }
     const c = rtpLireCache();
@@ -28864,6 +28874,18 @@ body.rtp-on{overflow:hidden}
 .rtp-lien{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:0;background:none;color:var(--r-fonce);font-size:15px;font-weight:500;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .rtp-site{align-self:center;margin-top:22px;font-size:14px}
 .rtp-perdu{align-self:center;margin-top:8px;font-size:14px}
+.rtp-mats{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.rtp-mat{background:var(--r-panel);border:1px solid var(--r-line);border-radius:22px;padding:16px 16px 14px 20px;box-shadow:var(--r-sh);position:relative;overflow:hidden}
+.rtp-mat::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--c)}
+.rtp-mat-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rtp-mat-n{font-size:13px;color:var(--r-muted);flex:none}
+.rtp-mat h2{font-size:20px;line-height:1.25;margin:10px 0 12px}
+.rtp-mat .rtp-btn{min-height:48px;font-size:16px}
+.rtp-mat.fini{box-shadow:none;background:var(--r-soft)}
+.rtp-mat-t{display:flex;gap:8px;align-items:center;color:var(--r-fonce);font-weight:500;margin:10px 0 0!important}
+.rtp-note{background:var(--r-soft);border-radius:14px;padding:10px 14px;margin:16px 0 0!important;font-size:15px;color:var(--r-nuit)}
+.rtp-choisir{font-size:15px!important;color:var(--r-muted);margin:12px 0 6px!important}
+.rtp details li button{border:0;background:none;padding:2px 0;color:var(--r-ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--r-clair);text-underline-offset:3px;font-size:15px;line-height:1.4}
 .rtp-chemin{margin-top:26px}
 .rtp-chemin h3{font-size:18px;margin-bottom:12px;color:var(--r-nuit)}
 .rtp-ligne{display:flex;align-items:center;gap:12px;padding:7px 0}
