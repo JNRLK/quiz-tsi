@@ -3606,6 +3606,21 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
       #quizScreen .next-row:has(#nextBtn:not(.hidden)){background:var(--panel)}
     }
   }
+/* ANIM : animations explicatives des cartes (moteur ANIM, 30/11/2026). Le canvas suit la largeur de la carte ;
+   sa hauteur est fixée par la scène. Barre : lecture/pause, réglage éventuel, rejouer. */
+.anim-box{margin:12px auto 2px; max-width:560px}
+.anim-scene{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card-bg, var(--panel))}
+.anim-cv{display:block; width:100%; height:220px}
+.anim-bar{display:flex; align-items:center; gap:8px; margin-top:7px}
+.anim-btn{flex:none; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); color:var(--ink); cursor:pointer}
+.anim-btn svg.i{width:16px; height:16px; color:var(--ink)}
+.anim-reg{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px; font:400 13px 'Lexend',system-ui,sans-serif; color:var(--muted)}
+.anim-reg-l{flex:none; font-weight:600; color:var(--ink)}
+.anim-reg input[type=range]{flex:1 1 auto; min-width:0; width:auto; height:28px; margin:0; padding:0; border:0; background:none; accent-color:var(--accent)}
+.anim-reg output{flex:none; min-width:54px; text-align:right; color:var(--ink); font-variant-numeric:tabular-nums}
+.anim-reg-vide{flex:1 1 auto}
+.anim-cap{font-size:13px; color:var(--muted); line-height:1.5; margin:6px 2px 0}
+/* /ANIM */
 </style>
 </head>
 <body>
@@ -15188,6 +15203,29 @@ const QUESTIONS = [
 {topic:"s2_machines_elec",mode:"flash",q:"Commande à 180° : valeur efficace de la tension simple $v_{AN}$ ?",answer:"<b>$V_{AN,\\mathrm{eff}}=\\dfrac{E\\sqrt2}{3}\\approx0{,}47\\,E$</b>",exp:"$v_{AN}^2$ vaut $\\dfrac{E^2}9$ pendant $\\dfrac{2T}3$ et $\\dfrac{4E^2}9$ pendant $\\dfrac T3$, d'où $V_{AN,\\mathrm{eff}}^2=\\dfrac{2E^2}{9}$. On retrouve $U_{AB,\\mathrm{eff}}=\\sqrt3\\,V_{AN,\\mathrm{eff}}$. Cours p. 12.",qfig:{"tikz":"si_mod_van","window":[0,10,0,3],"size":260,"items":[{"polygon":[[0.2,0.2],[9.8,0.2],[9.8,2.8],[0.2,2.8]]},{"label":"\\text{Schéma}","at":[5,1.5],"place":"center"}]}},
 {topic:"s2_machines_elec",mode:"flash",q:"Commande à 180° : quels harmoniques contient $u_{AB}$ ?",answer:"Les rangs <b>$6k\\pm1$</b> : 5, 7, 11, 13… (ni pairs, ni multiples de 3), d'amplitude $1/n$ de celle du fondamental.",exp:"$$u_{AB}=\\frac{2E\\sqrt3}{\\pi}\\,S(\\theta)$$ avec $S(\\theta)=\\cos\\theta-\\tfrac15\\cos5\\theta$ $+\\,\\tfrac17\\cos7\\theta-\\dots$, l'origine étant décalée de $\\pi/6$. Cours p. 13-14.",qfig:{"tikz":"si_mod_uab","window":[0,10,0,3],"size":260,"items":[{"polygon":[[0.2,0.2],[9.8,0.2],[9.8,2.8],[0.2,2.8]]},{"label":"\\text{Schéma}","at":[5,1.5],"place":"center"}]},fig:{"tikz":"si_mod_spec_uab","window":[0,10,0,3],"size":260,"items":[{"polygon":[[0.2,0.2],[9.8,0.2],[9.8,2.8],[0.2,2.8]]},{"label":"\\text{Schéma}","at":[5,1.5],"place":"center"}]}},
 {topic:"s2_machines_elec",mode:"flash",q:"Définition du taux de distorsion $t_d$ d'un signal ?",answer:"$$t_d=\\frac{\\sqrt{V_{\\mathrm{eff}}^2-V_1^2}}{V_{\\mathrm{eff}}}$$ avec $V_1$ la valeur efficace du fondamental ; $t_d=0$ pour une sinusoïde.",exp:"Parseval : $V_{\\mathrm{eff}}^2=V_1^2+V_2^2+\\dots$, donc le numérateur est la valeur efficace de tous les harmoniques. Définition du cours (p. 15) ; le THD des normes divise par $V_1$ au lieu de $V_{\\mathrm{eff}}$.",vig:"Le poly écrit « proche d'un signal périodique » : il faut lire <b>sinusoïdal</b>."},
+/* ===== TSI2 — PHYSIQUE-CHIMIE, chapitre « 10. Modèle scalaire des ondes lumineuses » (p2_ondes_lumineuses) :
+         14 cartes, notes de cours d'Arthur « P09 Interférences lumineuses », partie I « Comment modéliser la
+         lumière » (scan CamScanner du 30/11/2026, p. 1 à 3), dans l'ordre du cours. 13 cartes ont une animation au
+         verso (champ anim, moteur ANIM : 2026-11-30-anim/), tirée de animations_ondes_TSI2.html.
+         Comparaison : aucune TSI2 publique n'a encore traité le chapitre (Artaud en est à la mécanique des fluides) ;
+         lu à la place le cours 23 « Modèle scalaire des ondes lumineuses » de PT d'É. Thibierge (Blaise Pascal,
+         2024-25) : temps de réponse des capteurs (œil 0,1 s, CCD 1e-4 s, photodiode 1e-8 s), convention K = 1,
+         intensité = puissance surfacique moyenne. Erreurs des notes signalées en vig : T = 2e-13 s (c'est 2e-15 s),
+         « capteur CCD : 1e-9 s ». ===== */
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Quelle est la nature de la lumière, et quel domaine de longueurs d'onde (dans le vide) couvre le visible ?",answer:"Une <b>onde électromagnétique</b> ; le visible va de $\\lambda\\approx400\\ \\text{nm}$ (violet) à $800\\ \\text{nm}$ (rouge).",exp:"En deçà, l'ultraviolet ; au-delà, l'infrarouge. Rappel de TSI1 placé en tête du chapitre : le modèle scalaire ne retiendra de cette onde qu'une grandeur $s(M,t)$.",anim:{s:"onde",balayage:true}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Dans quel cas peut-on décrire la lumière par des rayons qui se propagent en ligne droite (optique géométrique) ?",answer:"Quand les objets rencontrés (ouvertures, obstacles) sont <b>grands devant la longueur d'onde</b> $\\lambda$ : au-delà de $100\\,\\lambda$ environ. Sinon la lumière diffracte, et il faut le <b>modèle ondulatoire</b>.",exp:"Dans le visible, $\\lambda$ va de $400$ à $800\\ \\text{nm}$ : un trou de $0{,}1\\ \\text{mm}$ mesure déjà plus de $100\\,\\lambda$. L'animation fait passer une onde plane par une fente de largeur $a$ : si $a\\gg\\lambda$, le faisceau garde les bords prévus par les rayons ; si $a\\sim\\lambda$, il s'étale. Rappel de TSI1 (optique géométrique, diffraction) qui ouvre le chapitre.",anim:{s:"ouverture"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Dans le modèle scalaire, par quelle grandeur décrit-on la lumière ?",answer:"Par une <b>grandeur scalaire</b> $s(M,t)$, la <b>vibration lumineuse</b>, définie en tout point $M$ et à tout instant $t$.",exp:"On ignore la polarisation : $s$ joue le rôle d'une composante du champ électrique de l'onde électromagnétique. AU programme TSI2 (3.1 : « Utiliser une grandeur scalaire pour décrire un signal lumineux »).",anim:{s:"champ",sondes:1}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Écris la vibration lumineuse d'une onde monochromatique, puis nomme chacune des grandeurs qui y figurent.",answer:"En $M$, à l'instant $t$ :$$s=s_0(M)\\cos\\big(\\omega t-\\varphi(M)\\big)$$ $s_0(M)$ : amplitude au point $M$ ; $\\omega$ : pulsation, la même en tout point ; $\\varphi(M)$ : retard de phase en $M$.",exp:"Monochromatique : une seule fréquence, donc une seule pulsation $\\omega$ et une seule longueur d'onde (une seule couleur). L'animation relève $s$ en deux points : même $\\omega$, mais une amplitude et un retard propres à chaque point.",anim:{s:"champ",sondes:2}},
+  {topic:"p2_ondes_lumineuses",mode:"trou",q:"Onde lumineuse monochromatique de pulsation $\\omega$, dans le vide : $\\lambda=\\square$ (en fonction de $c$ et $\\omega$).",answer:"$\\dfrac{2\\pi c}{\\omega}$",accept:["2πc/ω", "2πc/w", "2πc/omega", "2pic/ω", "2*pi*c/w", "2*π*c/ω", "2*pi*c/ω", "2π*c/ω", "(2πc)/ω", "(2*pi*c)/omega", "c*2π/ω", "2π×c/ω", "frac2πcω"],exp:"$\\lambda=cT=\\dfrac{c}{f}$ et $\\omega=2\\pi f$, donc $\\lambda=\\dfrac{2\\pi c}{\\omega}$ : en une période, l'onde avance d'une longueur d'onde. Une seule $\\lambda$, donc une seule $\\omega$. $c=3{,}0\\cdot10^8\\ \\mathrm{m\\cdot s^{-1}}$.",anim:{s:"onde",montre:"cT",lam:600}},
+  {topic:"p2_ondes_lumineuses",mode:"saisie",q:"Fréquence, en hertz, d'une lumière de longueur d'onde $\\lambda=600\\ \\text{nm}$ dans le vide ? On prendra $c=3{,}0\\cdot10^8\\ \\mathrm{m\\cdot s^{-1}}$.",answer:"$f=\\dfrac{c}{\\lambda}=5{,}0\\cdot10^{14}\\ \\text{Hz}$",accept:["5.10^14", "5.10^14hz", "5x10^14", "5x10^14hz", "5×10^14", "5×10^14hz", "5·10^14", "5·10^14hz", "5e14", "5e14hz", "5,0.10^14", "5,0.10^14hz", "5,0x10^14", "5,0x10^14hz", "5,0×10^14", "5,0×10^14hz", "5,0·10^14", "5,0·10^14hz", "5,0e14", "5,0e14hz", "5.0.10^14", "5.0.10^14hz", "5.0x10^14", "5.0x10^14hz", "5.0×10^14", "5.0×10^14hz", "5.0·10^14", "5.0·10^14hz", "5.0e14", "5.0e14hz", "500 thz"],exp:"$f=\\dfrac{3{,}0\\cdot10^8}{600\\cdot10^{-9}}=5{,}0\\cdot10^{14}\\ \\text{Hz}$, donc une période $T=\\dfrac1f=2{,}0\\cdot10^{-15}\\ \\text{s}$ (deux femtosecondes). Dans le visible, $f$ va de $3{,}7\\cdot10^{14}\\ \\text{Hz}$ (rouge, $800\\ \\text{nm}$) à $7{,}5\\cdot10^{14}\\ \\text{Hz}$ (violet, $400\\ \\text{nm}$).",vig:"Les notes du 30/11 portent $T=2\\cdot10^{-13}\\ \\text{s}$ : c'est $2\\cdot10^{-15}\\ \\text{s}$, puisque $\\dfrac{1}{5\\cdot10^{14}}=0{,}2\\cdot10^{-14}$.",anim:{s:"onde",montre:"valeurs",lam:600}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Peut-on mesurer directement la vibration lumineuse $s(M,t)$ ? Pourquoi ?",answer:"<b>Non</b> : sa période, $T\\approx2\\cdot10^{-15}\\ \\text{s}$, est bien trop courte ; aucun détecteur ne suit des variations aussi rapides. Un capteur mesure l'<b>intensité lumineuse</b> (l'éclairement).",exp:"Même une photodiode rapide ($\\sim10^{-9}\\ \\text{s}$) intègre sur plus de $10^5$ périodes, et l'œil sur environ $10^{13}$. AU programme TSI2 (3.1 : détecteurs, intensité lumineuse).",anim:{s:"echelles"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Comment l'intensité lumineuse $I(M)$ mesurée par un capteur est-elle reliée à la vibration lumineuse ?",answer:"$$I(M)=K\\,\\big\\langle s^2(M,t)\\big\\rangle_{\\tau_R}$$ moyenne de $s^2$ sur le temps d'intégration $\\tau_R$ du capteur ; $K$ est une constante, souvent prise égale à $1$.",exp:"$\\langle u\\rangle_{\\tau_R}=\\dfrac{1}{\\tau_R}\\displaystyle\\int_0^{\\tau_R}u(t)\\,\\mathrm dt$. L'intensité est une puissance reçue par unité de surface ($\\mathrm{W\\cdot m^{-2}}$) ; on dit aussi éclairement. AU programme TSI2 (3.1 : « Relier l'intensité lumineuse à la moyenne temporelle du carré de la grandeur scalaire optique »).",anim:{s:"det"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Ordre de grandeur du temps d'intégration $\\tau_R$ de l'œil, d'un capteur thermique et d'une photodiode ?",answer:"Œil : $\\tau_R\\approx\\dfrac{1}{30}\\ \\text{s}\\approx0{,}03\\ \\text{s}$ ; capteur thermique : $\\approx1\\ \\text{s}$ ; photodiode : $\\sim10^{-9}\\ \\text{s}$. Toujours $\\tau_R\\gg T\\approx2\\cdot10^{-15}\\ \\text{s}$.",exp:"L'œil fusionne environ 30 images par seconde. D'autres cours donnent $0{,}1\\ \\text{s}$ pour l'œil et $10^{-8}\\ \\text{s}$ pour la photodiode : seul l'ordre de grandeur compte, et il dépend du circuit qui accompagne le capteur. AU programme TSI2 (« Citer l'ordre de grandeur du temps d'intégration de quelques capteurs optiques »).",vig:"Les notes donnent « capteur CCD : $10^{-9}\\ \\text{s}$ ». Une caméra CCD intègre plutôt sur $10^{-4}$ à $10^{-2}\\ \\text{s}$ (temps de pose) ; c'est une photodiode rapide qui descend vers $10^{-9}\\ \\text{s}$. À confirmer avec la professeure.",anim:{s:"echelles",montre:"capteurs"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",consigne:"Énonce d'abord les hypothèses, puis la démonstration.",q:"Montre que l'intensité d'une onde monochromatique vaut $I(M)=\\dfrac{s_0^2(M)}{2}$ (avec $K=1$).",answer:"<b>Hypothèses</b> : onde monochromatique $s=s_0\\cos(\\omega t-\\varphi)$ ; capteur lent, $\\tau_R\\gg T$.<br>$I=\\dfrac{s_0^2}{\\tau_R}\\displaystyle\\int_0^{\\tau_R}\\cos^2(\\omega t-\\varphi)\\,\\mathrm dt$<br>et $\\cos^2x=\\dfrac{1+\\cos 2x}{2}$.<br>Le terme en $\\cos\\big(2(\\omega t-\\varphi)\\big)$ a une moyenne nulle sur $\\tau_R\\gg T$, donc $\\langle\\cos^2\\rangle=\\dfrac12$ :$$\\boxed{I(M)=\\dfrac{s_0^2(M)}{2}}$$",exp:"Plus précisément, l'écart à $\\frac12$ ne dépasse pas $\\dfrac{T}{4\\pi\\tau_R}$ : rien du tout pour un vrai capteur ($\\tau_R/T\\gt10^5$). AU programme TSI2 (3.1).",anim:{s:"cos2"}},
+  {topic:"p2_ondes_lumineuses",mode:"trou",q:"Onde monochromatique d'amplitude $s_0(M)$, capteur avec $K=1$ : $I(M)=\\square$.",answer:"$\\dfrac{s_0^2(M)}{2}$",accept:["s0^2/2", "s0²/2", "s_0^2/2", "s0^2(m)/2", "s0²(m)/2", "s_0^2(m)/2", "s0(m)^2/2", "s0(m)²/2", "s_0(m)^2/2", "(s0^2)/2", "(s0²)/2", "s0*s0/2", "1/2s0^2", "1/2*s0^2", "1/2s0²", "0,5s0^2", "0.5s0^2", "0,5*s0^2", "0.5*s0^2", "s0**2/2", "fracs_0^22", "fracs_0^2m2"],exp:"La moyenne de $\\cos^2$ sur $\\tau_R\\gg T$ vaut $\\dfrac12$. La phase $\\varphi(M)$ a disparu du résultat."},
+  {topic:"p2_ondes_lumineuses",mode:"qcm",q:"Une onde monochromatique d'amplitude $s_0$ éclaire un capteur. Si l'on change sa phase $\\varphi(M)$, que devient l'intensité mesurée ?",choices:[{t:"Elle ne change pas : $I=\\dfrac{s_0^2}{2}$ quelle que soit $\\varphi(M)$",c:true},{t:"Elle varie comme $\\cos\\varphi(M)$",c:false},{t:"Elle varie comme $\\cos^2\\varphi(M)$",c:false},{t:"Elle s'annule pour $\\varphi(M)=\\dfrac{\\pi}{2}$",c:false}],answer:"Elle <b>ne change pas</b> : $I=\\dfrac{s_0^2}{2}$ ne dépend pas de $\\varphi(M)$. Un capteur ne voit pas la phase d'une onde seule.",exp:"Changer $\\varphi$ décale $s^2$ dans le temps sans changer sa moyenne sur $\\tau_R\\gg T$. Pour rendre visible une différence de phase, il faudra superposer deux ondes : ce seront les interférences.",anim:{s:"det",varier:"phi"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Une onde met la durée $\\tau_M$ pour aller de $O$ à $M$. Exprime $s(M,t)$ à l'aide de la vibration en $O$.",answer:"$$s(M,t)=s(O,\\,t-\\tau_M)$$ $M$ reproduit, avec le retard $\\tau_M$, ce que faisait $O$ (même amplitude en l'absence d'absorption).",exp:"Dans le vide, $\\tau_M=\\dfrac{OM}{c}$. C'est le point de départ du cours pour exprimer le retard de phase $\\varphi(M)$. AU programme TSI2 (3.1 : retard de phase et durée de propagation).",anim:{s:"retard",montre:"tau"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Avec $s(O,t)=s_0\\cos(\\omega t)$ et $s(M,t)=s(O,t-\\tau_M)$, exprime le retard de phase $\\varphi(M)$.",answer:"$s(M,t)=s_0\\cos[\\omega(t-\\tau_M)]$<br>soit $s(M,t)=s_0\\cos(\\omega t-\\omega\\tau_M)$, d'où $$\\varphi(M)=\\omega\\,\\tau_M$$",exp:"Dans le vide, $\\tau_M=\\dfrac{OM}{c}$ donne $\\varphi(M)=\\dfrac{2\\pi\\,OM}{\\lambda}$ : le retard de phase augmente de $2\\pi$ par longueur d'onde parcourue. AU programme TSI2 (« Exprimer le retard de phase en un point en fonction de la durée de propagation »).",anim:{s:"retard",montre:"phi"}},
 ];
 
 /* ===================== DÉMO BÉTA retirée =====================
@@ -15353,7 +15391,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 484;
+const APP_BUILD = 485;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -17067,6 +17105,637 @@ document.addEventListener('click', function(ev){
   host.innerHTML = fig3dInner(id);
   if(typeof typeset === 'function') typeset(host);
 });
+/* ===== ANIM : animations explicatives des cartes (30/11/2026) ===============================================
+   Champs déclaratifs d'une carte : `anim` (verso, accolé à exp, comme fig) et `qanim` (recto, sous l'énoncé, comme
+   qfig), de la forme {s:'<scène>', …réglages propres à la scène, cap:'légende HTML (LaTeX permis)'}. Hors hash :
+   ajouter, régler ou retirer une animation ne touche jamais à la progression SRS.
+   Rendu : un <canvas> par animation, aux couleurs du thème (Papier, Nuit, Contraste), relues à chaque changement.
+   Sobriété (iPhone, cf. v480) : une seule boucle requestAnimationFrame, arrêtée dès que plus rien ne joue ; rien
+   ne tourne hors de l'écran ni onglet caché ; lecture bornée (~16 s) puis arrêt, bouton Rejouer ;
+   prefers-reduced-motion = image fixe et lecture à la demande. La barre de réglage arrête le glissé « noter la
+   carte » de #quizScreen (setupGradeSwipe) : régler le curseur ne note pas la carte.
+   Découverte : le HTML produit par ANIM.html porte la classe anim-neuf ; un MutationObserver la repère quand la
+   carte est affichée (révélation, correction, aperçu), où qu'elle le soit.
+   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard. Elles
+   reprennent animations_ondes_TSI2.html (conversation du 29-30/11/2026), redessinées pour un téléphone. */
+var ANIM = (function(){
+  var TAU = Math.PI * 2;
+  var SC = {}, REG = [], VIV = [];
+  var raf = 0, tPrec = 0, C = null, io = null, ro = null, pret = false, scanPrevu = false;
+  var DOM = typeof document !== 'undefined' && typeof window !== 'undefined';
+  var reduit = false;
+  if(DOM){ try{ reduit = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){} }
+
+  /* ---------- couleurs : tracés lisibles sur le fond de carte de chaque thème ---------- */
+  var PAL = {
+    papier:    {onde:'#0369a1', carre:'#7c3aed', mesure:'#b45309', repere:'#be185d', vert:'#15803d'},
+    nuit:      {onde:'#38bdf8', carre:'#a78bfa', mesure:'#fbbf24', repere:'#f472b6', vert:'#4ade80'},
+    contraste: {onde:'#0033cc', carre:'#5b21b6', mesure:'#8a4b00', repere:'#a0005a', vert:'#006400'}
+  };
+  function hexRgb(h){
+    h = String(h || '').trim(); if(h.charAt(0) !== '#') return null;
+    if(h.length === 4) h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3];
+    var n = parseInt(h.slice(1, 7), 16); return isNaN(n) ? null : [n >> 16 & 255, n >> 8 & 255, n & 255];
+  }
+  function lirePalette(){
+    var th = document.documentElement.getAttribute('data-theme'); if(!PAL[th]) th = 'papier';
+    var cs = getComputedStyle(document.documentElement), v = function(n, d){ var x = cs.getPropertyValue(n).trim(); return x || d; };
+    var p = PAL[th];
+    C = {th:th, ink:v('--ink', '#17142e'), mut:v('--muted', '#5d5980'), line:v('--line', '#dfdaf0'), panel:v('--card-bg', v('--panel', '#ffffff')),
+         onde:p.onde, carre:p.carre, mesure:p.mesure, repere:p.repere, vert:p.vert, sombre:th === 'nuit'};
+    C.rOnde = hexRgb(p.onde);
+  }
+  function fondDe(el){   // couleur réelle derrière le canvas (halo des étiquettes)
+    for(var e = el, k = 0; e && e.nodeType === 1 && k < 14; e = e.parentElement, k++){
+      var b = getComputedStyle(e).backgroundColor;
+      if(b && b !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(b)) return b;
+    }
+    return C ? C.panel : '#ffffff';
+  }
+  function spectre(l){   // couleur approchée d'une radiation de longueur d'onde l (nm)
+    var r = 0, g = 0, b = 0;
+    if(l < 440){ r = -(l - 440) / 60; b = 1; } else if(l < 490){ g = (l - 440) / 50; b = 1; }
+    else if(l < 510){ g = 1; b = -(l - 510) / 20; } else if(l < 580){ r = (l - 510) / 70; g = 1; }
+    else if(l < 645){ r = 1; g = -(l - 645) / 65; } else r = 1;
+    var f = 1; if(l < 420) f = .3 + .7 * (l - 380) / 40; else if(l > 700) f = .3 + .7 * (780 - l) / 80;
+    f = Math.max(.35, Math.min(1, f));
+    return [Math.round(Math.max(0, r) * f * 255), Math.round(Math.max(0, g) * f * 255), Math.round(Math.max(0, b) * f * 255)];
+  }
+  function nomCouleur(l){ return l < 450 ? 'violet' : l < 495 ? 'bleu' : l < 570 ? 'vert' : l < 590 ? 'jaune' : l < 620 ? 'orange' : 'rouge'; }
+
+  /* ---------- outils de dessin ---------- */
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+  function nb(v, d){ return String(+(+v).toFixed(d == null ? 1 : d)).replace('.', ','); }
+  function sci(v, d){
+    if(!v) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e);
+    if(+m.toFixed(d) >= 10){ m /= 10; e++; }
+    return (+m).toFixed(d).replace('.', ',') + '·10^{' + (e < 0 ? '−' + (-e) : e) + '}';
+  }
+  function duree(s){   // 8 fs, 1,2 ps, 30 ms, 1 s
+    var u = [['s', 1], ['ms', 1e-3], ['µs', 1e-6], ['ns', 1e-9], ['ps', 1e-12], ['fs', 1e-15]];
+    for(var i = 0; i < u.length; i++) if(s >= u[i][1] * .9995){ var v = s / u[i][1]; return (v >= 9.95 ? Math.round(v) : nb(v, 1)) + ' ' + u[i][0]; }
+    return sci(s, 1) + ' s';
+  }
+  function palier(t, pts, tr){   // valeur par paliers, transition douce de durée tr à chaque instant t_i
+    var v = pts[0][1];
+    for(var i = 1; i < pts.length; i++){ var u = clamp((t - pts[i][0]) / tr, 0, 1); u = u * u * (3 - 2 * u); v += (pts[i][1] - v) * u; }
+    return v;
+  }
+  function taille(W){ return W < 330 ? 11 : W < 460 ? 12 : 13; }
+  function police(t, gras){ return (gras ? '600 ' : '400 ') + t + 'px Lexend, system-ui, -apple-system, sans-serif'; }
+  function morceaux(s){   // « s_0^{2}/2 » → [{t:'s',n:0},{t:'0',n:-1},{t:'2',n:1},{t:'/2',n:0}]
+    var out = [], i = 0, buf = '';
+    while(i < s.length){
+      var c = s.charAt(i);
+      if((c === '_' || c === '^') && i + 1 < s.length){
+        if(buf){ out.push({t:buf, n:0}); buf = ''; }
+        var j = i + 1, t;
+        if(s.charAt(j) === '{'){ var k = s.indexOf('}', j); if(k < 0) k = s.length; t = s.slice(j + 1, k); i = k + 1; }
+        else { t = s.charAt(j); i = j + 1; }
+        out.push({t:t, n:c === '_' ? -1 : 1}); continue;
+      }
+      buf += c; i++;
+    }
+    if(buf) out.push({t:buf, n:0});
+    return out;
+  }
+  function txt(a, s, x, y, col, t, al, gras, halo){
+    var g = a.g, m = morceaux(String(s)), L = 0, i, p, ts = Math.round(t * .74);
+    for(i = 0; i < m.length; i++){ p = m[i]; g.font = police(p.n ? ts : t, gras); p.w = g.measureText(p.t).width; L += p.w; }
+    var x0 = al === 'center' ? x - L / 2 : al === 'right' ? x - L : x;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    for(i = 0; i < m.length; i++){
+      p = m[i]; g.font = police(p.n ? ts : t, gras);
+      var yy = y + (p.n < 0 ? t * .3 : p.n > 0 ? -t * .42 : 0);
+      if(halo){ g.lineJoin = 'round'; g.lineWidth = 3.2; g.strokeStyle = a.fond; g.strokeText(p.t, x0, yy); }
+      g.fillStyle = col; g.fillText(p.t, x0, yy); x0 += p.w;
+    }
+    return L;
+  }
+  function seg(g, x1, y1, x2, y2, col, w, tirets){
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.strokeStyle = col; g.lineWidth = w || 1;
+    g.setLineDash(tirets || []); g.stroke(); g.setLineDash([]);
+  }
+  function trace(g, pts, col, w, tirets){
+    if(pts.length < 2) return;
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for(var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.strokeStyle = col; g.lineWidth = w || 2; g.lineJoin = 'round'; g.lineCap = 'round';
+    g.setLineDash(tirets || []); g.stroke(); g.setLineDash([]);
+  }
+  function fleche(g, x1, y1, x2, y2, col, w, hs){
+    seg(g, x1, y1, x2, y2, col, w || 1.5);
+    var L = Math.hypot(x2 - x1, y2 - y1); if(L < 3) return;
+    var an = Math.atan2(y2 - y1, x2 - x1); hs = Math.min(hs || 7, L * .6);
+    g.beginPath(); g.moveTo(x2, y2);
+    g.lineTo(x2 - hs * Math.cos(an - .42), y2 - hs * Math.sin(an - .42));
+    g.lineTo(x2 - hs * Math.cos(an + .42), y2 - hs * Math.sin(an + .42));
+    g.closePath(); g.fillStyle = col; g.fill();
+  }
+  function dbl(g, x1, y1, x2, y2, col, w){ var mx = (x1 + x2) / 2, my = (y1 + y2) / 2; fleche(g, mx, my, x1, y1, col, w, 6); fleche(g, mx, my, x2, y2, col, w, 6); }
+  function rond(g, x, y, r, col){ g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = col; g.fill(); }
+  function point(a, x, y, col){ rond(a.g, x, y, 5, a.fond); rond(a.g, x, y, 3.4, col); }
+  function courbe(g, x1, x2, f, col, w, pas){ var pts = []; for(var x = x1; x <= x2 + .01; x += (pas || 1.5)) pts.push([x, f(x)]); trace(g, pts, col, w); return pts; }
+  function hors(st, nx, ny){   // image hors écran (champs 2D), recréée si la taille change
+    if(st.off && st.off.width === nx && st.off.height === ny) return;
+    st.off = document.createElement('canvas'); st.off.width = nx; st.off.height = ny;
+    st.ctx = st.off.getContext('2d'); st.img = st.ctx.createImageData(nx, ny);
+  }
+
+  /* =================================== SCÈNES =================================== */
+
+  /* 1. ouverture : une onde plane traverse une fente de largeur a (principe de Huygens-Fresnel : somme
+        d'ondelettes émises par la fente). a ≫ λ : le faisceau garde les bords prévus par les rayons ;
+        a ~ λ : la lumière s'étale (diffraction). */
+  function champFente(st, nx, ny, cs, xs, yc, ap, k, lp){
+    var n = nx * ny, cle = ap.toFixed(2) + '|' + nx + '|' + ny;
+    st.cache = st.cache || {};
+    var c = st.cache[cle];
+    if(c){ st.A = c.A; st.P = c.P; return; }
+    var A = new Float32Array(n), P = new Float32Array(n), N = Math.max(4, Math.ceil(ap / (lp / 5))), ys = [], i, j, s;
+    for(s = 0; s < N; s++) ys.push(yc - ap / 2 + (s + .5) * ap / N);
+    var i0 = Math.ceil(xs / cs), demi = Math.ceil(ny / 2);
+    for(j = 0; j < ny; j++) for(i = 0; i < i0; i++){ A[j * nx + i] = 1; P[j * nx + i] = k * ((i + .5) * cs - xs); }
+    for(j = 0; j < demi; j++){
+      var y = (j + .5) * cs;
+      for(i = i0; i < nx; i++){
+        var x = (i + .5) * cs - xs, re = 0, im = 0;
+        for(s = 0; s < N; s++){
+          var dy = y - ys[s], r = Math.sqrt(x * x + dy * dy) + 1e-6, o = (1 + x / r) / (2 * Math.sqrt(r)), kr = k * r;
+          re += o * Math.cos(kr); im += o * Math.sin(kr);
+        }
+        var am = Math.sqrt(re * re + im * im), ph = Math.atan2(im, re), i1 = j * nx + i, i2 = (ny - 1 - j) * nx + i;
+        A[i1] = A[i2] = am; P[i1] = P[i2] = ph;
+      }
+    }
+    var ir = Math.min(nx - 1, i0 + Math.round(3 * lp / cs)), ref = A[Math.floor(ny / 2) * nx + ir] || 1;
+    for(j = 0; j < ny; j++) for(i = i0; i < nx; i++){ var q = j * nx + i; A[q] = Math.min(1, Math.pow(A[q] / ref, .7)); }
+    var cles = Object.keys(st.cache); if(cles.length >= 4) delete st.cache[cles[0]];
+    st.cache[cle] = {A:A, P:P}; st.A = A; st.P = P;
+  }
+  SC.ouverture = {
+    alt:"Onde plane traversant une fente de largeur a : faisceau rectiligne si a est grand devant la longueur d'onde, lumière étalée si a est de l'ordre de la longueur d'onde",
+    ratio:.84, hmin:225, hmax:360, duree:18, fixe:16,
+    regl:{lab:'a', min:1, max:12, pas:.5, val:10, aria:"Largeur de la fente, en longueurs d'onde", fmt:function(v){ return nb(v, 1) + ' λ'; }},
+    draw:function(a, g, W, H, t){
+      var st = a.st, fs = taille(W), aL;
+      if(a.manuel) aL = a.v; else { aL = t < 6 ? 10 : t < 12 ? 4 : 1.5; majCurseur(a, aL); }
+      var cs = 2, nx = Math.ceil(W / cs), ny = Math.ceil(H / cs), lp = clamp(W / 28, 8, 13), k = TAU / lp;
+      var xs = Math.round(W * .3), yc = ny * cs / 2, ap = aL * lp;
+      hors(st, nx, ny); champFente(st, nx, ny, cs, xs, yc, ap, k, lp);
+      var d = st.img.data, A = st.A, P = st.P, rc = C.rOnde, ph = TAU * t / 1.3;
+      for(var i = 0, n = nx * ny; i < n; i++){
+        var am = A[i], j = 4 * i;
+        if(am < .02){ d[j + 3] = 0; continue; }
+        d[j] = rc[0]; d[j + 1] = rc[1]; d[j + 2] = rc[2]; d[j + 3] = 235 * am * (.56 + .44 * Math.cos(ph - P[i]));
+      }
+      st.ctx.putImageData(st.img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(st.off, 0, 0, nx * cs, ny * cs);
+      var yT = yc - ap / 2, yB = yc + ap / 2;
+      g.fillStyle = C.ink; g.fillRect(xs - 2.5, 0, 5, yT); g.fillRect(xs - 2.5, yB, 5, H - yB);
+      seg(g, xs + 3, yT, W, yT, C.mut, 1.2, [5, 4]); seg(g, xs + 3, yB, W, yB, C.mut, 1.2, [5, 4]);
+      txt(a, 'rayons', W - 6, yT - 5, C.mut, fs - 1, 'right', false, true);
+      if(ap >= 14) dbl(g, xs - 9, yT + 1, xs - 9, yB - 1, C.repere, 1.4);
+      txt(a, 'a', xs - 14, yc + fs * .35, C.repere, fs + 1, 'right', true, true);
+      seg(g, 10, H - 12, 10 + lp, H - 12, C.ink, 2.2); txt(a, 'λ', 14 + lp, H - 8, C.ink, fs, 'left', true, true);
+      txt(a, 'onde plane', 8, H - 24, C.mut, fs - 1, 'left', false, true);
+      var m1, m2;
+      if(aL >= 6){ m1 = 'a ≫ λ : faisceau rectiligne'; m2 = '→ on peut raisonner en rayons'; }
+      else if(aL > 2.5){ m1 = 'a = ' + nb(aL, 1) + ' λ : le faisceau s\'élargit'; m2 = 'ses bords ne sont plus nets'; }
+      else { m1 = 'a ~ λ : la lumière s\'étale'; m2 = '(diffraction) → modèle ondulatoire'; }
+      txt(a, m1, W - 8, fs + 6, C.ink, fs, 'right', true, true);
+      txt(a, m2, W - 8, 2 * fs + 11, C.ink, fs, 'right', false, true);
+      txt(a, 'a = ' + nb(aL, 1) + ' λ', W - 8, H - 8, C.repere, fs, 'right', true, true);
+    }
+  };
+
+  /* 2. champ : la vibration lumineuse s(M,t) d'une source ponctuelle, nombre défini en tout point et à tout
+        instant ; relevée en un point M (sondes:1) ou en deux points (sondes:2 : même ω, s0(M) et φ(M) propres). */
+  SC.champ = {
+    alt:"Vibration lumineuse émise par une source ponctuelle : en chaque point M, un nombre s(M,t) qui oscille",
+    ratio:.9, hmin:240, hmax:390, duree:16, fixe:2.2,
+    draw:function(a, g, W, H, t){
+      var st = a.st, fs = taille(W), deux = a.p.sondes === 2;
+      var Hf = Math.round(H * .58), cs = 2, nx = Math.ceil(W / cs), ny = Math.ceil(Hf / cs);
+      var lp = clamp(W * .075, 15, 30), k = TAU / lp, w = TAU / 1.5, ph = w * t, r0 = lp * .9;
+      var S = [W * .1, Hf * .52], M1 = deux ? [W * .45, Hf * .3] : [W * .62, Hf * .4], M2 = [W * .82, Hf * .72];
+      hors(st, nx, ny);
+      var cle = W + '|' + H;
+      if(st.cle !== cle){
+        st.cle = cle; st.R = new Float32Array(nx * ny);
+        for(var jj = 0; jj < ny; jj++) for(var ii = 0; ii < nx; ii++) st.R[jj * nx + ii] = Math.max(lp * .35, Math.hypot((ii + .5) * cs - S[0], (jj + .5) * cs - S[1]));
+      }
+      var d = st.img.data, R = st.R, rc = C.rOnde;
+      for(var i = 0, n = nx * ny; i < n; i++){
+        var r = R[i], am = Math.min(1, Math.pow(r0 / r, .6)), j = 4 * i;
+        d[j] = rc[0]; d[j + 1] = rc[1]; d[j + 2] = rc[2]; d[j + 3] = 225 * am * (.5 + .5 * Math.cos(ph - k * r));
+      }
+      st.ctx.putImageData(st.img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(st.off, 0, 0, nx * cs, ny * cs);
+      seg(g, 0, Hf + .5, W, Hf + .5, C.line, 1);
+      rond(g, S[0], S[1], 4.5, C.ink); txt(a, 'S', S[0] - 8, S[1] + 4, C.ink, fs + 1, 'right', true, true);
+      var sondes = deux ? [[M1, C.repere, 'M_1'], [M2, C.mesure, 'M_2']] : [[M1, C.repere, 'M']];
+      var dist = function(M){ return Math.hypot(M[0] - S[0], M[1] - S[1]); }, aref = r0 / dist(M1);
+      sondes.forEach(function(sd){
+        var M = sd[0], r = dist(M), v = (r0 / r) / aref * Math.cos(ph - k * r);
+        seg(g, M[0], M[1], M[0], M[1] - 17 * v, sd[1], 3); point(a, M[0], M[1], sd[1]);
+        txt(a, sd[2], M[0] + 8, M[1] + fs + 2, sd[1], fs + 1, 'left', true, true);
+      });
+      txt(a, 'ralenti ≈ 10^{15} fois', W - 6, Hf - 6, C.mut, fs - 1, 'right', false, true);
+      // relevés au cours du temps (le plus récent à droite)
+      var xL = 10, xR = W - 12, y0 = Hf + (H - Hf) * .6, Ar = (H - Hf) * .27, Tw = 3.75;
+      seg(g, xL, y0, xR, y0, C.line, 1); txt(a, 't', xR + 2, y0 + fs + 1, C.mut, fs - 1, 'right');
+      txt(a, deux ? 'même ω partout ; s_0(M) et φ(M) changent' : 's(M,t) : le nombre relevé en M', xL, Hf + fs + 6, C.ink, fs, 'left', true);
+      sondes.forEach(function(sd, q){
+        var M = sd[0], r = dist(M), am = (r0 / r) / aref;
+        var pts = courbe(g, xL, xR, function(x){ var tt = t - (xR - x) / (xR - xL) * Tw; return y0 - Ar * am * Math.cos(w * tt - k * r); }, sd[1], 2.2);
+        rond(g, xR, pts[pts.length - 1][1], 3.2, sd[1]);
+        if(deux){ seg(g, xL, y0 - Ar * am, xR, y0 - Ar * am, sd[1], 1, [2, 4]); txt(a, 's_0(' + sd[2] + ')', q ? xR - 8 : xL + 2, y0 - Ar * am - 3, sd[1], fs - 1, q ? 'right' : 'left', true, true); }
+      });
+    }
+  };
+
+  /* 3. onde : onde monochromatique de longueur d'onde λ ; sa couleur, sa place dans le spectre, f = c/λ et T = 1/f.
+        montre:'cT' suit une crête (elle avance de λ en une période) ; montre:'valeurs' met en avant f et T ;
+        balayage:true parcourt le visible. */
+  SC.onde = {
+    alt:"Onde lumineuse monochromatique : sa longueur d'onde, sa couleur, sa fréquence et sa période",
+    ratio:.82, hmin:220, hmax:340, duree:16, fixe:3,
+    regl:function(p){ return {lab:'λ', min:380, max:800, pas:5, val:p.lam || 600, aria:"Longueur d'onde dans le vide, en nanomètres", fmt:function(v){ return Math.round(v) + ' nm'; }}; },
+    draw:function(a, g, W, H, t){
+      var p = a.p, fs = taille(W), lam;
+      if(p.balayage && !a.manuel){ lam = 590 - 205 * Math.cos(TAU * t / 12); majCurseur(a, lam); } else lam = a.v;
+      var col = 'rgb(' + spectre(lam).join(',') + ')', x0 = 12, x1 = W - 12;
+      var y0 = Math.round(H * .3), A = Math.round(H * .105), lp = W * .4 * lam / 1000, ph = t / 1.8;
+      seg(g, x0, y0, x1, y0, C.line, 1);
+      var pts = []; for(var x = x0; x <= x1; x += 1.5) pts.push([x, y0 - A * Math.cos(TAU * ((x - x0) / lp - ph))]);
+      if(!C.sombre) trace(g, pts, 'rgba(0,0,0,.3)', 4.4);
+      trace(g, pts, col, 2.6);
+      txt(a, 'ralenti ≈ 10^{15} fois', x0, fs + 4, C.mut, fs - 1, 'left', false, true);
+      // λ entre deux crêtes (les crêtes sont en x = x0 + (ph + m)λ)
+      var m = Math.ceil((W * .5 - x0) / lp - ph), xa = x0 + (ph + m) * lp; if(xa + lp > x1) xa -= lp;
+      if(xa >= x0){
+        var yd = y0 + A + 10;
+        seg(g, xa, y0 - A, xa, yd + 3, C.mut, 1, [2, 3]); seg(g, xa + lp, y0 - A, xa + lp, yd + 3, C.mut, 1, [2, 3]);
+        dbl(g, xa, yd, xa + lp, yd, C.ink, 1.3); txt(a, 'λ', xa + lp / 2, yd + fs + 3, C.ink, fs + 1, 'center', true, true);
+      }
+      if(p.montre === 'cT'){   // une crête suivie pendant une période : elle avance de λ
+        var fr = ph - Math.floor(ph), xg = x0 + lp, xc = xg + fr * lp, yf = y0 - A - 11;
+        seg(g, xg, y0 - A - 4, xg, y0 + A + 2, C.repere, 1, [3, 3]);
+        rond(g, xc, y0 - A, 4.5, C.repere);
+        if(xc - xg > 4) fleche(g, xg, yf, xc, yf, C.repere, 1.7, 7);
+        txt(a, fr > .9 ? 'λ = cT' : 'c·t', Math.max(xg + 12, (xg + xc) / 2), yf - 5, C.repere, fs, 'center', true, true);
+        txt(a, 't = ' + fr.toFixed(2).replace('.', ',') + ' T', x1, fs + 4, C.repere, fs, 'right', true, true);
+      }
+      // spectre : 340 → 840 nm, visible en couleur
+      var yb = Math.round(H * .6), hb = 12, l0 = 340, l1 = 840, X = function(l){ return x0 + (l - l0) / (l1 - l0) * (x1 - x0); };
+      for(var l = l0; l < l1; l += 2){ var vis = l >= 380 && l < 800; g.fillStyle = vis ? 'rgb(' + spectre(l).join(',') + ')' : C.line; g.fillRect(X(l), yb, X(l + 2) - X(l) + .6, hb); }
+      txt(a, 'UV', X(360), yb + hb - 2, C.mut, fs - 2, 'center'); txt(a, 'IR', X(820), yb + hb - 2, C.mut, fs - 2, 'center');
+      [400, 500, 600, 700, 800].forEach(function(v){ seg(g, X(v), yb + hb, X(v), yb + hb + 3, C.mut, 1); txt(a, v === 800 ? '800 nm' : String(v), X(v), yb + hb + fs + 3, C.mut, fs - 1.5, v === 800 ? 'right' : 'center'); });
+      var xq = X(clamp(lam, l0, l1));
+      g.beginPath(); g.moveTo(xq, yb - 1); g.lineTo(xq - 5, yb - 9); g.lineTo(xq + 5, yb - 9); g.closePath(); g.fillStyle = C.ink; g.fill();
+      // valeurs
+      var f = 3e8 / (lam * 1e-9), T = 1 / f, yr = yb + hb + fs * 2.7, em = p.montre === 'valeurs', vis2 = lam >= 400 && lam <= 800;
+      txt(a, 'λ = ' + Math.round(lam) + ' nm  ' + (vis2 ? '(' + nomCouleur(lam) + ')' : lam < 400 ? '(UV : invisible)' : '(IR : invisible)'), x0, yr, C.ink, fs, 'left', true);
+      txt(a, 'f = c/λ = ' + sci(f, 1) + ' Hz', x0, yr + fs * 1.6, em ? C.mesure : C.ink, fs + (em ? 1 : 0), 'left', em);
+      txt(a, 'T = 1/f = ' + sci(T, 1) + ' s', x0, yr + fs * 3.2, em ? C.mesure : C.ink, fs + (em ? 1 : 0), 'left', em);
+    }
+  };
+
+  /* 4. echelles : zoom arrière sur l'axe du temps, de quelques femtosecondes à une seconde ; la période de la
+        lumière comparée aux temps d'intégration des capteurs. montre:'capteurs' parcourt les capteurs. */
+  SC.echelles = {
+    alt:"Zoom arrière sur le temps : la période de la lumière, environ 2 femtosecondes, comparée au temps d'intégration des capteurs",
+    ratio:.8, hmin:225, hmax:330, duree:17, fixe:16,
+    draw:function(a, g, W, H, t){
+      var fs = taille(W), cap = a.p.montre === 'capteurs', T = 2e-15, zT = Math.log10(T);
+      var SENS = [[zT, 'T', 'période de la lumière', '≈ 2 fs', C.onde], [-9, 'photodiode', 'photodiode rapide', '≈ 1 ns', C.vert],
+                  [Math.log10(1 / 30), 'œil', 'œil', '≈ 1/30 s', C.repere], [0, 'capteur thermique', 'capteur thermique', '≈ 1 s', C.mesure]];
+      var lx0 = 14, lx1 = W - 14, z0 = -15.5, z1 = 1, LX = function(z){ return lx0 + (z - z0) / (z1 - z0) * (lx1 - lx0); };
+      var yl = Math.round(cap ? H * .36 : H * .8), z, hi = -1;
+      if(cap){ hi = Math.floor(t / 3.4) % 4; z = SENS[hi][0]; }
+      else z = palier(t, [[0, Math.log10(5 * T)], [2, 0]], 12);
+      // axe logarithmique
+      seg(g, lx0, yl, lx1, yl, C.ink, 1.2);
+      for(var e = -15; e <= 1; e++){ var xe = LX(e); seg(g, xe, yl, xe, yl + (e % 3 === 0 ? 5 : 3), C.mut, 1); if(e % 3 === 0 && e <= 0) txt(a, e === 0 ? '1 s' : '10^{' + (e < 0 ? '−' + (-e) : e) + '}', xe, yl + fs + 6, C.mut, fs - 1.5, e === 0 ? 'center' : 'center'); }
+      SENS.forEach(function(sn, q){
+        var xs = LX(sn[0]), on = cap ? q === hi : z >= sn[0] - .02, c = on ? sn[4] : C.mut, rang = q === 3 ? 2 : 1;
+        g.beginPath(); g.moveTo(xs, yl - 2); g.lineTo(xs - 4.5, yl - 9); g.lineTo(xs + 4.5, yl - 9); g.closePath(); g.fillStyle = c; g.fill();
+        var lab = sn[1], al = q === 3 ? 'right' : q === 0 ? 'left' : 'center', xt = q === 3 ? lx1 : q === 0 ? xs - 3 : xs;
+        if(rang === 2) seg(g, xs, yl - 9, xs, yl - 13 - fs * 1.3, c, 1);
+        txt(a, lab, xt, yl - 13 - (rang - 1) * fs * 1.4, c, fs - (on ? 0 : 1), al, on, true);
+      });
+      if(cap){
+        var yr = yl + fs * 3.4;
+        SENS.forEach(function(sn, q){
+          var on = q === hi, yy = yr + q * fs * 1.75;
+          txt(a, (q === 0 ? 'période T ' : 'τ_R ' + sn[2] + ' ') + sn[3], lx0, yy, on ? sn[4] : C.mut, fs, 'left', on);
+          if(q > 0 && on) txt(a, '≈ ' + sci(Math.pow(10, sn[0]) / T, 0) + ' T', lx1, yy, sn[4], fs, 'right', true);
+        });
+        txt(a, 'toujours τ_R ≫ T : le capteur moyenne', lx0, H - 8, C.ink, fs, 'left', true);
+        return;
+      }
+      // durée de la fenêtre observée, portée sur l'axe logarithmique
+      var xz = LX(z); g.globalAlpha = .4; seg(g, lx0, yl, xz, yl, C.ink, 4); g.globalAlpha = 1; rond(g, xz, yl, 4, C.ink);
+      // le signal dans la fenêtre [0, Δ]
+      var D = Math.pow(10, z), N = D / T, xl = 14, xr = W - 14, ys = Math.round(H * .24), As = Math.round(H * .11), ppp = (xr - xl) / N;
+      seg(g, xl, ys, xr, ys, C.line, 1);
+      if(ppp >= 3) courbe(g, xl, xr, function(x){ return ys - As * Math.cos(TAU * (x - xl) / ppp); }, C.onde, 2, Math.min(1.5, ppp / 6));
+      else {
+        g.fillStyle = C.onde; g.globalAlpha = .28; g.fillRect(xl, ys - As, xr - xl, 2 * As); g.globalAlpha = 1;
+        seg(g, xl, ys - As, xr, ys - As, C.onde, 1.6); seg(g, xl, ys + As, xr, ys + As, C.onde, 1.6);
+        txt(a, 'oscillations trop serrées pour être tracées', (xl + xr) / 2, ys + fs * .35, C.ink, fs - 1, 'center', false, true);
+      }
+      txt(a, 's(M,t)', xl, ys - As - 6, C.onde, fs, 'left', true, true);
+      txt(a, '0', xl, ys + As + fs + 4, C.mut, fs - 1, 'left'); txt(a, duree(D), xr, ys + As + fs + 4, C.ink, fs, 'right', true);
+      var yt = ys + As + fs * 3.1;
+      txt(a, 'fenêtre : ' + duree(D) + ' ≈ ' + (N < 1000 ? Math.round(N) : sci(N, 0)) + ' périodes', xl, yt, C.ink, fs, 'left', true);
+      var msg = z < -12 ? 'une période T ≈ 2·10^{−15} s : aucun capteur ne suit' : z < -8.5 ? 'même un capteur rapide moyenne des millions de T' : z < -1.6 ? 'on recule encore : vers l\'œil' : 'l\'œil moyenne sur ≈ 10^{13} périodes';
+      txt(a, msg, xl, yt + fs * 1.6, C.repere, fs, 'left', false);
+    }
+  };
+
+  /* 5. det : s(t), s²(t) et la sortie du capteur, moyenne de s² sur son temps d'intégration τ_R (fenêtre
+        jaune). τ_R ≫ T : sortie constante s0²/2. varier:'phi' : la phase change, la mesure ne bouge pas. */
+  SC.det = {
+    alt:"Le signal s(t), son carré, et la sortie du capteur qui moyenne s² sur son temps d'intégration",
+    ratio:.98, hmin:255, hmax:390, duree:18, fixe:17,
+    regl:function(p){ return p.varier === 'phi'
+      ? {lab:'φ', min:0, max:360, pas:5, val:0, aria:"Phase de l'onde, en degrés", fmt:function(v){ return Math.round(v) + '°'; }}
+      : {lab:'τ<sub>R</sub>/T', min:-.3, max:2, pas:.05, val:-.3, aria:"Temps d'intégration du capteur, en périodes (échelle logarithmique)", fmt:function(v){ var x = Math.pow(10, v); return nb(x, x < 10 ? 1 : 0); }}; },
+    draw:function(a, g, W, H, t){
+      var fs = taille(W), phiM = a.p.varier === 'phi', tau, phi = 0;
+      if(phiM){ tau = 40; phi = a.manuel ? a.v * Math.PI / 180 : TAU * ((t / 12) % 1); if(!a.manuel) majCurseur(a, (phi * 180 / Math.PI) % 360); }
+      else { var z = a.manuel ? a.v : palier(t, [[0, -.3], [5.5, Math.log10(3)], [11, Math.log10(30)]], .9); if(!a.manuel) majCurseur(a, z); tau = Math.pow(10, z); }
+      var u = t * .5, Tw = 5, xl = 10, xr = W - 10, X = function(v){ return xr - (u - v) / Tw * (xr - xl); };
+      var hr = (H - 8 - fs * 2.2) / 3, rows = [0, 1, 2].map(function(i){ var top = 6 + i * hr; return {top:top, a:top + fs + 7, b:top + hr - 5}; });
+      var s = function(v){ return Math.cos(TAU * v - phi); };
+      var Dm = function(v){ return .5 + (Math.sin(2 * (TAU * v - phi)) - Math.sin(2 * (TAU * (v - tau) - phi))) / (8 * Math.PI * tau); };
+      // fenêtre d'intégration (lignes 1 et 2)
+      var xw = Math.max(xl, X(u - tau));
+      g.fillStyle = C.mesure; g.globalAlpha = .1; g.fillRect(xw, rows[0].a - 4, xr - xw, rows[1].b - rows[0].a + 6); g.globalAlpha = 1;
+      seg(g, xw, rows[0].a - 4, xw, rows[1].b + 2, C.mesure, 1.2, [4, 3]);
+      var Y0 = function(v){ var R = rows[0]; return (R.a + R.b) / 2 - v * (R.b - R.a) / 2; };
+      var Y1 = function(v){ var R = rows[1]; return R.b - v * (R.b - R.a); };
+      var Y2 = function(v){ var R = rows[2]; return R.b - v * (R.b - R.a); };
+      // ligne 1 : s(t) ; la cote τ_R d'abord, l'étiquette ensuite (son halo coupe la cote)
+      seg(g, xl, Y0(0), xr, Y0(0), C.line, 1);
+      courbe(g, xl, xr, function(x){ return Y0(s(u - (xr - x) / (xr - xl) * Tw)); }, C.onde, 2.2);
+      if(xw > xl + 18){ dbl(g, xw, rows[0].top + fs * .55, xr, rows[0].top + fs * .55, C.mesure, 1.2); txt(a, 'τ_R', Math.max((xw + xr) / 2, xl + 150), rows[0].top + fs * .55 - 4, C.mesure, fs, 'center', true, true); }
+      else txt(a, 'τ_R déborde du cadre', xr, rows[0].top + fs, C.mesure, fs - 1, 'right', true, true);
+      txt(a, 's(t) = s_0 cos(ωt − φ)', xl, rows[0].top + fs, C.onde, fs, 'left', true, true);
+      // ligne 2 : s²(t), aire sous la courbe dans la fenêtre
+      txt(a, 's^2(t)', xl, rows[1].top + fs, C.carre, fs, 'left', true, true);
+      seg(g, xl, Y1(0), xr, Y1(0), C.line, 1);
+      g.beginPath(); g.moveTo(xw, Y1(0));
+      for(var x = xw; x <= xr + .01; x += 1.5){ var v = s(u - (xr - x) / (xr - xl) * Tw); g.lineTo(x, Y1(v * v)); }
+      g.lineTo(xr, Y1(0)); g.closePath(); g.fillStyle = C.carre; g.globalAlpha = .22; g.fill(); g.globalAlpha = 1;
+      courbe(g, xl, xr, function(x){ var v = s(u - (xr - x) / (xr - xl) * Tw); return Y1(v * v); }, C.carre, 2);
+      // ligne 3 : sortie du capteur
+      txt(a, 'capteur : ⟨s^2⟩ sur τ_R', xl, rows[2].top + fs, C.mesure, fs, 'left', true, true);
+      seg(g, xl, Y2(0), xr, Y2(0), C.line, 1);
+      seg(g, xl, Y2(.5), xr, Y2(.5), C.ink, 1, [5, 4]); txt(a, 's_0^2/2', xr, Y2(.5) - 4, C.ink, fs - 1, 'right', false, true);
+      courbe(g, xl, xr, function(x){ return Y2(Dm(u - (xr - x) / (xr - xl) * Tw)); }, C.mesure, 2.4);
+      rond(g, xr, Y2(Dm(u)), 3.4, C.mesure);
+      var msg;
+      if(phiM) msg = 'φ = ' + Math.round(((phi * 180 / Math.PI) % 360 + 360) % 360) + '° : s se décale, la mesure reste s_0^2/2';
+      else if(tau < 1.5) msg = 'τ_R ~ T : la sortie oscille encore';
+      else if(tau < 10) msg = 'τ_R = ' + nb(tau, 0) + ' T : la sortie ondule à peine';
+      else msg = 'τ_R ≫ T : sortie constante, I = s_0^2/2';
+      txt(a, msg, xl, H - 7, C.ink, fs, 'left', true);
+    }
+  };
+
+  /* 6. cos2 : cos² oscille entre 0 et 1 autour de 1/2 ; les lobes au-dessus et au-dessous de 1/2 se compensent,
+        et la moyenne sur [0, τ] tend vers 1/2 quand τ grandit devant T. */
+  SC.cos2 = {
+    alt:"Le carré du cosinus oscille entre 0 et 1 autour de un demi ; sa moyenne sur une durée croissante tend vers un demi",
+    ratio:.8, hmin:225, hmax:330, duree:15, fixe:14.9,
+    draw:function(a, g, W, H, t){
+      var fs = taille(W), n = W < 420 ? 4 : 6, xl = 32, xr = W - 10, yt = fs * 2 + 16, yb = H - fs * 3.6;
+      var X = function(v){ return xl + v / n * (xr - xl); }, Y = function(v){ return yb - v * (yb - yt); }, U = function(x){ return (x - xl) / (xr - xl) * n; };
+      var f = function(v){ var c = Math.cos(TAU * v); return c * c; };
+      var p1 = clamp(t / 3.2, 0, 1), p2 = clamp((t - 3.4) / 3.6, 0, 1), p3 = clamp((t - 7.4) / 6.8, 0, 1);
+      seg(g, xl, yb, xr, yb, C.line, 1); seg(g, xl, yt - 6, xl, yb, C.line, 1);
+      txt(a, '1', xl - 6, Y(1) + 4, C.mut, fs - 1, 'right'); txt(a, '0', xl - 6, yb + 4, C.mut, fs - 1, 'right');
+      txt(a, '1/2', xl - 4, Y(.5) + 4, C.ink, fs - 1, 'right', true);
+      for(var m = 1; m <= n; m++){ seg(g, X(m), yb, X(m), yb + 4, C.mut, 1); txt(a, m === 1 ? 'T' : m + 'T', X(m), yb + fs + 4, C.mut, fs - 1, 'center'); }
+      seg(g, xl, Y(.5), xr, Y(.5), C.ink, 1, [5, 4]);
+      if(p2 > 0){   // lobes au-dessus (+) et au-dessous (−) de 1/2
+        var xe = X(n * p2);
+        for(var x = xl; x < xe; x += 1){ var v = f(U(x + .5)); g.fillStyle = v >= .5 ? C.carre : C.onde; g.globalAlpha = .26; g.fillRect(x, Math.min(Y(v), Y(.5)), 1.05, Math.abs(Y(v) - Y(.5))); }
+        g.globalAlpha = 1;
+        for(var q = 0; q < 2 * n; q++){   // cos² a pour période T/2 : lobe + centré en q/2, lobe − en q/2 + 1/4
+          var c0 = q / 2, c1 = q / 2 + .25;
+          if(q > 0 && X(c0 + .12) <= xe) txt(a, '+', X(c0), Y(.78) + 4, C.carre, fs + 2, 'center', true, true);
+          if(X(c1 + .12) <= xe) txt(a, '−', X(c1), Y(.2) + 4, C.onde, fs + 2, 'center', true, true);
+        }
+      }
+      courbe(g, xl, X(n * p1), function(x){ return Y(f(U(x))); }, C.carre, 2.4, 1);
+      var titre = p3 > 0 ? 'moyenne de cos^2 sur [0, τ]' : p2 > 0 ? 'cos^2 = 1/2 + (1/2) cos 2(ωt − φ)' : 'cos^2(ωt − φ) oscille entre 0 et 1';
+      txt(a, titre, xl - 22, fs + 4, C.ink, fs, 'left', true);
+      if(p3 > 0){
+        var te = Math.max(.04, n * p3), moy = function(v){ return .5 + Math.sin(2 * TAU * v) / (4 * TAU * v); };   // (1/τ)∫₀^τ cos²(2πv)dv = 1/2 + sin(4πτ)/(8πτ)
+        courbe(g, X(.04), X(te), function(x){ return Y(moy(Math.max(.04, U(x)))); }, C.mesure, 2.6, 1);
+        var mv = moy(te); rond(g, X(te), Y(mv), 4, C.mesure);
+        txt(a, 'τ = ' + nb(te, 1) + ' T → moyenne ' + nb(mv, 3), xl - 22, fs * 2 + 7, C.mesure, fs, 'left', true);
+      } else if(p2 > 0) txt(a, 'le terme oscillant fait autant de + que de −', xl - 22, fs * 2 + 7, C.mut, fs - 1, 'left');
+      if(t > 13.2) txt(a, '⟨cos^2⟩ = 1/2 dès que τ_R ≫ T, d\'où I = s_0^2/2', xl - 22, H - 8, C.ink, fs, 'left', true);
+      else txt(a, 't', xr, yb + fs * 2.4, C.mut, fs - 1, 'right');
+    }
+  };
+
+  /* 7. retard : une onde part de O et atteint M avec le retard τ_M = OM/c ; en M on retrouve le signal de O
+        décalé : s(M,t) = s(O, t − τ_M). montre:'phi' : régime établi, deux cadrans tournant à ω montrent le
+        retard de phase φ(M) = ωτ_M. */
+  SC.retard = {
+    alt:"Onde partant de O et atteignant M avec le retard tau M ; les signaux en O et en M sont identiques mais décalés",
+    ratio:1, hmin:260, hmax:400, duree:16, fixe:15.5,
+    regl:function(p){ return {lab:'OM', min:.25, max:3, pas:.05, val:p.montre === 'phi' ? 1.25 : 1.5, aria:"Distance OM, en longueurs d'onde", fmt:function(v){ return nb(v, 2) + ' λ'; }}; },
+    draw:function(a, g, W, H, t){
+      var fs = taille(W), phiM = a.p.montre === 'phi', OM = a.v, Tv = 1.6, w = TAU / Tv;
+      var xO = 24, lp = (W - xO - 24) / 3.35, c = lp / Tv, xM = xO + OM * lp, tauM = OM * Tv, ton = .6;
+      var L = phiM ? {yA:.36, yO:.64, yM:.86, Ar:.058} : {yA:.25, yO:.6, yM:.83, Ar:.065};
+      var yA = Math.round(H * L.yA), A = Math.round(H * .072), Ar = H * L.Ar, yO = Math.round(H * L.yO), yM = Math.round(H * L.yM);
+      var sO = function(tt){ return phiM ? Math.cos(w * tt) : (tt < ton ? 0 : Math.sin(w * (tt - ton))); };   // signal en O
+      // l'onde le long de l'axe : s(x,t) = s(O, t − (x − xO)/c)
+      seg(g, xO, yA, W - 8, yA, C.line, 1);
+      courbe(g, xO, W - 8, function(x){ return yA - A * sO(t - (x - xO) / c); }, C.onde, 2.2);
+      if(!phiM && t > ton){
+        var xf = xO + c * (t - ton);
+        if(xf < W - 8){ seg(g, xf, yA - A - 5, xf, yA + A + 5, C.mut, 1, [3, 3]); txt(a, 'front de l\'onde', clamp(xf, 52, W - 52), yA - A - 9, C.mut, fs - 1, 'center', false, true); }
+      }
+      var vO = sO(t), vM = sO(t - tauM);
+      seg(g, xO, yA, xO, yA - A * vO, C.vert, 3); point(a, xO, yA - A * vO, C.vert);
+      seg(g, xM, yA, xM, yA - A * vM, C.repere, 3); point(a, xM, yA - A * vM, C.repere);
+      txt(a, 'O', xO - 7, yA + fs * .4, C.vert, fs + 1, 'right', true, true);
+      txt(a, 'M', xM + 7, yA + fs + 2, C.repere, fs + 1, 'left', true, true);
+      var yc = yA + A + 10; dbl(g, xO, yc, xM, yc, C.mut, 1.2); txt(a, 'OM', (xO + xM) / 2, yc + fs + 2, C.mut, fs - 1, 'center', false, true);
+      // relevés en O et en M
+      var xl = 10, xr = W - 10;
+      seg(g, xl, yO, xr, yO, C.line, 1); seg(g, xl, yM, xr, yM, C.line, 1);
+      if(phiM){
+        var Tw = 3 * Tv, phi = w * tauM, Xp = function(tt){ return xr - (t - tt) / Tw * (xr - xl); };
+        courbe(g, xl, xr, function(x){ return yO - Ar * Math.cos(w * (t - (xr - x) / (xr - xl) * Tw)); }, C.vert, 2);
+        courbe(g, xl, xr, function(x){ return yM - Ar * Math.cos(w * (t - (xr - x) / (xr - xl) * Tw) - phi); }, C.repere, 2);
+        var tk = Math.floor((t - tauM) / Tv) * Tv; if(Xp(tk) < xl + 4) tk += Tv;   // une même crête : en O à tk, en M à tk + τ_M
+        if(Xp(tk + tauM) <= xr && Xp(tk) >= xl){ fleche(g, Xp(tk), yO - Ar, Xp(tk + tauM), yM - Ar - 2, C.ink, 1, 6); txt(a, 'τ_M', (Xp(tk) + Xp(tk + tauM)) / 2 + 7, (yO + yM) / 2 + 4, C.ink, fs, 'left', true, true); }
+        // cadrans : O et M tournent à ω ; M est en retard de φ
+        var rd = clamp(H * .075, 14, 24), yD = Math.round(H * .13), cx1 = W * .3, cx2 = W * .72;
+        var cad = function(cx, th, col, lab){
+          g.beginPath(); g.arc(cx, yD, rd, 0, TAU); g.strokeStyle = C.mut; g.lineWidth = 1.3; g.stroke();
+          fleche(g, cx, yD, cx + rd * Math.sin(th), yD - rd * Math.cos(th), col, 2.2, 6); txt(a, lab, cx - rd - 6, yD + fs * .4, col, fs + 1, 'right', true);
+        };
+        cad(cx1, w * t, C.vert, 'O'); cad(cx2, w * t - phi, C.repere, 'M');
+        seg(g, cx2, yD, cx2 + rd * Math.sin(w * t), yD - rd * Math.cos(w * t), C.vert, 1, [2, 2]);
+        var dp = ((phi % TAU) + TAU) % TAU;
+        if(dp > .08){ g.beginPath(); g.arc(cx2, yD, rd * .6, w * t - Math.PI / 2 - dp, w * t - Math.PI / 2); g.strokeStyle = C.repere; g.lineWidth = 2.6; g.stroke(); }
+        txt(a, 'φ', cx2 + rd + 6, yD + fs * .4, C.repere, fs + 1, 'left', true);
+        txt(a, 's(O,t)', xl, yO - Ar - 5, C.vert, fs, 'left', true, true); txt(a, 's(M,t)', xl, yM - Ar - 5, C.repere, fs, 'left', true, true);
+        txt(a, 'τ_M = ' + nb(OM, 2) + ' T → φ(M) = ωτ_M = ' + nb(phi, 2) + ' rad', xl, H - 7, C.ink, fs, 'left', true);
+      } else {
+        var tmax = 10, Xt = function(tt){ return xl + tt / tmax * (xr - xl); }, te = Math.min(t, tmax);
+        courbe(g, xl, Xt(te), function(x){ return yO - Ar * sO((x - xl) / (xr - xl) * tmax); }, C.vert, 2, 1);
+        courbe(g, xl, Xt(te), function(x){ return yM - Ar * sO((x - xl) / (xr - xl) * tmax - tauM); }, C.repere, 2, 1);
+        seg(g, Xt(ton), yO - Ar - 2, Xt(ton), yM + Ar, C.vert, 1, [3, 3]);
+        txt(a, 's(O,t)', xl, yO - Ar - 5, C.vert, fs, 'left', true, true); txt(a, 's(M,t)', xl, yM - Ar - 5, C.repere, fs, 'left', true, true);
+        if(t > ton + tauM){
+          seg(g, Xt(ton + tauM), yM - Ar - 2, Xt(ton + tauM), yM + Ar, C.repere, 1, [3, 3]);
+          var yy = yM + Ar + 7; dbl(g, Xt(ton), yy, Xt(ton + tauM), yy, C.ink, 1.3);
+          txt(a, 'τ_M = OM/c', (Xt(ton) + Xt(ton + tauM)) / 2, yy + fs + 2, C.ink, fs - 1, 'center', true, true);
+          var tc = ton + Tv / 4;   // première crête émise par O, retrouvée en M τ_M plus tard
+          if(t > tc + tauM && Xt(tc + tauM) < xr) fleche(g, Xt(tc), yO - Ar, Xt(tc + tauM), yM - Ar - 2, C.mut, 1, 6);
+          txt(a, 's(M,t) = s(O, t − τ_M)', xr, fs + 4, C.repere, fs + 1, 'right', true, true);
+        } else txt(a, t < ton ? 'O se met à vibrer…' : 'M attend l\'onde…', xr, fs + 4, C.mut, fs, 'right', false, true);
+      }
+    }
+  };
+
+  /* =================================== MOTEUR =================================== */
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function icone(n){ return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  function reglage(spec){
+    var sc = SC[spec.s], r = typeof sc.regl === 'function' ? sc.regl(spec) : sc.regl;
+    if(!r || spec.regl === false) return null;
+    var o = {}; for(var k in r) o[k] = r[k];
+    if(spec.val != null) o.val = spec.val;
+    return o;
+  }
+  /* HTML d'une animation (normaliseur des cartes, au chargement) : aucun accès au DOM ici. */
+  function html(spec){
+    var sc = spec && SC[spec.s];
+    if(!sc) throw new Error('ANIM : scène inconnue « ' + (spec && spec.s) + ' » (scènes : ' + Object.keys(SC).join(', ') + ')');
+    var n = REG.push(spec) - 1, r = reglage(spec);
+    var reg = r ? '<label class="anim-reg"><span class="anim-reg-l">' + r.lab + '</span><input type="range" min="' + r.min + '" max="' + r.max + '" step="' + r.pas + '" value="' + r.val + '" aria-label="' + esc(r.aria) + '"><output>' + r.fmt(r.val) + '</output></label>' : '<span class="anim-reg-vide"></span>';
+    return '<div class="anim-box anim-neuf" data-an="' + n + '">'
+      + '<div class="anim-scene"><canvas class="anim-cv" role="img" aria-label="' + esc(spec.alt || sc.alt) + '"></canvas></div>'
+      + '<div class="anim-bar"><button type="button" class="anim-btn" data-act="jouer" aria-label="' + (reduit ? 'Lire l\'animation' : 'Mettre en pause') + '">' + icone(reduit ? 'play' : 'pause') + '</button>'
+      + reg + '<button type="button" class="anim-btn" data-act="rejouer" aria-label="Rejouer depuis le début">' + icone('refresh') + '</button></div>'
+      + (spec.cap ? '<div class="anim-cap">' + spec.cap + '</div>' : '') + '</div>';
+  }
+  function majBouton(a){
+    if(!a.btn) return;
+    a.btn.innerHTML = icone(a.jouer ? 'pause' : 'play');
+    a.btn.setAttribute('aria-label', a.jouer ? 'Mettre en pause' : 'Lire l\'animation');
+  }
+  function majCurseur(a, v){   // la scène déroule son scénario : le curseur suit
+    if(!a.inp || a.manuel) return;
+    var r = a.r, q = Math.round(v / r.pas) * r.pas;
+    if(Math.abs(q - a.vAff) < r.pas / 2) return;
+    a.vAff = q; a.inp.value = q; if(a.out) a.out.textContent = r.fmt(q);
+  }
+  function dimensionner(a){
+    var W = a.boite.clientWidth; if(!W || W < 60) return false;
+    var sc = a.sc, H = Math.round(Math.max(sc.hmin || 180, Math.min(sc.hmax || 340, W * (sc.ratio || .7))));
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    a.W = W; a.H = H; a.d = d;
+    a.cv.width = Math.round(W * d); a.cv.height = Math.round(H * d); a.cv.style.height = H + 'px';
+    return true;
+  }
+  function dessiner(a){
+    if(!a.W && !dimensionner(a)) return;
+    if(!C) lirePalette();
+    if(!a.fond) a.fond = fondDe(a.boite);
+    var g = a.g; g.setTransform(a.d, 0, 0, a.d, 0, 0); g.clearRect(0, 0, a.W, a.H);
+    try{ a.sc.draw(a, g, a.W, a.H, a.t); }
+    catch(e){ a.jouer = false; if(!a.err){ a.err = 1; if(window.console && console.error) console.error('ANIM ' + a.p.s, e); } }
+  }
+  function boucle(now){
+    raf = 0;
+    var dt = Math.min(.05, Math.max(0, (now - tPrec) / 1000)), encore = false; tPrec = now;
+    for(var i = VIV.length - 1; i >= 0; i--){
+      var a = VIV[i];
+      if(!a.el.isConnected){ if(io) io.unobserve(a.el); if(ro) ro.unobserve(a.boite); a.el.__anim = null; VIV.splice(i, 1); continue; }
+      if(!a.vu || document.hidden) continue;
+      if(a.jouer){
+        a.t += dt; a.ecoule += dt; a.sale = true;
+        if(a.ecoule >= a.duree){ a.jouer = false; majBouton(a); } else encore = true;
+      }
+      if(a.sale){ a.sale = false; dessiner(a); }
+    }
+    if(encore) raf = requestAnimationFrame(boucle);
+  }
+  function relancer(){ if(!raf && DOM){ tPrec = performance.now(); raf = requestAnimationFrame(boucle); } }
+  function monter(el){
+    el.classList.remove('anim-neuf');
+    if(el.__anim) return;
+    var spec = REG[+el.getAttribute('data-an')], sc = spec && SC[spec.s];
+    var cv = el.querySelector('canvas.anim-cv'), g = sc && cv && cv.getContext ? cv.getContext('2d') : null;
+    if(!g) return;
+    var a = {el:el, cv:cv, g:g, boite:el.querySelector('.anim-scene'), sc:sc, p:spec, r:reglage(spec), t:0, ecoule:0,
+             duree:spec.duree || sc.duree || 16, jouer:!reduit, manuel:false, vu:!io, sale:true, st:{}, W:0, H:0, fond:null};
+    a.btn = el.querySelector('[data-act="jouer"]'); a.inp = el.querySelector('.anim-reg input'); a.out = el.querySelector('.anim-reg output');
+    a.v = a.inp ? +a.inp.value : 0; a.vAff = a.v;
+    if(reduit) a.t = sc.fixe != null ? sc.fixe : 0;
+    el.__anim = a;
+    a.btn.addEventListener('click', function(){
+      if(a.jouer) a.jouer = false; else { a.ecoule = 0; a.jouer = true; }
+      majBouton(a); a.sale = true; relancer();
+    });
+    el.querySelector('[data-act="rejouer"]').addEventListener('click', function(){
+      a.t = 0; a.ecoule = 0; a.manuel = false; a.jouer = true;
+      if(a.inp && a.r){ a.v = a.r.val; a.vAff = a.r.val; a.inp.value = a.r.val; if(a.out) a.out.textContent = a.r.fmt(a.r.val); }
+      majBouton(a); a.sale = true; relancer();
+    });
+    if(a.inp) a.inp.addEventListener('input', function(){
+      a.manuel = true; a.v = +a.inp.value; a.vAff = a.v; if(a.out) a.out.textContent = a.r.fmt(a.v);
+      if(!a.jouer && !reduit){ a.jouer = true; a.ecoule = Math.max(0, a.duree - 8); majBouton(a); }
+      a.sale = true; relancer();
+    });
+    // glisser sur le curseur ne doit pas noter la carte (glissé gauche/droite de #quizScreen)
+    el.querySelector('.anim-bar').addEventListener('touchstart', function(e){ e.stopPropagation(); }, {passive:true});
+    VIV.push(a);
+    if(io) io.observe(el);
+    if(ro) ro.observe(a.boite);
+    relancer();
+  }
+  function scan(){
+    scanPrevu = false;
+    var l = document.getElementsByClassName('anim-neuf'); if(!l.length) return;
+    if(!C) lirePalette();
+    Array.prototype.slice.call(l).forEach(monter);
+  }
+  function prevoirScan(){ if(!scanPrevu){ scanPrevu = true; (window.requestAnimationFrame || setTimeout)(scan); } }
+  function demarrer(){
+    if(pret || !DOM || !document.documentElement) return; pret = true;
+    if('IntersectionObserver' in window) io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ var a = e.target.__anim; if(!a) return; a.vu = e.isIntersecting; if(a.vu){ a.sale = true; relancer(); } });
+    }, {threshold:.1});
+    if('ResizeObserver' in window) ro = new ResizeObserver(function(es){
+      es.forEach(function(e){ var box = e.target.closest('.anim-box'), a = box && box.__anim; if(a && Math.round(e.contentRect.width) !== a.W){ a.W = 0; a.sale = true; } });
+      relancer();
+    });
+    else window.addEventListener('resize', function(){ VIV.forEach(function(a){ a.W = 0; a.sale = true; }); relancer(); });
+    new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++) if(ms[i].addedNodes.length){ prevoirScan(); return; } })
+      .observe(document.documentElement, {childList:true, subtree:true});
+    new MutationObserver(function(){ lirePalette(); VIV.forEach(function(a){ a.fond = null; a.sale = true; }); relancer(); })
+      .observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) relancer(); });
+    prevoirScan();
+  }
+  if(DOM){ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer(); }
+  return {html:html, scenes:SC, scan:scan};
+})();
+/* ===== /ANIM ===== */
 /* Normalisation : convertit le champ déclaratif `fig` en SVG ajouté à `exp`, UNE fois au
    chargement. Additif : ne touche pas `q` (donc qHash/SRS préservés). Protégé par try/catch :
    une figure invalide n'empêche jamais le chargement de l'app. */
@@ -17123,9 +17792,11 @@ function buildLiaisonRecap(){
        figures de changement de base, v309). */
     if(q && q.fig){ try{ q.exp=(q.exp?q.exp+'<br>':'')+(Array.isArray(q.fig)?'<div class="qfig-row">'+q.fig.map(function(s){return FIG(s);}).join('')+'</div>':FIG(q.fig)); }catch(e){ if(window.console&&console.error) console.error('FIG',e); } }
     if(q && q.fig3d){ try{ q.exp=(q.exp?q.exp+'<br>':'')+fig3dHTML(q.fig3d); }catch(e){ if(window.console&&console.error) console.error('FIG3D',e); } }
+    if(q && q.anim){ try{ q.exp=(q.exp?q.exp+'<br>':'')+ANIM.html(q.anim); }catch(e){ if(window.console&&console.error) console.error('ANIM',e); } }
     /* qfig : schéma affiché AU RECTO (côté question) quand il est indispensable pour répondre
        (ex. figure de changement de base). Rendu séparément de q.q → n'altère PAS le qHash/SRS. */
     if(q && q.qfig){ try{ q._qfigHtml=Array.isArray(q.qfig)?'<div class="qfig qfig-row">'+q.qfig.map(function(s){return '<div>'+FIG(s)+'</div>';}).join('')+'</div>':'<div class="qfig">'+FIG(q.qfig)+'</div>'; }catch(e){ if(window.console&&console.error) console.error('QFIG',e); } }
+    if(q && q.qanim){ try{ q._qfigHtml=(q._qfigHtml||'')+'<div class="qfig">'+ANIM.html(q.qanim)+'</div>'; }catch(e){ if(window.console&&console.error) console.error('QANIM',e); } }
     if(q && q.qimg && typeof LIAISON_IMG!=='undefined' && LIAISON_IMG[q.qimg]){ q._qfigHtml=(q._qfigHtml||'')+'<div class="qfig">'+liaisonImgHTML(q.qimg,'sch\u00e9ma normalis\u00e9 de la liaison',0)+'</div>'; }
     /* icono : planche du dossier iconographique de français, affichée AU RECTO (la question nomme l'œuvre). */
     if(q && q.icono && typeof ICONO_IMG!=='undefined' && ICONO_IMG[q.icono]){ q._qfigHtml=(q._qfigHtml||'')+'<div class="qfig"><img src="'+ICONO_IMG[q.icono].src+'" alt="'+ICONO_IMG[q.icono].alt+'" title="'+ICONO_IMG[q.icono].alt+'" style="max-width:100%;max-height:300px;background:#fff;border-radius:8px;padding:6px;box-sizing:border-box"></div>'; }
@@ -25473,6 +26144,29 @@ const JURY_DATA = [
    text:"Synthèse : on donne souvent la FTBF quand la FTBO est demandée, et la définition de la marge de phase n'est pas connue de tous. Le temps de réponse à 5 % ne vaut $3\\tau$ que pour un premier ordre. La stabilité au sens mathématique se caractérise par la condition EB-SB (entrée bornée, sortie bornée), pas par le premier dépassement. Pour une entrée en rampe, un système de classe deux donne une erreur de traînage nulle."},
   {concours:'ccinp', year:2021, subject:'si', theme:'Méthode & rédaction', type:'citation',
    text:"Le calcul n’est pas une fin en soi, il doit servir à valider ou invalider une solution."},
+  /* ——— CCINP TSI — oral de physique-chimie 2023 ; écrit de SII 2020 ; TP oral de SII 2022 — source : https://www.concours-commun-inp.fr/_resource/annales%20oraux/TSI/2023/Oral%202023%20Phy-Chimie%20-%20V4.pdf?download=true ; https://www.concours-commun-inp.fr/_attachment/annales-tsi-article/RAPPORT_TSI_SII_2020.pdf?download=true ; https://www.concours-commun-inp.fr/_resource/annales%20oraux/TSI/2022/Rapport%20Oral%202022%20TP%20SI.pdf?download=true ——— */
+  {concours:'ccinp', year:2023, subject:'physique', theme:'Mécanique', type:'synthese',
+   text:"Synthèse (oral) : il ne faut pas confondre le premier principe industriel et la relation de Bernoulli. Rappel : Bernoulli relie pression, vitesse et altitude le long d'une ligne de courant d'un écoulement parfait, stationnaire, incompressible et homogène, sans pièce mobile ni échange thermique ; le premier principe industriel est un bilan d'énergie sur un système ouvert, qui inclut travail utile et transfert thermique."},
+  {concours:'ccinp', year:2023, subject:'physique', theme:'Électricité & électromagnétisme', type:'synthese',
+   text:"Synthèse (oral) : peu de candidats donnent la condition d'oscillation d'un oscillateur quasi-sinusoïdal. À connaître : pour un amplificateur de gain $A$ bouclé sur un filtre de fonction de transfert $H(j\\omega)$, l'oscillation à la pulsation $\\omega_0$ exige $A\\,H(j\\omega_0)=1$ ; en pratique, on règle le gain légèrement au-dessus pour que les oscillations démarrent."},
+  {concours:'ccinp', year:2023, subject:'physique', theme:'Ondes', type:'synthese',
+   text:"Synthèse (oral, optique géométrique) : les lois de Snell-Descartes doivent être illustrées par un schéma où les angles sont correctement repérés ; la réflexion totale est bien expliquée qualitativement, mais son usage quantitatif est trop souvent faux. Rappel : elle n'existe que vers un milieu moins réfringent ($n_1 > n_2$), pour un angle d'incidence supérieur à l'angle limite $i_\\ell$ tel que $\\sin i_\\ell = n_2/n_1$."},
+  {concours:'ccinp', year:2023, subject:'physique', theme:'Ondes', type:'citation',
+   text:"En optique ondulatoire, les calculs de différence de marche ne sont pas réussis et tout le vocabulaire associé aux conditions d’interférences constructives ou destructives est souvent très approximatif."},
+  {concours:'ccinp', year:2023, subject:'physique', theme:'Chimie', type:'citation',
+   text:"Peu d'étudiants savent déterminer la direction et le sens du vecteur moment dipolaire sur une molécule de géométrie donnée."},
+  {concours:'ccinp', year:2023, subject:'physique', theme:'Méthode & rédaction', type:'citation',
+   text:"Il ne faut pas hésiter à choisir spontanément des notations pour certaines grandeurs numériques : les calculs mélangeant expressions littérales et valeurs numériques sont pénalisés. Il faut néanmoins veiller à choisir une notation qui n’est pas déjà utilisée dans l’exercice."},
+  {concours:'ccinp', year:2020, subject:'si', theme:'Chaîne de puissance', type:'synthese',
+   text:"Synthèse (hacheur + MCC) : beaucoup de chronogrammes proposés provoqueraient des courts-circuits ou correspondent à des circuits ouverts, et peu de candidats pensent à la diode de roue libre associée à l'interrupteur commandé, élément fondamental de cette commande. Le jury relève aussi une confusion fréquente entre quadrants et interrupteurs, et une irréversibilité de la transmission rarement prise en compte."},
+  {concours:'ccinp', year:2020, subject:'si', theme:'Chaîne de puissance', type:'synthese',
+   text:"Synthèse (alimentation électrique) : confusion fréquente entre puissance active (en W) et apparente (en VA), et entre formules du triphasé et du monophasé ; peu de candidats savent qu'il faut le neutre du réseau triphasé pour disposer d'une tension simple de 230 V ; le symbole du disjoncteur est très peu connu, et sa courbe de déclenchement « type C » est souvent confondue avec une capacité."},
+  {concours:'ccinp', year:2020, subject:'si', theme:'Liaisons & schéma cinématique', type:'citation',
+   text:"Rares sont les étudiants qui connaissent la notion d’ajustement. Le vocabulaire serré, ajusté, glissant n’est apparu que dans une très faible proportion de copies."},
+  {concours:'ccinp', year:2020, subject:'si', theme:'Informatique & numérique', type:'synthese',
+   text:"Synthèse : traduire l'évolution d'un diagramme d'état SysML en chronogramme donne des réponses souvent incohérentes, alors que lire et construire des chronogrammes est jugé essentiel pour un futur ingénieur. Pour un codeur incrémental, peu de candidats indiquent qu'il faut deux voies A et B décalées pour connaître le sens de rotation, et très peu savent en donner le principe de fonctionnement."},
+  {concours:'ccinp', year:2022, subject:'si', theme:'Méthode & rédaction', type:'citation',
+   text:"Les candidats doivent commencer par présenter aux examinateurs le système (sa fonction, son contexte d’utilisation, sa chaîne d’énergie et d’information, ...), ainsi que la ou les problématique(s) du sujet."},
 ];
 
 const JURY_THEMES_BY_SUBJECT = {
