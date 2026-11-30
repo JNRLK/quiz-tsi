@@ -5175,18 +5175,19 @@ const TOPICS = {
   /* ===== MATHÉMATIQUES — seconde année (programme officiel 2021) ===== */
   "m2_algebre_compl": { "name": "1. Compléments d'algèbre linéaire", "family": "algebre", "raw": "#8b5cf6", "subject": "maths", "level": "tsi2" },
   "m2_determinants": { "name": "2. Déterminants", "family": "algebre", "raw": "#a78bfa", "subject": "maths", "level": "tsi2" },
-  "m2_reduction": { "name": "3. Réduction des endomorphismes", "family": "algebre", "raw": "#c4b5fd", "subject": "maths", "level": "tsi2" },
-  "m2_courbes": { "name": "4. Fonctions vectorielles et courbes paramétrées", "family": "geometrie", "raw": "#0ea5e9", "subject": "maths", "level": "tsi2" },
-  "m2_integ_quelconque": { "name": "5. Intégration sur un intervalle quelconque", "family": "analyse", "raw": "#ef4444", "subject": "maths", "level": "tsi2" },
-  "m2_series_num": { "name": "6. Séries numériques", "family": "analyse", "raw": "#f87171", "subject": "maths", "level": "tsi2" },
-  "m2_series_entieres": { "name": "7. Séries entières", "family": "analyse", "raw": "#fca5a5", "subject": "maths", "level": "tsi2" },
-  "m2_prehilbertien": { "name": "8. Espaces préhilbertiens réels et euclidiens", "family": "geometrie", "raw": "#38bdf8", "subject": "maths", "level": "tsi2" },
-  "m2_fourier": { "name": "9. Séries de Fourier", "family": "analyse", "raw": "#dc2626", "subject": "maths", "level": "tsi2" },
-  "m2_va_finies": { "name": "10. Variables aléatoires finies (compléments)", "family": "proba_denom", "raw": "#f43f5e", "subject": "maths", "level": "tsi2" },
-  "m2_proba_denombrable": { "name": "11. Probabilités sur un univers dénombrable", "family": "proba_denom", "raw": "#fb7185", "subject": "maths", "level": "tsi2" },
-  "m2_va_discretes": { "name": "12. Variables aléatoires discrètes", "family": "proba_denom", "raw": "#fda4af", "subject": "maths", "level": "tsi2" },
-  "m2_edl_lineaires": { "name": "13. Équations différentielles linéaires", "family": "analyse", "raw": "#b91c1c", "subject": "maths", "level": "tsi2" },
-  "m2_fonctions_pv": { "name": "14. Fonctions de plusieurs variables", "family": "analyse", "raw": "#ef4444", "subject": "maths", "level": "tsi2" },
+  "m2_reduction": { "name": "3. Éléments propres", "family": "algebre", "raw": "#c4b5fd", "subject": "maths", "level": "tsi2" },
+  "m2_diagonalisation": { "name": "4. Diagonalisation", "family": "algebre", "raw": "#9333ea", "subject": "maths", "level": "tsi2" },
+  "m2_courbes": { "name": "5. Fonctions vectorielles et courbes paramétrées", "family": "geometrie", "raw": "#0ea5e9", "subject": "maths", "level": "tsi2" },
+  "m2_integ_quelconque": { "name": "6. Intégration sur un intervalle quelconque", "family": "analyse", "raw": "#ef4444", "subject": "maths", "level": "tsi2" },
+  "m2_series_num": { "name": "7. Séries numériques", "family": "analyse", "raw": "#f87171", "subject": "maths", "level": "tsi2" },
+  "m2_series_entieres": { "name": "8. Séries entières", "family": "analyse", "raw": "#fca5a5", "subject": "maths", "level": "tsi2" },
+  "m2_prehilbertien": { "name": "9. Espaces préhilbertiens réels et euclidiens", "family": "geometrie", "raw": "#38bdf8", "subject": "maths", "level": "tsi2" },
+  "m2_fourier": { "name": "10. Séries de Fourier", "family": "analyse", "raw": "#dc2626", "subject": "maths", "level": "tsi2" },
+  "m2_va_finies": { "name": "11. Variables aléatoires finies (compléments)", "family": "proba_denom", "raw": "#f43f5e", "subject": "maths", "level": "tsi2" },
+  "m2_proba_denombrable": { "name": "12. Probabilités sur un univers dénombrable", "family": "proba_denom", "raw": "#fb7185", "subject": "maths", "level": "tsi2" },
+  "m2_va_discretes": { "name": "13. Variables aléatoires discrètes", "family": "proba_denom", "raw": "#fda4af", "subject": "maths", "level": "tsi2" },
+  "m2_edl_lineaires": { "name": "14. Équations différentielles linéaires", "family": "analyse", "raw": "#b91c1c", "subject": "maths", "level": "tsi2" },
+  "m2_fonctions_pv": { "name": "15. Fonctions de plusieurs variables", "family": "analyse", "raw": "#ef4444", "subject": "maths", "level": "tsi2" },
   /* ===== PHYSIQUE-CHIMIE — seconde année (programme officiel 2021) ===== */
   "p2_statique_fluides": { "name": "1. Statique des fluides et identités thermodynamiques", "family": "ph_thermo", "raw": "#f97316", "subject": "physique", "level": "tsi2" },
   "p2_diagrammes": { "name": "2. Diagrammes d'état des fluides réels purs", "family": "ph_thermo", "raw": "#fb923c", "subject": "physique", "level": "tsi2" },
@@ -15230,6 +15231,67 @@ const QUESTIONS = [
   {topic:"p2_ondes_lumineuses",mode:"qcm",q:"Une onde monochromatique d'amplitude $s_0$ éclaire un capteur. Si l'on change sa phase $\\varphi(M)$, que devient l'intensité mesurée ?",choices:[{t:"Elle ne change pas : $I=\\dfrac{s_0^2}{2}$ quelle que soit $\\varphi(M)$",c:true},{t:"Elle varie comme $\\cos\\varphi(M)$",c:false},{t:"Elle varie comme $\\cos^2\\varphi(M)$",c:false},{t:"Elle s'annule pour $\\varphi(M)=\\dfrac{\\pi}{2}$",c:false}],answer:"Elle <b>ne change pas</b> : $I=\\dfrac{s_0^2}{2}$ ne dépend pas de $\\varphi(M)$. Un capteur ne voit pas la phase d'une onde seule.",exp:"Changer $\\varphi$ décale $s^2$ dans le temps sans changer sa moyenne sur $\\tau_R\\gg T$. Pour rendre visible une différence de phase, il faudra superposer deux ondes : ce seront les interférences.",anim:{s:"det",varier:"phi"}},
   {topic:"p2_ondes_lumineuses",mode:"flash",q:"Une onde met la durée $\\tau_M$ pour aller de $O$ à $M$. Exprime $s(M,t)$ à l'aide de la vibration en $O$.",answer:"$$s(M,t)=s(O,\\,t-\\tau_M)$$ $M$ reproduit, avec le retard $\\tau_M$, ce que faisait $O$ (même amplitude en l'absence d'absorption).",exp:"Dans le vide, $\\tau_M=\\dfrac{OM}{c}$. C'est le point de départ du cours pour exprimer le retard de phase $\\varphi(M)$. AU programme TSI2 (3.1 : retard de phase et durée de propagation).",anim:{s:"retard",montre:"tau"}},
   {topic:"p2_ondes_lumineuses",mode:"flash",q:"Avec $s(O,t)=s_0\\cos(\\omega t)$ et $s(M,t)=s(O,t-\\tau_M)$, exprime le retard de phase $\\varphi(M)$.",answer:"$s(M,t)=s_0\\cos[\\omega(t-\\tau_M)]$<br>soit $s(M,t)=s_0\\cos(\\omega t-\\omega\\tau_M)$, d'où $$\\varphi(M)=\\omega\\,\\tau_M$$",exp:"Dans le vide, $\\tau_M=\\dfrac{OM}{c}$ donne $\\varphi(M)=\\dfrac{2\\pi\\,OM}{\\lambda}$ : le retard de phase augmente de $2\\pi$ par longueur d'onde parcourue. AU programme TSI2 (« Exprimer le retard de phase en un point en fonction de la durée de propagation »).",anim:{s:"retard",montre:"phi"}},
+  /* ===== TSI2 — MATHÉMATIQUES, chapitre « 4. Diagonalisation » (m2_diagonalisation) : 30 flashcards,
+     cours du professeur « Chapitre 11 : Réduction des endomorphismes et des matrices carrées » (PDF du 29/11/2026).
+     Non repris car déjà en ligne : §1 (matrice de passage, changement de base : matrices_al, m2_algebre_compl),
+     Propriété 4 (trace et déterminant : carte ★ du 09/11), §4.3 (système différentiel, structure, Cauchy, méthode :
+     m2_edl_lineaires), équation y''+ay'+by=0 et matrice compagnon (m2_edl_lineaires, carte ★ du 09/11).
+     Comparaison : cours et fiche méthodes « Réduction » de la TSI2 d'Artaud (J.-M. Cabrera, 2026-27) et
+     Cours_2TSI-2021 : 3 compléments (matrice à valeur propre unique, réelle non trigonalisable sur R, piège
+     P^k D^k P^-k) ; convention de signe différente pour l'équation caractéristique des suites (Artaud). ===== */
+
+  /* --- Diagonalisation (§2) --- */
+  {topic:"m2_diagonalisation",mode:"flash",q:"Quand dit-on qu'un endomorphisme $f$ de $E$ est diagonalisable ?",answer:"S'il existe une base de $E$ dans laquelle sa matrice est <b>diagonale</b>, c'est-à-dire une base de <b>vecteurs propres</b> de $f$.",exp:"AU programme TSI2 (cours ch. 11, déf. 3). Équivaut à : sa matrice dans une base quelconque est semblable à une matrice diagonale."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Quand dit-on qu'une matrice $A\\in\\mathcal M_n(\\mathbb K)$ est diagonalisable ?",answer:"Si elle est <b>semblable</b> à une matrice diagonale : $A=PDP^{-1}$, avec $P$ inversible et $D$ diagonale.",exp:"AU programme TSI2 (cours ch. 11, déf. 4)."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Caractérise la diagonalisabilité de $f$ par ses sous-espaces propres ($\\lambda_1,\\dots,\\lambda_p$ distinctes).",answer:"$f$ diagonalisable $\\iff$ $$E=E_{\\lambda_1}(f)\\oplus\\dots\\oplus E_{\\lambda_p}(f)$$",exp:"AU programme TSI2 (cours ch. 11, th. 1 (ii)). La somme est toujours directe ; toute la question est qu'elle remplisse $E$."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Caractérise la diagonalisabilité de $f$ par les dimensions de ses sous-espaces propres.",answer:"$$\\sum_{i=1}^{p}\\dim E_{\\lambda_i}(f)=n$$",exp:"AU programme TSI2 (cours ch. 11, th. 1 (iii)). Critère le plus rapide quand les sous-espaces propres se lisent sans calcul : $\\chi_f$ est alors inutile (cours, remarque p. 5)."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Énonce la condition nécessaire et suffisante de diagonalisabilité par le polynôme caractéristique.",answer:"$\\chi_f$ <b>scindé</b> et $m(\\lambda)=\\dim E_\\lambda(f)$ pour toute $\\lambda\\in\\mathrm{Sp}(f)$.",exp:"AU programme TSI2 (cours ch. 11, th. 1 (iv)).",vig:"« $\\chi_A$ scindé » ne suffit pas : il donne seulement « trigonalisable »."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"$\\chi_f$ n'est pas scindé sur $\\mathbb K$ : que conclure ?",answer:"$f$ n'est <b>pas diagonalisable</b>, ni même trigonalisable, sur $\\mathbb K$.",exp:"Contraposée du th. 1 (iv) et du th. 5 (cours ch. 11). Ne se produit jamais sur $\\mathbb C$."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Énonce la condition suffisante de diagonalisabilité portant sur le nombre de valeurs propres.",answer:"$n$ valeurs propres <b>distinctes</b> ($\\chi_f$ scindé à racines simples) $\\Rightarrow$ $f$ diagonalisable.",exp:"AU programme TSI2 (cours ch. 11, th. 3) : chaque sous-espace propre est alors une droite.",vig:"Réciproque fausse : $I_n$ est diagonalisable avec une seule valeur propre."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Quelle est la marche à suivre pour décider si $A$ est diagonalisable ?",answer:"1. $\\chi_A$ non scindé : non.<br>2. Racines toutes simples : oui.<br>3. Sinon, comparer $\\dim E_\\lambda$ et $m(\\lambda)$ pour chaque racine multiple.",exp:"Cours ch. 11, méthode p. 4. Réflexe préalable (poly de TSI2) : une matrice symétrique réelle est diagonalisable.",vig:"CCINP 2026 : beaucoup traitent « la condition nécessaire ou la condition suffisante, mais pas les deux »."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"$A$ est diagonalisable : comment construire $P$ et $D$ telles que $A=PDP^{-1}$ ?",answer:"$P$ : une base de chaque sous-espace propre, mises bout à bout en colonnes.<br>$D$ : les valeurs propres, <b>dans le même ordre</b>.",exp:"Cours ch. 11, méthode p. 4 ; $P$ est la matrice de passage de la base canonique à la base propre.",vig:"$P$ et $D$ ne sont pas uniques : l'ordre des colonnes et le choix des bases changent."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"La matrice $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ est-elle diagonalisable dans $\\mathbb R$ ? dans $\\mathbb C$ ?",answer:"Pas dans $\\mathbb R$ ($\\chi=X^2+1$ non scindé) ; <b>oui</b> dans $\\mathbb C$, avec deux valeurs propres distinctes $\\pm i$.",exp:"Cours ch. 11, exemple 5.",vig:"Toujours préciser le corps : une matrice réelle peut être diagonalisable sur $\\mathbb C$ sans l'être sur $\\mathbb R$."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Pourquoi $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ n'est-elle pas diagonalisable ?",answer:"$\\chi=(X-1)^2$, mais $\\dim E_1=1\\lt2$.",exp:"$A-I_2$ est de rang $1$. Cours ch. 11, exemple 6 : $\\chi$ scindé ne suffit pas."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Donne $P$ et $D$ diagonalisant la matrice $A$ ci-dessous.",qctx:"$$A=\\begin{pmatrix}2&1&1\\\\1&2&1\\\\1&1&2\\end{pmatrix}$$",answer:"$D=\\mathrm{diag}(1,1,4)$, et $P$ de colonnes $(1,-1,0)$, $(1,0,-1)$, $(1,1,1)$.",exp:"$A-I_3$ est de rang $1$ : $E_1$ est le plan $x+y+z=0$. Lignes de somme $4$ : $E_4=\\mathrm{Vect}(1,1,1)$. Contrôle : $1+1+4=\\mathrm{tr}\\,A$. Cours ch. 11, exemple 7."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"$\\varphi:P\\mapsto P-(X+1)P'$ sur $\\mathbb R_n[X]$ est-il diagonalisable ?",answer:"<b>Oui</b> : sa matrice en base canonique est triangulaire, de diagonale $1-k$ ($0\\le k\\le n$), soit $n+1$ valeurs propres distinctes.",exp:"$\\varphi(X^k)=(1-k)X^k-kX^{k-1}$. Cours ch. 11, exemple 8."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Pourquoi un projecteur $p$ est-il diagonalisable ?",answer:"$E=\\mathrm{Ker}(p-\\mathrm{Id})\\oplus\\mathrm{Ker}\\,p$ : $E$ est la somme de ses sous-espaces propres $E_1$ et $E_0$.",exp:"AU programme TSI2 : « les projecteurs et les symétries sont des endomorphismes diagonalisables ». Symétrie : $E=E_1\\oplus E_{-1}$."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Énonce le théorème spectral, sous la forme vue dans ce chapitre.",answer:"Toute matrice <b>symétrique réelle</b> est diagonalisable dans $\\mathbb R$.",exp:"AU programme TSI2 ; la version complète (base orthonormée) vient au chapitre des espaces euclidiens. Il ne donne ni les valeurs propres ni les vecteurs propres.",vig:"CCINP 2022 : « La matrice doit être symétrique et réelle. »"},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Une matrice symétrique à coefficients complexes est-elle toujours diagonalisable ?",answer:"<b>Non</b> : $\\begin{pmatrix}1&i\\\\i&-1\\end{pmatrix}$ est non nulle mais de carré nul.",exp:"Seule valeur propre $0$, et la matrice n'est pas nulle : elle n'est pas diagonalisable. Cours ch. 11, remarque p. 4."},
+
+  /* --- Trigonalisation (§3) --- */
+  {topic:"m2_diagonalisation",mode:"flash",q:"Quand dit-on qu'une matrice carrée est trigonalisable ?",answer:"Si elle est semblable à une matrice <b>triangulaire supérieure</b>.",exp:"AU programme TSI2 (cours ch. 11, déf. 5 et 6). Toute matrice diagonalisable est trigonalisable ; la réciproque est fausse."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"À quelle condition une matrice (ou un endomorphisme) est-elle trigonalisable ?",answer:"Si et seulement si son polynôme caractéristique est <b>scindé</b>.",exp:"AU programme TSI2, démonstration hors programme (cours ch. 11, th. 5). Aucune technique de trigonalisation effective n'est au programme : l'énoncé guide."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Toute matrice complexe est-elle trigonalisable ? Et toute matrice réelle, dans $\\mathbb R$ ?",answer:"<b>Oui</b> dans $\\mathbb C$ (d'Alembert-Gauss) ; <b>non</b> dans $\\mathbb R$ : $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ ne l'est pas.",exp:"Sur $\\mathbb R$, $\\chi=X^2+1$ n'est pas scindé. Cours ch. 11, remarque p. 5 ; mise en garde reprise du cours de TSI2 d'Artaud."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"$f(x,y,z)=(y+z,\\,x,\\,z)$ sur $\\mathbb R^3$ : $f$ est-il diagonalisable ? trigonalisable ?",answer:"$\\chi_f=(X-1)^2(X+1)$ et $\\dim E_1(f)=1$ : <b>pas diagonalisable</b>, mais <b>trigonalisable</b>.",exp:"$A-I_3$ est de rang $2$ ; $\\chi_f$ est scindé. Cours ch. 11, exemple 10 : une base adaptée donne $T$ de diagonale $(-1,1,1)$."},
+
+  /* --- Applications (§4) --- */
+  {topic:"m2_diagonalisation",mode:"flash",q:"Si $A=PDP^{-1}$ avec $D=\\mathrm{diag}(\\lambda_1,\\dots,\\lambda_n)$, que vaut $A^k$ ?",answer:"$A^k=PD^kP^{-1}$, avec $D^k=\\mathrm{diag}(\\lambda_1^k,\\dots,\\lambda_n^k)$.",exp:"AU programme TSI2 ; récurrence sur $k$ (cours ch. 11, application 1).",vig:"Ni $P^kD^kP^{-k}$, ni $D^k$ (mise en garde de la fiche méthodes d'Artaud)."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Calcule $A^k$ pour la matrice $A$ ci-dessous.",qctx:"$$A=\\begin{pmatrix}2&1&1\\\\1&2&1\\\\1&1&2\\end{pmatrix}=I_3+J$$",answer:"$$A^k=I_3+\\frac{4^k-1}{3}\\,J$$",exp:"Par $A=PDP^{-1}$ avec $D=\\mathrm{diag}(1,1,4)$, ou par $J^2=3J$. Contrôle : $k=1$ redonne $A$. Cours ch. 11, exemple 12."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Exprime $x_n$ en fonction de $x_0,y_0,z_0$ pour le système de suites ci-dessous.",qctx:"$$\\begin{cases}x_{n+1}=2x_n+y_n+z_n\\\\y_{n+1}=x_n+2y_n+z_n\\\\z_{n+1}=x_n+y_n+2z_n\\end{cases}$$",answer:"$x_n=x_0+\\dfrac{4^n-1}{3}\\,s_0$, avec $s_0=x_0+y_0+z_0$ ; de même pour $y_n$ et $z_n$.",exp:"$X_n=A^nX_0$, relation utilisable librement selon le programme, avec $A^n=I_3+\\frac{4^n-1}{3}J$. Cours ch. 11, exemple 13."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Quelle est l'équation caractéristique de la récurrence $u_{n+2}+au_{n+1}+bu_n=0$ ?",answer:"$r^2+ar+b=0$, résolue dans $\\mathbb C$.",exp:"AU programme TSI2 (cours ch. 11, th. 6). L'ensemble des suites solutions est un espace vectoriel de <b>dimension 2</b>.",vig:"Écrite $u_{n+2}=au_{n+1}+bu_n$, la même récurrence donne $r^2-ar-b=0$ : partir de la forme écrite."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Récurrence linéaire d'ordre 2 : forme de $u_n$ si l'équation caractéristique a deux racines réelles distinctes $r_1,r_2$ ?",answer:"$u_n=C_1r_1^n+C_2r_2^n$.",exp:"Cours ch. 11, th. 6 ($\\Delta\\gt0$). $C_1$ et $C_2$ se calculent avec $u_0$ et $u_1$."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Récurrence linéaire d'ordre 2 : forme de $u_n$ si l'équation caractéristique a une racine double $r_0$ ?",answer:"$u_n=(C_1+C_2n)\\,r_0^n$.",exp:"Cours ch. 11, th. 6 ($\\Delta=0$)."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Récurrence linéaire d'ordre 2 réelle : forme de $u_n$ si les racines sont $\\rho e^{\\pm i\\theta}$, non réelles ?",answer:"$$\\begin{aligned}u_n=\\rho^n\\big(&C_1\\cos(n\\theta)\\\\&+C_2\\sin(n\\theta)\\big)\\end{aligned}$$ avec $C_1,C_2$ réels.",exp:"Cours ch. 11, th. 6 ($\\Delta\\lt0$)."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Terme général de $u$ : $u_0=1$, $u_1=3$ et $u_{n+2}=4u_{n+1}-4u_n$ ?",answer:"$u_n=(2+n)\\,2^{n-1}$.",exp:"$r^2-4r+4=(r-2)^2$ : $u_n=(C_1+C_2n)2^n$, puis $C_1=1$ et $C_2=\\frac12$. Cours ch. 11, exemple 14."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Résous $X'=AX$ pour la matrice $A$ ci-dessous.",qctx:"$$A=\\begin{pmatrix}2&1&1\\\\1&2&1\\\\1&1&2\\end{pmatrix}$$",answer:"$X(t)=e^{t}U+c\\,e^{4t}(1,1,1)^T$, où $U$ décrit le plan $x+y+z=0$ et $c\\in\\mathbb R$.",exp:"Base propre : $E_1$ (plan $x+y+z=0$) et $E_4=\\mathrm{Vect}(1,1,1)$. Chaque vecteur propre $V$ donne la solution $e^{\\lambda t}V$. Cours ch. 11, exemple 16."},
+  {topic:"m2_diagonalisation",mode:"flash",q:"Solutions réelles du système $x'=-x+y$, $y'=-x-y$ ?",answer:"$x=e^{-t}(a\\cos t+b\\sin t)$<br>$y=e^{-t}(b\\cos t-a\\sin t)$",exp:"Valeurs propres $-1\\pm i$ : diagonalisable sur $\\mathbb C$ seulement, puis retour aux solutions réelles. Astuce : $z=x+iy$ vérifie $z'=(-1-i)z$. Cours ch. 11, exemple 17."},
+  /* ===== TSI2 — MATHÉMATIQUES, chapitre « 4. Diagonalisation » (m2_diagonalisation) : 11 cartes ★
+     d'approfondissement, à faire de tête, sur la diagonalisation (cours ch. 11 du 29/11/2026). Choisies d'après les
+     annales TSI lues le 09/11/2026 (CCINP 2018-2025, Centrale 2022-2025) et les remarques du jury de JURY_DATA et des
+     rapports PDF. Comparaison : fiche méthodes « Réduction » de TSI2 d'Artaud (matrice à valeur propre unique),
+     cours d'Artaud §6.3 (comportement asymptotique). Aucune carte ★ du 09/11 n'est reprise. ===== */
+
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"Diagonalisable et inversible : l'une des propriétés entraîne-t-elle l'autre ?",answer:"<b>Non</b>, dans aucun sens : $\\mathrm{diag}(0,1)$ est diagonalisable sans être inversible, $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ est inversible sans être diagonalisable.",exp:"Inversible $\\iff 0\\notin\\mathrm{Sp}(A)$, sans rapport avec la diagonalisabilité. Reproché par le jury CCINP en 2020, 2023 et 2024.",vig:"CCINP 2023 : « il n'y a pas de lien direct entre diagonalisabilité et inversibilité »."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"Vrai ou faux : toute matrice de $\\mathcal M_n(\\mathbb C)$ est diagonalisable.",answer:"<b>Faux</b> : $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ ne l'est pas. Dans $\\mathbb C$, toute matrice est seulement <b>trigonalisable</b>.",exp:"$\\chi$ est toujours scindé sur $\\mathbb C$, mais il faut encore $\\dim E_\\lambda=m(\\lambda)$.",vig:"Centrale 2023 : « toutes les matrices complexes ne sont pas diagonalisables »."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"Quand $A=\\begin{pmatrix}a&b\\\\0&c\\end{pmatrix}$ est-elle diagonalisable ?",answer:"Si $a\\neq c$ (deux valeurs propres distinctes), ou si $b=0$ (déjà diagonale).",exp:"Si $a=c$ et $b\\neq0$ : une seule valeur propre, et $A\\neq aI_2$.",vig:"CCINP 2023 : les candidats sont « incapables de prouver la diagonalisabilité d'une matrice triangulaire d'ordre 2 » sans $\\chi_A$."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"$A\\in\\mathcal M_n(\\mathbb K)$ est de rang $1$ ($n\\ge2$) : quand est-elle diagonalisable ?",answer:"Si et seulement si <b>$\\mathrm{tr}(A)\\neq0$</b>.",exp:"$\\dim E_0=n-1$ ; il manque une dimension, fournie par $E_{\\mathrm{tr}A}$ seulement si $\\mathrm{tr}\\,A\\neq0$. Cours ch. 11, exemple 9 (trace $5$).",vig:"CCINP 2023 : la diagonalisabilité d'une matrice de rang $1$ doit se prouver sans $\\chi_A$."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"$A$ n'a qu'une valeur propre $\\lambda$ : quand est-elle diagonalisable ?",answer:"Seulement si <b>$A=\\lambda I_n$</b>.",exp:"Sinon $D=\\lambda I_n$ et $A=P(\\lambda I_n)P^{-1}=\\lambda I_n$. Réflexe de la fiche méthodes de TSI2 d'Artaud : conclure sans calcul."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"$A$ est nilpotente et diagonalisable : que vaut $A$ ?",answer:"<b>$A=0$</b>.",exp:"$\\mathrm{Sp}(A)=\\{0\\}$, donc $D=0$ et $A=PDP^{-1}=0$. Nilpotence : CCINP 2023, Centrale 2023."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"La somme de deux matrices diagonalisables est-elle diagonalisable ?",answer:"<b>Non</b> : $\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$ et $\\begin{pmatrix}-1&0\\\\0&0\\end{pmatrix}$ sont diagonalisables, leur somme $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ ne l'est pas.",exp:"Les deux premières ont deux valeurs propres distinctes ; la somme est nilpotente non nulle.",vig:"Centrale 2022 : « Une somme de matrices diagonalisables n'est pas forcément diagonalisable »."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"$X_0=\\sum c_iV_i$ avec $AV_i=\\lambda_iV_i$ : écris $A^kX_0$ et la solution de $X'=AX$ telle que $X(0)=X_0$.",answer:"$A^kX_0=\\sum c_i\\lambda_i^kV_i$ et $X(t)=\\sum c_ie^{\\lambda_it}V_i$.",exp:"Linéarité, appliquée vecteur propre par vecteur propre : aucun $P^{-1}$ à calculer. Tombé : Centrale 2022 et 2023 (maths 1)."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"Sans théorème spectral, pourquoi $\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$ réelle a-t-elle des valeurs propres réelles ?",answer:"Le discriminant de $\\chi$ vaut $(a-c)^2+4b^2\\ge0$.",exp:"$\\chi=X^2-(a+c)X+ac-b^2$. Tombé : Centrale 2025 (matrice d'une fonction quadratique), CCINP 2018 et 2022 (théorème spectral)."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"$A$ est diagonalisable dans $\\mathbb C$ et toutes ses valeurs propres ont une partie réelle $\\lt0$ : comportement des solutions de $X'=AX$ ?",answer:"Elles tendent vers <b>$0$</b> quand $t\\to+\\infty$.",exp:"Chaque composante combine des $e^{\\lambda t}$, et $|e^{\\lambda t}|=e^{\\mathrm{Re}(\\lambda)\\,t}$. Non listé au programme, à redémontrer (cours de TSI2 d'Artaud, §6.3). Même idée : Centrale 2023."},
+  {topic:"m2_diagonalisation",niveau:"approfondissement",consigne:"★ De tête",mode:"flash",q:"$u_n=C_1r_1^n+C_2r_2^n$ avec $|r_1|\\gt|r_2|$ et $C_1\\neq0$ : équivalent de $u_n$ ?",answer:"$u_n\\sim C_1r_1^n$.",exp:"$\\dfrac{u_n}{C_1r_1^n}=1+\\dfrac{C_2}{C_1}\\Big(\\dfrac{r_2}{r_1}\\Big)^n\\to1$. Tombé : CCINP 2024 (récurrence de type Fibonacci)."},
 ];
 
 /* ===================== DÉMO BÉTA retirée =====================
@@ -15395,7 +15457,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 488;
+const APP_BUILD = 489;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -18862,6 +18924,31 @@ function toFlashCard(q){
   if(q.mode==='code') return {...q, _choices: undefined};
   const ans = q.answer || (q.choices ? ((q.choices.find(c=>c.c)||{}).t || '') : ''); return {...q, mode:'flash', answer: ans, _choices: undefined }; }
 
+/* ORDRE DU COURS (30/11/2026, demande d'Arthur : « une temporalité cohérente avec la progression du
+   chapitre »). Les nouvelles cartes d'un chapitre arrivent dans l'ordre où elles figurent dans QUESTIONS,
+   qui est celui du cours : définitions, théorèmes, exemples, puis cartes ★ (ajoutées en fin de lot).
+   Les chapitres restent en ALTERNANCE : un tourniquet prend la prochaine carte de chacun, l'ordre des
+   chapitres étant tiré au hasard à chaque appel. `cartes` doit suivre l'ordre de QUESTIONS (un filter
+   sur QUESTIONS le garantit). AVANT : chaque matière était mélangée, tous chapitres confondus. */
+function ordreDuCours(cartes){
+  const parChap = new Map();
+  cartes.forEach(q => { const k = q.topic || '?'; if(!parChap.has(k)) parChap.set(k, []); parChap.get(k).push(q); });
+  const chaps = shuffle([...parChap.values()]);
+  const out = [];
+  for(let i = 0; out.length < cartes.length; i++) chaps.forEach(c => { if(c[i]) out.push(c[i]); });
+  return out;
+}
+/* Entrelace deux listes au hasard en gardant l'ordre interne de chacune (fusion uniforme) : les cartes
+   dues se glissent entre les nouvelles sans casser l'ordre du cours de ces dernières. */
+function entrelacer(a, b){
+  const out = []; let i = 0, j = 0;
+  while(i < a.length || j < b.length){
+    const ra = a.length - i, rb = b.length - j;
+    if(rb && (!ra || Math.random() * (ra + rb) < rb)) out.push(b[j++]); else out.push(a[i++]);
+  }
+  return out;
+}
+
 /* Source de cartes à la demande pour une session de révision.
    Ordre : 1) cartes DUES + NOUVELLES du jour (le « travail SRS » réel, entrelacé),
            2) puis ENTRAÎNEMENT LIBRE : tout le programme, mélangé, recyclé à l'infini.
@@ -18883,13 +18970,13 @@ function makeReviewSource(){
   /* RÉPARTITION ÉQUITABLE DES NOUVELLES : un tirage uniforme favorise mécaniquement la
      matière au plus gros stock de cartes jamais vues (l'élève voyait « beaucoup de
      français »). On sert donc les matières en TOURNIQUET : une carte de chacune à tour de
-     rôle (chaque matière mélangée en interne, ordre des matières mélangé aussi), jusqu'à
-     remplir le quota du jour. Une matière épuisée laisse sa place aux autres. */
+     rôle (chaque matière dans l'ORDRE DU COURS, chapitres en alternance, cf. ordreDuCours ; ordre des
+     matières mélangé), jusqu'à remplir le quota du jour. Une matière épuisée laisse sa place aux autres. */
   {
     const parMat = {};
     fresh.forEach(q => { const m = (TOPICS[q.topic]||{}).subject || '?'; (parMat[m]||(parMat[m]=[])).push(q); });
     const mats = shuffle(Object.keys(parMat));
-    mats.forEach(m => shuffle(parMat[m]));
+    mats.forEach(m => { parMat[m] = ordreDuCours(parMat[m]); });
     const tirage = [];
     for(let i = 0; tirage.length < remaining; i++){
       let servi = false;
@@ -18901,7 +18988,7 @@ function makeReviewSource(){
     }
     fresh = tirage;
   }
-  const primary = shuffle([...due, ...fresh]);          // travail du jour, entrelacé
+  const primary = entrelacer(shuffle(due), fresh);      // travail du jour : dues mélangées, nouvelles dans l'ordre du cours
   const freeAll = QUESTIONS.filter(q => advAllowed(q) && reviewScopeOk(q));   // réservoir d'entraînement libre, même périmètre
   let freeBag = [];
   let pi = 0, lastH = null;
@@ -21030,8 +21117,7 @@ function startSprint(days){
   QUESTIONS.forEach(q=>{ if(!inScope(q)) return; const c=d.cards[qHash(q.q)]; if(c && (c.due||0) <= horizon) seenDue.push({q,c}); });
   // priorité : plus en retard d'abord → plus d'oublis → intervalle plus court (plus fragile)
   seenDue.sort((a,b)=> ((a.c.due||0)-(b.c.due||0)) || ((b.c.lapses||0)-(a.c.lapses||0)) || ((a.c.interval||0)-(b.c.interval||0)));
-  const fresh = QUESTIONS.filter(q=> inScope(q) && !d.cards[qHash(q.q)]);
-  shuffle(fresh);
+  const fresh = ordreDuCours(QUESTIONS.filter(q=> inScope(q) && !d.cards[qHash(q.q)]));   // découverte dans l'ordre du cours
   let queue = [...seenDue.map(x=>x.q), ...fresh];   // révisions prioritaires d'abord, puis découverte
   if(!queue.length){
     const pi=$('#poolInfo'); if(pi){ pi.textContent='Rien à réviser d’ici cette date sur ces chapitres — tu es à jour ! Lance un entraînement libre pour t’avancer.'; pi.style.color='#4ade80'; }
@@ -26491,9 +26577,8 @@ function startReviewForTopics(keys){
   const hMap = {}; QUESTIONS.forEach(q=>{ hMap[qHash(q.q)] = q; });
   const due = SRS.due().map(c=>hMap[c.h]).filter(q=>q && set.has(q.topic));
   const remaining = Math.max(0, NEW_PER_DAY - SRS.dailyNewCount());
-  const fresh = QUESTIONS.filter(q=>set.has(q.topic) && !d.cards[qHash(q.q)] && advAllowed(q));
-  shuffle(fresh);
-  let queue = [...due, ...fresh.slice(0, remaining)];
+  const fresh = ordreDuCours(QUESTIONS.filter(q=>set.has(q.topic) && !d.cards[qHash(q.q)] && advAllowed(q)));
+  let queue = entrelacer(shuffle(due), fresh.slice(0, remaining));   // nouvelles dans l'ordre du cours, dues intercalées
   /* REPLI FILTRÉ PAR L'ÉCHÉANCE (correctif de l'audit). Quand aucune carte du thème n'est due et que
      le quota de nouvelles est épuisé, on repartait sur TOUTES les cartes du chapitre — y compris celles
      notées la veille « revoir dans trois semaines ». Or la notation qui suit écrit le SRS : la carte
@@ -26510,7 +26595,7 @@ function startReviewForTopics(keys){
     shuffle(queue);
   }
   if(!queue.length){ alert('Aucune carte disponible pour ce thème.'); return; }
-  shuffle(queue); queue = queue.slice(0, 40);
+  queue = queue.slice(0, 40);   // déjà mélangée (repli) ou entrelacée (ordre du cours des nouvelles gardé)
   pool = queue.map(q=>({...q, _choices: q.mode==='qcm'? shuffle(q.choices.map((c,i)=>({...c,orig:i}))) : undefined }));
   idx=0; score=0; streak=0; bestStreak=0;
   reviewSession = null; lastSessionKind = 'review'; restartSession = ()=>startReviewForTopics(keys);

@@ -16,7 +16,7 @@
      Leur nom contient l'empreinte du contenu, donc elles sont immuables : un déploiement ne les fait
      pas retélécharger. La page les précharge au repos (prechargerImages) pour le hors-ligne.
    - Firebase / Google : jamais en cache. */
-const CACHE = 'quiz-tsi-v488';
+const CACHE = 'quiz-tsi-v489';
 const IMG_CACHE = 'quiz-tsi-img';
 const CDN_CACHE = 'quiz-tsi-cdn';
 
