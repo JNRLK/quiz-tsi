@@ -15307,6 +15307,30 @@ const QUESTIONS = [
   {topic:"fr_citations",mode:"flash",q:"<i>Un lieu à soi</i>, ch. 4 : par quelle phrase Woolf refuse-t-elle que les hommes se réservent la littérature ?",answer:"« La littérature est <b>ouverte à tout le monde</b>. »",exp:"Woolf, <i>Un lieu à soi</i>, ch. 4 (p. 121), après : « Il fallait être trempé dans l'acier pour se dire : oh, mais ils ne peuvent pas, par-dessus le marché, se réserver la littérature. » <b>À placer</b> : contre des arcanes réservés à quelques initiés."},
   {topic:"fr_citations",mode:"flash",q:"<i>Un lieu à soi</i>, ch. 5 : quelle sorte de romancier Woolf craint-elle de voir naître ?",answer:"Elle craint que la romancière ne devienne « le <b>romancier naturaliste</b>, et non le contemplatif ».",exp:"Woolf, <i>Un lieu à soi</i>, ch. 5 (p. 138), à propos de Mary Carmichael. <b>À placer</b> : confrontation directe avec Zola et le roman qui veut tout observer."},
   {topic:"fr_citations",mode:"flash",q:"<i>Un lieu à soi</i>, ch. 6 : que demande vraiment Woolf en réclamant de l'argent et un lieu à soi ?",answer:"« Quand je vous demande donc de gagner de l'argent et d'avoir un lieu à vous, je vous demande de <b>vivre en présence de la réalité</b> […]. »",exp:"Woolf, <i>Un lieu à soi</i>, ch. 6 (p. 166). <b>À placer</b> : les conditions matérielles ne sont pas une fin, mais l'accès à une vie plus intense, dont naît l'œuvre."},
+/* ===== TSI2 — PHYSIQUE-CHIMIE, chapitre « 10. Modèle scalaire des ondes lumineuses » (p2_ondes_lumineuses) :
+         15 cartes, notes de cours d'Arthur « P09 Interférences lumineuses », suite de la partie I (scan CamScanner du
+         01/12/2026, p. 1 à 6) : retard de phase et chemin optique, surfaces d'onde, théorème de Malus, ondes plane et
+         sphérique, lentille et stigmatisme, onde plane inclinée. Suite du lot du 30/11 (14 cartes, v485). 14 cartes
+         animées (scènes chemin, surf, incline, retard du moteur ANIM ; 2026-11-30-anim/).
+         Comparaison : cours 23 « Modèle scalaire » de PT d'É. Thibierge (aucune TSI2 publique n'a encore traité le
+         chapitre) : 1 carte en vient (fréquence invariante, λ = λ0/n, ordres de grandeur de n), plus la nuance « une
+         lentille mince n'est qu'approximativement stigmatique (conditions de Gauss) ». Coquilles des notes signalées
+         en vig : « n1 OM + n2 HM » (n1 OH), « α sin α » (a sin α). ===== */
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"L'onde va de $O$ à $M$ en ligne droite, à la célérité $c$ du milieu. Exprime le retard de phase $\\varphi(M)$ en fonction de $OM$ et de la longueur d'onde $\\lambda$.",answer:"$\\tau_M=\\dfrac{OM}{c}$, donc $$\\varphi(M)=\\omega\\tau_M=\\dfrac{2\\pi}{\\lambda}\\,OM$$ (avec $\\lambda=cT$).",exp:"Pour une onde plane selon $x$ : $s=s_0\\cos\\big(\\omega t-\\frac{2\\pi}{\\lambda}x\\big)$. Le retard de phase augmente de $2\\pi$ à chaque longueur d'onde parcourue. AU programme TSI2 (3.1 : déphasage dû à la propagation).",anim:{s:"retard",montre:"phi",lecture:"OM"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Milieu d'indice $n(M)$ : relie la durée de parcours $\\tau_M$ de $O$ à $M$ au chemin optique $(OM)$, et définis ce dernier.",answer:"$$c\\,\\tau_M=\\int_O^M n\\,\\mathrm d\\ell=(OM)$$ le <b>chemin optique</b>, calculé le long du rayon : la distance que la lumière parcourrait dans le vide pendant $\\tau_M$.",exp:"Sur un élément $\\mathrm d\\ell$ : $\\mathrm dt=\\dfrac{\\mathrm d\\ell}{v}$ avec $v=\\dfrac{c}{n}$, donc $\\tau_M=\\dfrac1c\\displaystyle\\int_O^M n\\,\\mathrm d\\ell$. Milieu homogène : $(OM)=n\\,OM$. AU programme TSI2 (3.1 : chemin optique).",anim:{s:"chemin",montre:"def"}},
+  {topic:"p2_ondes_lumineuses",mode:"saisie",q:"Chemin optique d'un trajet rectiligne de $2{,}0\\ \\text{cm}$ dans un verre d'indice $n=1{,}5$, en cm ?",answer:"$(OM)=n\\,OM=3{,}0\\ \\text{cm}$",accept:["3", "3,0", "3.0", "3 cm", "3,0 cm", "3.0 cm", "0,03 m", "0.03 m", "30 mm"],exp:"Milieu homogène : $(OM)=\\displaystyle\\int_O^M n\\,\\mathrm d\\ell=n\\,OM$, soit $1{,}5\\times2{,}0=3{,}0\\ \\text{cm}$. Pendant la même durée, la lumière aurait parcouru $3{,}0\\ \\text{cm}$ dans le vide."},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Le rayon va de $O$ à $H$ dans un milieu d'indice $n_1$, puis de $H$ à $M$ dans un milieu d'indice $n_2$. Que vaut $(OM)$ ?",answer:"$(OM)=n_1\\,OH+n_2\\,HM$, soit $(OM)=(OH)+(HM)$ : on additionne les chemins optiques <b>le long du trajet suivi par la lumière</b>.",exp:"Chaque portion compte avec l'indice du milieu traversé : $(OM)=\\displaystyle\\int_O^H n_1\\,\\mathrm d\\ell+\\int_H^M n_2\\,\\mathrm d\\ell$.",vig:"Les notes du 01/12 écrivent $n_1\\,OM+n_2\\,HM$ : c'est $n_1\\,OH$, sinon le tronçon $HM$ serait compté deux fois.",anim:{s:"chemin",montre:"deux"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Dans un milieu d'indice quelconque, exprime le retard de phase en $M$ à l'aide du chemin optique $(OM)$ depuis la source $O$.",answer:"$$\\varphi(M)=\\dfrac{2\\pi}{\\lambda_0}\\,(OM)$$ d'où la vibration $s_0(M)\\cos\\big(\\omega t-\\varphi(M)\\big)$, avec $\\lambda_0$ la longueur d'onde <b>dans le vide</b>.",exp:"$\\varphi(M)=\\omega\\tau_M=\\dfrac{\\omega}{c}(OM)$ et $\\dfrac{\\omega}{c}=\\dfrac{2\\pi}{\\lambda_0}$. Une lame d'indice $n$ et d'épaisseur $e$ ajoute $(n-1)e$ au chemin optique. AU programme TSI2 (3.1 : retard de phase en fonction du chemin optique).",anim:{s:"chemin",montre:"phase"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Une onde lumineuse passe du vide dans un milieu d'indice $n$. Que deviennent sa fréquence, sa célérité et sa longueur d'onde ?",answer:"La <b>fréquence ne change pas</b> ; la célérité devient $v=\\dfrac{c}{n}$ et la longueur d'onde $\\lambda=\\dfrac{\\lambda_0}{n}$.",exp:"$n=\\dfrac{c}{v}\\gt1$ : eau $1{,}33$, verre $1{,}5$ environ. D'où l'écriture du déphasage avec $\\lambda_0$ et le chemin optique : $\\dfrac{2\\pi}{\\lambda}\\,\\ell=\\dfrac{2\\pi}{\\lambda_0}\\,n\\ell$. Complément tiré du cours de PT d'É. Thibierge.",anim:{s:"chemin",montre:"lambda"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Qu'appelle-t-on surface d'onde, pour une source ponctuelle $S$ ?",answer:"L'ensemble des points $M$ tels que le chemin optique $(SM)$ soit <b>constant</b> : tous ses points ont le même retard de phase.",exp:"Dans un milieu homogène, $(SM)=n\\,SM$ : les surfaces d'onde sont des sphères centrées sur $S$. AU programme TSI2 (3.1 : surfaces d'ondes).",anim:{s:"surf",mode:"pt",montre:"surface"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Énonce le théorème de Malus.",answer:"Les rayons lumineux issus d'un même point source sont <b>orthogonaux aux surfaces d'onde</b>.",exp:"Admis (programme TSI2). Il relie les deux descriptions de la lumière : rayons (optique géométrique) et surfaces d'onde (modèle ondulatoire).",vig:"Ne pas confondre avec la loi de Malus de la polarisation, $I=I_0\\cos^2\\theta$.",anim:{s:"surf",mode:"pt",montre:"malus"}},
+  {topic:"p2_ondes_lumineuses",mode:"trou",q:"Onde plane progressive selon $+x$, dans un milieu homogène d'indice $n$ ($\\lambda_0$ : longueur d'onde dans le vide) : $s(x,t)=s_0\\cos\\big(\\omega t-\\square\\big)$.",answer:"$\\dfrac{2\\pi n x}{\\lambda_0}$",accept:["2πnx/λ0", "2πnx/λ_0", "2*pi*n*x/lambda_0", "2*π*n*x/λ0", "2πxn/λ0", "2πnx/λo", "(2πnx)/λ0", "2π/λ0*nx", "2pi/lambda0*n*x", "2πx/λ", "2*pi*x/lambda", "2πn*x/λ0", "fracpinxlambda_0", "frac2pinxlambda_0"],exp:"Surfaces d'onde : les plans $x=\\text{cte}$ ; rayons parallèles à $\\vec e_x$ (Malus). Dans le vide ($n=1$) : $\\dfrac{2\\pi x}{\\lambda_0}$.",anim:{s:"surf",mode:"plan"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Onde sphérique issue d'un point source $S$, dans le vide : forme des surfaces d'onde et expression de $s(M,t)$, avec $r=SM$ ?",answer:"Des <b>sphères centrées en $S$</b>, et en $M$ :$$s=s_0(M)\\cos\\Big(\\omega t-\\dfrac{2\\pi r}{\\lambda_0}\\Big)$$ l'amplitude $s_0(M)$ décroissant quand $r$ augmente.",exp:"Les rayons sont les demi-droites issues de $S$, orthogonales aux sphères (Malus). Loin de la source, une portion de sphère se confond avec son plan tangent : l'onde est localement plane. AU programme TSI2 (3.1 : onde plane, onde sphérique).",anim:{s:"surf",mode:"pt",montre:"r"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Comment transforme-t-on l'onde sphérique d'une source ponctuelle $S$ en onde plane ? Que vaut alors $(SA)-(SB)$ pour deux points $A$ et $B$ d'un même plan d'onde ?",answer:"On place $S$ au <b>foyer objet</b> d'une lentille convergente : les rayons émergent parallèles, et les surfaces d'onde, orthogonales aux rayons (Malus), sont des plans. $A$ et $B$ sont sur le même plan d'onde : $(SA)=(SB)$, soit $(SA)-(SB)=0$.",exp:"Le verre retarde davantage le centre de l'onde, où la lentille est plus épaisse, que ses bords : la sphère est « redressée » en plan. AU programme TSI2 (3.1 : effet d'une lentille mince).",anim:{s:"surf",mode:"F"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Que peut-on dire des chemins optiques de tous les rayons qui relient un point objet $B$ à son image $B'$ à travers une lentille ?",answer:"Ils sont <b>tous égaux</b> : $(BO_1B')=(BO_2B')$ quel que soit le rayon. Toutes les ondes arrivent <b>en phase</b> au point image.",exp:"Par retour inverse de la lumière, l'image $B'$ joue le rôle d'une source : les surfaces d'onde convergent vers $B'$ en sphères centrées sur $B'$ (Malus). Programme : « le chemin optique séparant deux points conjugués est indépendant du rayon de lumière choisi ». Une lentille mince n'est stigmatique qu'approximativement, dans les conditions de Gauss.",anim:{s:"surf",mode:"AA"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Le rayon qui passe par le centre de la lentille a le trajet géométrique le plus court. Pourquoi n'arrive-t-il pas en avance au point image ?",answer:"Il traverse la lentille là où elle est la plus <b>épaisse</b> : il parcourt plus de verre (indice $n\\gt1$), ce qui compense exactement son trajet plus court. Tous les rayons ont le même chemin optique.",exp:"Dans le verre, la lumière va $n$ fois moins vite : chaque millimètre de verre compte pour $n$ millimètres de chemin optique. C'est ce retard du centre qui fait converger l'onde.",anim:{s:"surf",mode:"AA",montre:"verre"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"$S$ est dans le plan focal objet d'une lentille : l'onde qui en sort est plane, inclinée de $\\alpha$ sur l'axe. Dans l'air, $A$ est sur l'axe et $B$ à la distance $a$ au-dessus. Exprime $(SB)-(SA)$.",answer:"$$(SB)-(SA)=a\\sin\\alpha$$ Le plan d'onde passant par $A$ coupe le rayon de $B$ en $B'$ : $(SB')=(SA)$, donc $(SB)-(SA)=(B'B)$.",exp:"$B'B$ est le côté opposé à l'angle $\\alpha$ dans le triangle $AB'B$, rectangle en $B'$, d'hypoténuse $AB=a$. Ce calcul resservira pour les trous d'Young et les réseaux.",vig:"Les notes écrivent « $\\alpha\\sin\\alpha$ » : c'est $a\\sin\\alpha$, où $a=AB$ est une longueur.",qanim:{s:"incline",mode:"div",montre:"situation"},anim:{s:"incline",mode:"div"}},
+  {topic:"p2_ondes_lumineuses",mode:"flash",q:"Une onde plane inclinée de $\\alpha$ sur l'axe converge, après une lentille, en $S'$ du plan focal image. Avant la lentille, dans l'air, $A$ est sur l'axe et $B$ à la distance $a$ au-dessus. Exprime $(BS')-(AS')$.",answer:"$$(BS')-(AS')=-a\\sin\\alpha$$ Le plan d'onde passant par $B$ coupe le rayon de $A$ en $A'$ : $(BS')=(A'S')$ et $(AS')=(AA')+(A'S')$, donc $(BS')-(AS')=-(AA')$.",exp:"Par retour inverse de la lumière, $S'$ peut être vu comme une source, et les plans orthogonaux aux rayons sont ses surfaces d'onde (Malus). $B$ et $A'$ sont atteints en même temps ; depuis $A$, il reste $(AA')=a\\sin\\alpha$ de plus à parcourir.",qanim:{s:"incline",mode:"conv",montre:"situation"},anim:{s:"incline",mode:"conv"}},
 ];
 
 /* ===================== DÉMO BÉTA retirée =====================
@@ -15472,7 +15496,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 491;
+const APP_BUILD = 492;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -17197,7 +17221,7 @@ document.addEventListener('click', function(ev){
    carte » de #quizScreen (setupGradeSwipe) : régler le curseur ne note pas la carte.
    Découverte : le HTML produit par ANIM.html porte la classe anim-neuf ; un MutationObserver la repère quand la
    carte est affichée (révélation, correction, aperçu), où qu'elle le soit.
-   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard. Elles
+   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard, chemin, surf, incline. Elles
    reprennent animations_ondes_TSI2.html (conversation du 29-30/11/2026), redessinées pour un téléphone. */
 var ANIM = (function(){
   var TAU = Math.PI * 2;
@@ -17627,7 +17651,7 @@ var ANIM = (function(){
 
   /* 7. retard : une onde part de O et atteint M avec le retard τ_M = OM/c ; en M on retrouve le signal de O
         décalé : s(M,t) = s(O, t − τ_M). montre:'phi' : régime établi, deux cadrans tournant à ω montrent le
-        retard de phase φ(M) = ωτ_M. */
+        retard de phase φ(M) = ωτ_M ; lecture:'OM' l'écrit 2π·OM/λ. */
   SC.retard = {
     alt:"Onde partant de O et atteignant M avec le retard tau M ; les signaux en O et en M sont identiques mais décalés",
     ratio:1, hmin:260, hmax:400, duree:16, fixe:15.5,
@@ -17672,7 +17696,7 @@ var ANIM = (function(){
         if(dp > .08){ g.beginPath(); g.arc(cx2, yD, rd * .6, w * t - Math.PI / 2 - dp, w * t - Math.PI / 2); g.strokeStyle = C.repere; g.lineWidth = 2.6; g.stroke(); }
         txt(a, 'φ', cx2 + rd + 6, yD + fs * .4, C.repere, fs + 1, 'left', true);
         txt(a, 's(O,t)', xl, yO - Ar - 5, C.vert, fs, 'left', true, true); txt(a, 's(M,t)', xl, yM - Ar - 5, C.repere, fs, 'left', true, true);
-        txt(a, 'τ_M = ' + nb(OM, 2) + ' T → φ(M) = ωτ_M = ' + nb(phi, 2) + ' rad', xl, H - 7, C.ink, fs, 'left', true);
+        txt(a, a.p.lecture === 'OM' ? 'OM = ' + nb(OM, 2) + ' λ → φ = 2π·OM/λ = ' + nb(phi, 2) + ' rad' : 'τ_M = ' + nb(OM, 2) + ' T → φ(M) = ωτ_M = ' + nb(phi, 2) + ' rad', xl, H - 7, C.ink, fs, 'left', true);
       } else {
         var tmax = 10, Xt = function(tt){ return xl + tt / tmax * (xr - xl); }, te = Math.min(t, tmax);
         courbe(g, xl, Xt(te), function(x){ return yO - Ar * sO((x - xl) / (xr - xl) * tmax); }, C.vert, 2, 1);
@@ -17687,6 +17711,251 @@ var ANIM = (function(){
           if(t > tc + tauM && Xt(tc + tauM) < xr) fleche(g, Xt(tc), yO - Ar, Xt(tc + tauM), yM - Ar - 2, C.mut, 1, 6);
           txt(a, 's(M,t) = s(O, t − τ_M)', xr, fs + 4, C.repere, fs + 1, 'right', true, true);
         } else txt(a, t < ton ? 'O se met à vibrer…' : 'M attend l\'onde…', xr, fs + 4, C.mut, fs, 'right', false, true);
+      }
+    }
+  };
+
+  /* 8. chemin : le chemin optique. Deux couloirs partent de O : en haut le vide, en bas un milieu (une lame
+        d'indice n, ou deux milieux n1 puis n2). Dans la matière l'onde va moins vite (c/n) et λ = λ0/n, à fréquence
+        égale. montre:'def' : fronts lancés ensemble de O ; quand celui du bas atteint M, celui du haut a parcouru
+        (OM) = cτ_M. 'deux' : (OM) = n1·OH + n2·HM. 'lambda' : λ0 et λ0/n. 'phase' : φ(M) = 2π(OM)/λ0. */
+  SC.chemin = {
+    alt:"Chemin optique : la même onde parcourt le vide et un milieu d'indice n ; dans la matière elle va moins vite et sa longueur d'onde raccourcit",
+    ratio:.86, hmin:235, hmax:360, duree:16, fixe:15,
+    regl:function(p){ var d = p.montre === 'deux'; return {lab:d ? 'n<sub>2</sub>' : 'n', min:1, max:2, pas:.05, val:1.5, aria:d ? "Indice du second milieu" : "Indice de la lame", fmt:function(v){ return nb(v, 2); }}; },
+    draw:function(a, g, W, H, t){
+      var m = a.p.montre || 'def', fs = taille(W), n = a.v, deux = m === 'deux', n1 = 1.33;
+      var xO = 22, l0 = clamp(W / 10, 22, 40), Tv = 1.6, c = l0 / Tv;   // l0 : λ0 en px ; c en px/s
+      var zones = deux ? [[xO, W * .38, n1], [W * .38, W + 1, n]] : [[xO, W * .3, 1], [W * .3, W * .5, n], [W * .5, W + 1, 1]];
+      var xM = Math.round(W * (deux ? .62 : .66));
+      var L = function(x){ var s = 0; for(var i = 0; i < zones.length; i++){ var z = zones[i]; if(x > z[0]) s += z[2] * (Math.min(x, z[1]) - z[0]); } return s; };   // chemin optique de O à x
+      var yH = Math.round(H * .2), yB = Math.round(H * .52), A = Math.round(H * .075), bh = A + 10;
+      var ton = m === 'def' || deux ? .4 : -100 * Tv, ct = c * (t - ton);
+      // couloirs, milieux
+      g.fillStyle = C.line; g.globalAlpha = .3; g.fillRect(0, yH - bh, W, 2 * bh); g.globalAlpha = 1;
+      zones.forEach(function(z){
+        if(z[2] < 1.001) return;
+        var x2 = Math.min(W, z[1]); g.fillStyle = C.carre; g.globalAlpha = .07 + .13 * (z[2] - 1); g.fillRect(z[0], yB - bh, x2 - z[0], 2 * bh); g.globalAlpha = 1;
+        seg(g, z[0], yB - bh, z[0], yB + bh, C.carre, 1);
+        txt(a, (deux ? (z[2] === n1 ? 'n_1 = ' : 'n_2 = ') : 'n = ') + nb(z[2], 2), (z[0] + x2) / 2, yB + bh + fs + 2, C.carre, fs - 1, 'center', true, true);
+      });
+      seg(g, xO, yH, W - 4, yH, C.line, 1); seg(g, xO, yB, W - 4, yB, C.line, 1);
+      // ondes : s = cos(ωt − 2π·L(x)/λ0), là où le front est déjà passé
+      var onde = function(y, LL){ var pts = []; for(var x = xO; x <= W - 4; x += 1.5){ var l = LL(x); if(l > ct) break; pts.push([x, y - A * Math.cos(TAU * (ct - l) / l0)]); } trace(g, pts, C.onde, 2.2); return pts.length ? pts[pts.length - 1][0] : xO; };
+      var fH = onde(yH, function(x){ return x - xO; }), fB = onde(yB, L);
+      if(ct < W - 4 - xO) seg(g, fH, yH - A - 4, fH, yH + A + 4, C.mut, 1, [3, 3]);
+      if(ct < L(W - 4)) seg(g, fB, yB - A - 4, fB, yB + A + 4, C.mut, 1, [3, 3]);
+      txt(a, 'vide (n = 1)', W - 6, yH - bh - 5, C.mut, fs - 1, 'right', false, true);
+      txt(a, deux ? 'n_1 puis n_2' : 'avec une lame', W - 6, yB - bh - 5, C.mut, fs - 1, 'right', false, true);
+      rond(g, xO, yH, 3.5, C.vert); rond(g, xO, yB, 3.5, C.vert);
+      txt(a, 'O', xO - 6, yH + 4, C.vert, fs, 'right', true, true); txt(a, 'O', xO - 6, yB + 4, C.vert, fs, 'right', true, true);
+      seg(g, xM, yB - bh, xM, yB + bh, C.repere, 1.2, [3, 3]); point(a, xM, yB, C.repere); txt(a, 'M', xM + 5, yB - A - 5, C.repere, fs, 'left', true, true);
+      if(deux) txt(a, 'H', W * .38 + 4, yB + A + 9, C.carre, fs, 'left', true, true);
+      var LM = L(xM), lam = function(v){ return nb(v / l0, 1) + ' λ_0'; }, y1 = H - fs * 1.7 - 5, y2 = H - 6;
+      if(m === 'def' || deux){
+        if(ct >= LM){   // le front du bas est en M : pendant la même durée τ_M, celui du haut a parcouru (OM)
+          var xq = xO + LM, yq = yH + bh + 6;
+          seg(g, xq, yH - bh, xq, yH + bh, C.repere, 1.4, [4, 3]);
+          dbl(g, xO, yq, Math.min(xq, W - 4), yq, C.repere, 1.3); txt(a, '(OM) = cτ_M', (xO + Math.min(xq, W - 4)) / 2, yq + fs + 1, C.repere, fs, 'center', true, true);
+          var yb2 = yB + bh + fs + 11; dbl(g, xO, yb2, xM, yb2, C.mut, 1.1); txt(a, 'OM', (xO + xM) / 2, yb2 + fs, C.mut, fs - 1, 'center', false, true);
+          if(deux){ txt(a, '(OM) = n_1·OH + n_2·HM = ' + lam(LM), 8, y1, C.ink, fs, 'left', true, true); txt(a, 'on suit le trajet de la lumière', 8, y2, C.mut, fs, 'left', false, true); }
+          else { txt(a, 'OM = ' + lam(xM - xO) + ' mais (OM) = ' + lam(LM), 8, y1, C.ink, fs, 'left', true, true); txt(a, 'dans la lame, chaque e compte n·e', 8, y2, C.mut, fs, 'left', false, true); }
+        } else txt(a, t < ton + .2 ? 'O émet : deux fronts partent ensemble' : 'dans la matière, le front prend du retard', 8, y2, C.mut, fs, 'left', false, true);
+        return;
+      }
+      if(m === 'lambda'){
+        var crete = function(LL, inv, x0, x1){   // deux crêtes successives dans [x0, x1]
+          for(var k = Math.floor(ct / l0); k > Math.floor(ct / l0) - 60; k--){ var xa = inv(ct - k * l0), xb = inv(ct - (k - 1) * l0); if(xa >= x0 && xb <= x1 && xb > xa) return [xa, xb]; }
+          return null;
+        };
+        var Linv = function(l){ for(var i = 0; i < zones.length; i++){ var z = zones[i], lz = z[2] * (z[1] - z[0]); if(l <= lz) return z[0] + l / z[2]; l -= lz; } return W + 1; };
+        var ch = crete(null, function(l){ return xO + l; }, W * .55, W - 8), cb = crete(null, Linv, W * .3 + 1, W * .5 - 1);
+        if(ch){ dbl(g, ch[0], yH + A + 6, ch[1], yH + A + 6, C.ink, 1.2); txt(a, 'λ_0', (ch[0] + ch[1]) / 2, yH + A + fs + 7, C.ink, fs, 'center', true, true); }
+        if(cb){ dbl(g, cb[0], yB + A + 6, cb[1], yB + A + 6, C.repere, 1.2); txt(a, 'λ_0/n', (cb[0] + cb[1]) / 2, yB - A - 6, C.repere, fs, 'center', true, true); }
+        txt(a, 'dans la lame : λ = λ_0/n = ' + nb(1 / n, 2) + ' λ_0', 8, y1, C.ink, fs, 'left', true, true);
+        txt(a, 'même fréquence ; vitesse c/n', 8, y2, C.mut, fs, 'left', false, true);
+        return;
+      }
+      // phase : en M, retard de phase avec et sans la lame
+      seg(g, xM, yH - bh, xM, yH + bh, C.repere, 1.2, [3, 3]); point(a, xM, yH, C.repere);
+      txt(a, 'sans lame : φ(M) = 2π·OM/λ_0 = ' + nb(TAU * (xM - xO) / l0, 1) + ' rad', 8, y1, C.mut, fs, 'left', false, true);
+      txt(a, 'avec : φ(M) = 2π(OM)/λ_0 = ' + nb(TAU * LM / l0, 1) + ' rad', 8, y2, C.ink, fs, 'left', true, true);
+    }
+  };
+
+  /* 9. surf : surfaces d'onde et rayons. mode 'pt' (source ponctuelle : sphères centrées en S ; montre:'surface'
+        (même (SM) sur une surface), 'malus' (rayons ⊥ surfaces), 'r' (onde sphérique)), 'plan' (onde plane selon x),
+        'F' (source au foyer objet : onde plane après la lentille), 'AA' (objet A → image A' : toutes les ondes en
+        phase en A' ; montre:'verre' insiste sur le verre traversé). La lentille est modélisée par un retard : l'onde
+        « attend » dans le verre (trait violet), plus longtemps au centre, plus épais. */
+  SC.surf = {
+    alt:"Surfaces d'onde et rayons lumineux : sphères autour d'une source ponctuelle, plans pour une onde plane, effet d'une lentille",
+    ratio:.82, hmin:228, hmax:360, duree:16, fixe:12,
+    draw:function(a, g, W, H, t){
+      var p = a.p, mode = p.mode || 'pt', mo = p.montre || '', fs = taille(W), hyp = Math.hypot;
+      var lv = clamp(W / 11, 18, 32), ph = (lv / 1.5 * t) % lv, cy = Math.round(H * .46), rayc = C.mesure;
+      var y1 = H - fs * 1.7 - 5, y2 = H - 6;
+      if(mode === 'pt'){
+        var S = [Math.round(W * .2), cy], Rm = hyp(W, H);
+        g.globalAlpha = .55; for(var j = 0; j < 12; j++){ var an = (j + .5) * TAU / 12; seg(g, S[0], S[1], S[0] + Rm * Math.cos(an), S[1] + Rm * Math.sin(an), rayc, 1); } g.globalAlpha = 1;
+        for(var r = ph; r < Rm; r += lv){ if(r < 3) continue; g.globalAlpha = clamp(1.15 - r / (W * .9), .25, 1); g.beginPath(); g.arc(S[0], S[1], r, 0, TAU); g.strokeStyle = C.onde; g.lineWidth = 1.8; g.stroke(); g.globalAlpha = 1; }
+        rond(g, S[0], S[1], 4.5, C.ink); txt(a, 'S', S[0] - 7, S[1] - 7, C.ink, fs + 1, 'right', true, true);
+        if(mo === 'surface'){
+          var R = lv * 4.5;
+          g.beginPath(); g.arc(S[0], S[1], R, 0, TAU); g.strokeStyle = C.repere; g.lineWidth = 2.6; g.stroke();
+          [-55, 0, 42].forEach(function(dg, k){ var an = dg * Math.PI / 180, x = S[0] + R * Math.cos(an), y = S[1] + R * Math.sin(an); point(a, x, y, C.repere); txt(a, 'M_' + (k + 1), x + 6, y - 5, C.repere, fs, 'left', true, true); });
+          txt(a, '(SM_1) = (SM_2) = (SM_3) : surface d\'onde', 8, y1, C.repere, fs, 'left', true, true);
+          txt(a, 'même retard de phase en tous ses points', 8, y2, C.ink, fs, 'left', false, true);
+        } else if(mo === 'malus'){
+          var Rn = ph + lv * 4;
+          g.beginPath(); g.arc(S[0], S[1], Rn, 0, TAU); g.strokeStyle = C.repere; g.lineWidth = 2.6; g.stroke();
+          [11, 0, 1].forEach(function(j){
+            var an = (j + .5) * TAU / 12, ux = Math.cos(an), uy = Math.sin(an), P = [S[0] + Rn * ux, S[1] + Rn * uy], q = 7;
+            seg(g, S[0], S[1], S[0] + Rm * ux, S[1] + Rm * uy, rayc, 2);
+            g.beginPath(); g.moveTo(P[0] - q * ux, P[1] - q * uy); g.lineTo(P[0] - q * ux - q * uy, P[1] - q * uy + q * ux); g.lineTo(P[0] - q * uy, P[1] + q * ux); g.strokeStyle = C.ink; g.lineWidth = 1.3; g.stroke();
+          });
+          txt(a, 'rayons ⊥ surfaces d\'onde (Malus)', 8, y1, C.ink, fs, 'left', true, true);
+          txt(a, 'surfaces d\'onde en bleu, rayons en orange', 8, y2, C.mut, fs, 'left', false, true);
+        } else {
+          var an2 = -25 * Math.PI / 180, R2 = W * .58, M = [S[0] + R2 * Math.cos(an2), S[1] + R2 * Math.sin(an2)];
+          seg(g, S[0], S[1], M[0], M[1], C.repere, 1.6, [4, 3]); point(a, M[0], M[1], C.repere);
+          txt(a, 'M', M[0] + 7, M[1] - 4, C.repere, fs + 1, 'left', true, true); txt(a, 'r', (S[0] + M[0]) / 2 + 2, (S[1] + M[1]) / 2 - 8, C.repere, fs + 1, 'center', true, true);
+          txt(a, 's(M,t) = s_0(M) cos(ωt − 2πr/λ_0)', 8, y1, C.ink, fs, 'left', true, true);
+          txt(a, 'sphères centrées en S ; s_0 décroît avec r', 8, y2, C.mut, fs, 'left', false, true);
+        }
+        return;
+      }
+      if(mode === 'plan'){
+        var x0 = 14, ys = [.16, .32, .48, .64].map(function(k){ return H * k; });
+        g.globalAlpha = .8; ys.forEach(function(y){ fleche(g, x0, y, W - 8, y, rayc, 1.2, 7); }); g.globalAlpha = 1;
+        for(var xx = x0 + ph; xx < W - 10; xx += lv) seg(g, xx, H * .08, xx, H * .72, C.onde, 1.8);
+        var xm = Math.round(W * .62), ym = ys[1];
+        seg(g, x0, ym + 7, xm, ym + 7, C.repere, 1.3, [3, 3]); point(a, xm, ym, C.repere);
+        txt(a, 'M', xm + 6, ym - 6, C.repere, fs + 1, 'left', true, true); txt(a, 'x', (x0 + xm) / 2, ym + fs + 9, C.repere, fs, 'center', true, true);
+        fleche(g, x0, H * .78, x0 + 26, H * .78, C.ink, 1.3, 6); txt(a, 'e_x', x0 + 30, H * .78 + 4, C.ink, fs - 1, 'left', true);
+        txt(a, 'plans d\'onde x = cte, rayons parallèles à e_x', 8, y1, C.ink, fs, 'left', true, true);
+        txt(a, 's = s_0 cos(ωt − 2πnx/λ_0)', 8, y2, C.ink, fs, 'left', false, true);
+        return;
+      }
+      // modes avec lentille convergente (F : source au foyer objet ; AA : objet A → image A')
+      var xL = Math.round(W * .42), f = Math.round(W * .2), Hap = Math.round(H * .34), pd = 1.75 * f, pp = pd * f / (pd - f);
+      var S2 = mode === 'F' ? [xL - f, 0] : [xL - pd, 0], Y = function(h){ return cy - h; };
+      var pt = function(h, r){
+        if(mode === 'F'){ var a1 = hyp(f, h), Cc = hyp(f, Hap); if(r < a1) return [S2[0] + r * f / a1, r * h / a1]; if(r < Cc) return [xL, h, 1]; return [xL + r - Cc, h]; }
+        var a2 = hyp(pd, h), b = hyp(pp, h), L0 = hyp(pd, Hap) + hyp(pp, Hap);
+        if(r < a2) return [S2[0] + r * pd / a2, r * h / a2]; if(r < L0 - b) return [xL, h, 1];
+        var s = r - (L0 - b); return [xL + s * pp / b, h - s * h / b];
+      };
+      seg(g, 0, cy, W, cy, C.line, 1, [4, 4]);
+      g.beginPath(); g.moveTo(xL, cy - Hap); g.quadraticCurveTo(xL + 14, cy, xL, cy + Hap); g.quadraticCurveTo(xL - 14, cy, xL, cy - Hap);
+      g.fillStyle = C.carre; g.globalAlpha = .13; g.fill(); g.globalAlpha = 1; g.strokeStyle = C.carre; g.lineWidth = 1.3; g.stroke();
+      [[xL - f, 'F'], [xL + f, 'F′']].forEach(function(q){ seg(g, q[0], cy - 4, q[0], cy + 4, C.mut, 1.2); txt(a, q[1], q[0], cy + fs + 5, C.mut, fs - 1, 'center', false, true); });
+      // rayons
+      g.globalAlpha = .75;
+      [-.85, -.42, 0, .42, .85].forEach(function(q){
+        var h = q * Hap; seg(g, S2[0], cy, xL, Y(h), rayc, 1.2);
+        if(mode === 'F') seg(g, xL, Y(h), W, Y(h), rayc, 1.2);
+        else { var k = (W - xL) / pp; seg(g, xL, Y(h), W, Y(h - k * h), rayc, 1.2); }
+      });
+      g.globalAlpha = 1;
+      // surfaces d'onde
+      for(var rr = ph; rr < 2.2 * W; rr += lv){
+        var al = clamp(1.1 - rr / (1.8 * W), .3, 1), pts = [], verre = [];
+        for(var jj = 0; jj <= 60; jj++){ var hh = -Hap + 2 * Hap * jj / 60, qq = pt(hh, rr); pts.push([qq[0], Y(qq[1])]); if(qq[2]) verre.push([qq[0], Y(qq[1])]); }
+        g.globalAlpha = al; trace(g, pts, C.onde, 1.8); g.globalAlpha = 1;
+        if(verre.length > 1) trace(g, verre, C.carre, 3);
+        var thc = Math.atan2(Hap, xL - S2[0]);
+        [1, -1].forEach(function(sg){ var arc = []; for(var j2 = 0; j2 <= 40; j2++){ var th = thc + (Math.PI - thc) * j2 / 40, x = S2[0] + rr * Math.cos(th), y = sg * rr * Math.sin(th); if(x <= xL - 1) arc.push([x, Y(y)]); } g.globalAlpha = al; trace(g, arc, C.onde, 1.8); g.globalAlpha = 1; });
+      }
+      rond(g, S2[0], cy, 4.5, C.ink); txt(a, mode === 'F' ? 'S' : 'A', S2[0] - 3, cy - 9, C.ink, fs + 1, 'right', true, true);
+      if(mode === 'F'){
+        var xb = Math.round(xL + W * .33), ya = Y(Hap * .62);
+        seg(g, xb, Y(Hap), xb, Y(-Hap), C.repere, 1.4, [4, 3]);
+        point(a, xb, cy, C.repere); point(a, xb, ya, C.repere);
+        txt(a, 'B', xb + 6, cy + fs + 2, C.repere, fs + 1, 'left', true, true); txt(a, 'A', xb + 6, ya - 4, C.repere, fs + 1, 'left', true, true);
+        txt(a, 'S au foyer objet : onde plane en sortie', 8, y1, C.ink, fs, 'left', true, true);
+        txt(a, 'A et B sur un même plan d\'onde : (SA) = (SB)', 8, y2, C.repere, fs, 'left', true, true);
+      } else {
+        var xi = xL + pp; point(a, xi, cy, C.repere); txt(a, 'A′', xi - 2, cy - 9, C.repere, fs + 1, 'right', true, true);
+        if(mo === 'verre'){
+          trace(g, [[S2[0], cy], [W, cy]], C.repere, 2.2);
+          seg(g, xL - 7, cy, xL + 7, cy, C.carre, 6);
+          seg(g, S2[0], cy, xL, Y(Hap * .85), C.vert, 2.2); seg(g, xL, Y(Hap * .85), xi, cy, C.vert, 2.2);
+          txt(a, 'rayon central : plus court, mais plus de verre', 8, y1, C.repere, fs, 'left', true, true);
+          txt(a, 'au total, même chemin optique de A à A′', 8, y2, C.ink, fs, 'left', false, true);
+        } else {
+          txt(a, '(AA′) le même pour tous les rayons', 8, y1, C.ink, fs, 'left', true, true);
+          txt(a, 'toutes les ondes arrivent en phase en A′', 8, y2, C.repere, fs, 'left', true, true);
+        }
+      }
+    }
+  };
+
+  /* 10. incline : onde plane inclinée d'un angle α (dans l'air). mode 'div' : S dans le plan focal objet, onde plane
+        en sortie ; A sur l'axe, B à la distance a au-dessus ; le plan d'onde passant par A coupe le rayon de B en B' :
+        (SB) − (SA) = (B'B) = a sin α. mode 'conv' : onde plane incidente qui converge en S' (plan focal image) ; le
+        plan d'onde passant par B coupe le rayon de A en A' : (BS') − (AS') = −(AA') = −a sin α.
+        montre:'situation' : la figure seule, sans la construction (pour le recto). */
+  SC.incline = {
+    alt:"Onde plane inclinée d'un angle alpha : différence de chemin optique entre deux points A et B d'une perpendiculaire à l'axe",
+    ratio:.88, hmin:240, hmax:360, duree:14, fixe:10,
+    regl:{lab:'α', min:5, max:30, pas:1, val:18, aria:"Inclinaison de l'onde plane, en degrés", fmt:function(v){ return Math.round(v) + '°'; }},
+    draw:function(a, g, W, H, t){
+      var p = a.p, conv = p.mode === 'conv', sit = p.montre === 'situation', fs = taille(W);
+      var al = a.v * Math.PI / 180, ca = Math.cos(al), sa = Math.sin(al), u = [ca, -sa], w = [sa, ca];   // u : sens de propagation (vers le haut) ; w : le long d'un plan d'onde
+      var y0 = Math.round(H * .6), xL = Math.round(W * (conv ? .62 : .32)), f = Math.round(W * .24), Hh = Math.round(H * .44), Hb = H - y0 - 14;
+      var lv = clamp(W / 13, 16, 28), ph = (lv / 1.4 * t) % lv, aa = Math.round(H * .27);
+      var xA = Math.round(W * (conv ? .2 : .78)), A = [xA, y0], B = [xA, y0 - aa], O = [xL, y0];
+      var y1 = H - fs * 1.7 - 5, y2 = H - 6, rayc = C.mesure;
+      seg(g, 0, y0, W, y0, C.line, 1, [4, 4]);
+      fleche(g, xL, y0, xL, y0 - Hh, C.carre, 1.6, 7); fleche(g, xL, y0, xL, y0 + Hb, C.carre, 1.6, 7);
+      var hs = [y0 - Hh * .85, y0 - Hh * .45, y0, y0 + Hb * .6];
+      var clip = function(x0, x1, fn){ g.save(); g.beginPath(); g.rect(x0, 0, x1 - x0, H); g.clip(); fn(); g.restore(); };
+      var ligne = function(P, d, L, col, lw, tir){ seg(g, P[0] - L * d[0], P[1] - L * d[1], P[0] + L * d[0], P[1] + L * d[1], col, lw, tir); };
+      if(!conv){
+        var S = [xL - f, y0 + f * Math.tan(al)];
+        seg(g, xL - f, y0 - 4, xL - f, y0 + 4, C.mut, 1.2); txt(a, 'F', xL - f, y0 - 7, C.mut, fs - 1, 'center', false, true);
+        clip(0, xL, function(){ for(var r = ph; r < W; r += lv){ if(r < 3) continue; g.globalAlpha = .7; g.beginPath(); g.arc(S[0], S[1], r, 0, TAU); g.strokeStyle = C.onde; g.lineWidth = 1.6; g.stroke(); g.globalAlpha = 1; } });
+        clip(xL, W, function(){ for(var d = ph; d < 2 * W; d += lv) ligne([O[0] + d * u[0], O[1] + d * u[1]], w, 2 * H, C.onde, 1.6); });
+        g.globalAlpha = .8; hs.forEach(function(y){ seg(g, S[0], S[1], xL, y, rayc, 1.2); var s = (W - xL) / ca; seg(g, xL, y, xL + s * u[0], y + s * u[1], rayc, 1.2); }); g.globalAlpha = 1;
+        rond(g, S[0], S[1], 4.5, C.ink); txt(a, 'S', S[0] - 7, S[1] + 4, C.ink, fs + 1, 'right', true, true);
+        g.beginPath(); g.arc(O[0], O[1], 24, -al, 0); g.strokeStyle = C.ink; g.lineWidth = 1.2; g.stroke(); txt(a, 'α', O[0] + 28, O[1] - 4, C.ink, fs, 'left', true, true);
+      } else {
+        var Sp = [xL + f, y0 - f * Math.tan(al)];
+        seg(g, xL + f, y0 - 4, xL + f, y0 + 4, C.mut, 1.2); txt(a, 'F′', xL + f, y0 + fs + 5, C.mut, fs - 1, 'center', false, true);
+        clip(0, xL, function(){ for(var d = ph - lv * 30; d < lv; d += lv) ligne([O[0] + d * u[0], O[1] + d * u[1]], w, 2 * H, C.onde, 1.6); });
+        g.globalAlpha = .8; hs.forEach(function(y){ var s = xL / ca; seg(g, xL - s * u[0], y - s * u[1], xL, y, rayc, 1.2); var dx = Sp[0] - xL, dy = Sp[1] - y, k = (W - xL) / dx; seg(g, xL, y, xL + k * dx, y + k * dy, rayc, 1.2); }); g.globalAlpha = 1;
+        rond(g, Sp[0], Sp[1], 4.5, C.ink); txt(a, 'S′', Sp[0] + 6, Sp[1] - 6, C.ink, fs + 1, 'left', true, true);
+        g.beginPath(); g.arc(xA + 0, y0, 22, -al, 0); g.strokeStyle = C.ink; g.lineWidth = 1.2; g.stroke();
+      }
+      // A, B et la distance a
+      dbl(g, xA - 10, y0 - 1, xA - 10, y0 - aa + 1, C.ink, 1.2); txt(a, 'a', xA - 15, y0 - aa / 2 + 4, C.ink, fs, 'right', true, true);
+      point(a, A[0], A[1], C.ink); point(a, B[0], B[1], C.ink);
+      txt(a, 'A', A[0] + 6, A[1] + fs + 3, C.ink, fs + 1, 'left', true, true); txt(a, 'B', B[0] + 6, B[1] - 5, C.ink, fs + 1, 'left', true, true);
+      if(sit){ txt(a, conv ? 'onde plane inclinée de α → S′' : 'S dans le plan focal objet', 8, y2, C.mut, fs, 'left', false, true); return; }
+      var q = 7;
+      if(!conv){   // plan d'onde passant par A ; B' sur le rayon de B
+        var Bp = [B[0] - aa * sa * u[0], B[1] - aa * sa * u[1]];
+        ligne(A, w, aa * 1.25, C.repere, 2);
+        seg(g, Bp[0] - 40 * u[0], Bp[1] - 40 * u[1], B[0] + 30 * u[0], B[1] + 30 * u[1], rayc, 1.6);
+        seg(g, Bp[0], Bp[1], B[0], B[1], C.repere, 3.4);
+        g.beginPath(); g.moveTo(Bp[0] + q * u[0], Bp[1] + q * u[1]); g.lineTo(Bp[0] + q * u[0] + q * w[0], Bp[1] + q * u[1] + q * w[1]); g.lineTo(Bp[0] + q * w[0], Bp[1] + q * w[1]); g.strokeStyle = C.ink; g.lineWidth = 1.2; g.stroke();
+        g.beginPath(); g.arc(A[0], A[1], 20, -Math.PI / 2 - al, -Math.PI / 2); g.strokeStyle = C.repere; g.lineWidth = 1.4; g.stroke();
+        point(a, Bp[0], Bp[1], C.repere); txt(a, 'B′', Bp[0] - 6, Bp[1] - 5, C.repere, fs + 1, 'right', true, true);
+        txt(a, 'a sin α', (Bp[0] + B[0]) / 2 + 2, (Bp[1] + B[1]) / 2 - 8, C.repere, fs, 'left', true, true);
+        txt(a, '(SB′) = (SA) : même plan d\'onde', 8, y1, C.mut, fs, 'left', false, true);
+        txt(a, '(SB) − (SA) = (B′B) = a sin α', 8, y2, C.repere, fs, 'left', true, true);
+      } else {   // plan d'onde passant par B ; A' sur le rayon de A
+        var Ap = [A[0] + aa * sa * u[0], A[1] + aa * sa * u[1]];
+        ligne(B, w, aa * 1.25, C.repere, 2);
+        seg(g, A[0] - 30 * u[0], A[1] - 30 * u[1], Ap[0] + 40 * u[0], Ap[1] + 40 * u[1], rayc, 1.6);
+        seg(g, A[0], A[1], Ap[0], Ap[1], C.repere, 3.4);
+        g.beginPath(); g.moveTo(Ap[0] - q * u[0], Ap[1] - q * u[1]); g.lineTo(Ap[0] - q * u[0] - q * w[0], Ap[1] - q * u[1] - q * w[1]); g.lineTo(Ap[0] - q * w[0], Ap[1] - q * w[1]); g.strokeStyle = C.ink; g.lineWidth = 1.2; g.stroke();
+        g.beginPath(); g.arc(B[0], B[1], 20, Math.PI / 2 - al, Math.PI / 2); g.strokeStyle = C.repere; g.lineWidth = 1.4; g.stroke();
+        point(a, Ap[0], Ap[1], C.repere); txt(a, 'A′', Ap[0] + 5, Ap[1] + fs + 2, C.repere, fs + 1, 'left', true, true);
+        txt(a, 'a sin α', (A[0] + Ap[0]) / 2 + 4, (A[1] + Ap[1]) / 2 + fs + 4, C.repere, fs, 'left', true, true);
+        txt(a, '(BS′) = (A′S′) : même plan d\'onde', 8, y1, C.mut, fs, 'left', false, true);
+        txt(a, '(BS′) − (AS′) = −(AA′) = −a sin α', 8, y2, C.repere, fs, 'left', true, true);
       }
     }
   };
