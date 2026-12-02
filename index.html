@@ -9355,7 +9355,7 @@ const QUESTIONS = [
    answer:"ad-bc", accept:["ad-bc","ad - bc","a d - b c"],
    exp:"Déterminant d'une matrice $2\\times2$ : $ad-bc$."},
   {topic:'matrices',niveau:'approfondissement', mode:'saisie', q:"Inverse de la matrice diagonale $\\mathrm{diag}(2,3)$ ? (donne la diagonale)",
-   answer:"diag(1/2,1/3)", accept:["diag(1/2,1/3)","(1/2,1/3)","1/2,1/3","diag(1/2 ; 1/3)"],
+   answer:"$\\mathrm{diag}\\left(\\dfrac{1}{2},\\dfrac{1}{3}\\right)$", accept:["diag(1/2,1/3)","(1/2,1/3)","1/2,1/3","diag(1/2 ; 1/3)"],
    exp:"L'inverse d'une diagonale s'obtient en inversant chaque coefficient diagonal."},
   {topic:'matrices', mode:'flash', q:"Méthode de la matrice augmentée $(A\\,|\\,I_n)$ : qu'obtient-on après réduction de Gauss-Jordan ?",
    answer:"$(I_n\\,|\\,A^{-1})$ — la partie droite donne $A^{-1}$ (si $A$ inversible).",
@@ -10379,9 +10379,6 @@ const QUESTIONS = [
   {topic:'tvi_bijection', mode:'flash', q:"$f$ continue sur $[a,b]$ avec $f(a)f(b)<0$ : que conclure ?",
    answer:"$f$ s'annule au moins une fois sur $]a,b[$.",
    exp:"$0$ est strictement compris entre $f(a)$ et $f(b)$."},
-  {topic:'tvi_bijection', mode:'flash', q:"Théorème de la bijection : que réalise une fonction continue strictement monotone sur un intervalle $I$ ?",
-   answer:"$f$ continue et STRICTEMENT monotone sur un intervalle $I$ réalise une bijection de $I$ sur $f(I)$.",
-   exp:"Sa réciproque est continue et de même monotonie."},
   {topic:'tvi_bijection', mode:'flash', q:"Monotonie et continuité de la réciproque $f^{-1}$ d'une bijection continue strictement monotone ?",
    answer:"$f^{-1}$ est continue et a la MÊME monotonie que $f$.",
    exp:"Croissante si $f$ croissante."},
@@ -15501,7 +15498,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 493;
+const APP_BUILD = 494;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
