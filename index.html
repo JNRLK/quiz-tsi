@@ -15611,7 +15611,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 498;
+const APP_BUILD = 499;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -19169,8 +19169,8 @@ function accFamilies(host, lvl, d, now, openState){
       row.appendChild(selBt);
       row.appendChild(info);
 
-      // bouton "Réviser" si des cartes sont dues
-      if(s.due>0){
+      // bouton "Réviser" si des cartes sont dues, ou des nouvelles à découvrir dans le quota du jour (ordre du cours)
+      if(s.due>0 || (s.newCards>0 && NEW_PER_DAY - SRS.dailyNewCount() > 0)){
         const revBt=document.createElement('button');
         revBt.className='topic-rev-btn';
         revBt.textContent=`Réviser →`;
@@ -19265,16 +19265,29 @@ function selTrayGo(k){
   const b = row.querySelector('.topic-sel'); if(b) try{ b.focus({preventScroll:true}); }catch(e){}
 }
 
+/* Cartes d'une révision de chapitre, DANS L'ORDRE DU COURS (05/12/2026, Arthur, devant le bouton « Réviser → »
+   d'un chapitre : « c'est quand on va là que c'est important l'ordre »). On parcourt le chapitre dans l'ordre de
+   QUESTIONS et on garde ses cartes dues ET ses prochaines cartes jamais vues, dans la limite du quota de nouvelles
+   du jour. AVANT : seulement les dues, triées par échéance, et les nouvelles du chapitre n'y passaient jamais.
+   Même filtre que srsStatsForTopic (advAllowed), pour que la séance corresponde aux compteurs de la ligne. */
+function cartesRevisionChapitre(topicKey, d, now){
+  const quota = Math.max(0, NEW_PER_DAY - SRS.dailyNewCount());
+  let nouvelles = 0;
+  return QUESTIONS.filter(q => {
+    if(q.topic !== topicKey || !advAllowed(q)) return false;
+    const c = d.cards[qHash(q.q)];
+    if(c) return SRS.isDue(c, now);
+    if(nouvelles < quota){ nouvelles++; return true; }
+    return false;
+  });
+}
+
 /* Révision SRS ciblée sur un chapitre */
 function startSrsReviewForTopic(topicKey){
   if(!revisionAllowed()){ showAccessGate(); return; }
   const d=SRS._d(), now=Date.now();
-  const hMap={}; QUESTIONS.forEach(q=>{ hMap[qHash(q.q)]=q; });
-  const dueForTopic=Object.entries(d.cards)
-    .filter(([h,c])=>SRS.isDue(c, now) && c.topic===topicKey)
-    .sort(([,a],[,b])=>a.due-b.due)
-    .map(([h])=>hMap[h]).filter(Boolean);
-  if(!dueForTopic.length){ alert('Aucune carte due pour ce chapitre.'); return; }
+  const dueForTopic=cartesRevisionChapitre(topicKey, d, now);
+  if(!dueForTopic.length){ alert('Rien à réviser dans ce chapitre aujourd\'hui.'); return; }
   pool=dueForTopic.map(q=>({...q, _choices:q.mode==='qcm'?shuffle(q.choices.map((c,i)=>({...c,orig:i}))):undefined}));
   idx=0; score=0; streak=0; bestStreak=0;
   reviewSession = null; lastSessionKind = 'review'; restartSession = ()=>startSrsReviewForTopic(topicKey);
@@ -19346,6 +19359,15 @@ function entrelacer(a, b){
     if(rb && (!ra || Math.random() * (ra + rb) < rb)) out.push(b[j++]); else out.push(a[i++]);
   }
   return out;
+}
+/* Quiz personnalisé, case « Mélanger » (02/12/2026) : mélange les cartes déjà vues, mais garde les cartes
+   JAMAIS VUES dans l'ordre du cours (un quiz note aussi le SRS : c'est là qu'elles sont introduites).
+   `qs` suit l'ordre de QUESTIONS (filter). AVANT : shuffle(qs), d'où « Choisir » un chapitre → cartes
+   découvertes au hasard. */
+function melangerSaufNouvelles(qs){
+  const cartes = SRS._d().cards, vues = [], jamais = [];
+  qs.forEach(q => (cartes[qHash(q.q)] ? vues : jamais).push(q));
+  return entrelacer(shuffle(vues), ordreDuCours(jamais));
 }
 
 /* Source de cartes à la demande pour une session de révision.
@@ -19429,7 +19451,12 @@ function makeReviewSource(){
       //    réviser ni à pratiquer aujourd'hui → la session se termine sur le bilan « à jour ».
       if(!freeBag.length){
         const dd = SRS._d(), nowT = Date.now();
-        freeBag = shuffle(freeAll.filter(q => { const c = dd.cards[qHash(q.q)]; return !c || SRS.isDue(c, nowT); }));
+        /* ORDRE DU COURS (02/12/2026) : les cartes JAMAIS VUES qui passent par l'entraînement libre y sont
+           introduites dans l'ordre du cours (chapitres en alternance) ; seules les cartes déjà vues sont
+           mélangées. AVANT : tout le sac était mélangé, et une séance « Sans limite » introduisait les
+           cartes d'un chapitre au hasard (Diagonalisation vue aux rangs 2, 5, 6, 9… le 01/12). */
+        const dispo = freeAll.filter(q => { const c = dd.cards[qHash(q.q)]; return !c || SRS.isDue(c, nowT); });
+        freeBag = entrelacer(shuffle(dispo.filter(q => dd.cards[qHash(q.q)])), ordreDuCours(dispo.filter(q => !dd.cards[qHash(q.q)])));
       }
       let q = freeBag.shift() || null;
       if(q && qHash(q.q) === lastH && freeBag.length){ freeBag.push(q); q = freeBag.shift(); } // pas deux fois de suite
@@ -19686,7 +19713,7 @@ $('#startBtn').onclick = ()=>{
   }
   let qs = QUESTIONS.filter(poolFilter).map(q=>({...q}));
   if(qs.length===0){ updatePoolInfo(); return; }
-  if($('#shuffleToggle').checked) shuffle(qs);
+  if($('#shuffleToggle').checked) qs = melangerSaufNouvelles(qs);   // « Mélanger » : cartes déjà vues seulement ; les jamais vues restent dans l'ordre du cours
   /* PRIORITÉ AUX CARTES NON SUES : tant qu'une carte n'est pas maîtrisée (jamais vue, en
      apprentissage, ou retombée en réapprentissage après un échec), elle passe avant les
      cartes déjà sues — quel que soit le quiz personnalisé. Partition STABLE : l'ordre
