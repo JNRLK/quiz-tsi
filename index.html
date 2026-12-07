@@ -704,7 +704,7 @@ window.MathJax = {
        statique, et non en JavaScript en fin de module : sinon la barre s'affiche entière pendant
        plusieurs secondes puis s'effondre, et la page saute sous le doigt. Les boutons restent dans
        le DOM et cliquables : c'est le menu qui les déclenche. */
-    #coursIconBtn, #dsIconBtn, #demoIconBtn, #statsBtn, #lbIconBtn, #histoIconBtn, #juryBtn, #edtIconBtn{display:none}
+    #coursIconBtn, #dsIconBtn, #demoIconBtn, #khollesIconBtn, #statsBtn, #lbIconBtn, #histoIconBtn, #juryBtn, #edtIconBtn{display:none}
 
     /* boutons d'action : icône seule sur mobile (avant : display:none → inaccessibles) */
     #statsBtn .bl, #juryBtn .bl, #adminBtn .bl, #advBtn .bl{display:none}
@@ -890,7 +890,7 @@ window.MathJax = {
   .cloud-banner a{color:var(--accent-bright); cursor:pointer; text-decoration:underline}
   /* overlay défilable : un formulaire long (inscription) ne doit jamais rogner le bouton de validation.
      margin:auto sur l'enfant centre sans rogner le haut/bas quand le contenu dépasse (le parent défile). */
-  #coursIconBtn, #dsIconBtn, #demoIconBtn, #statsBtn, #lbIconBtn, #histoIconBtn, #juryBtn, #edtIconBtn{display:none}
+  #coursIconBtn, #dsIconBtn, #demoIconBtn, #khollesIconBtn, #statsBtn, #lbIconBtn, #histoIconBtn, #juryBtn, #edtIconBtn{display:none}
   /* F1 : le voile apparaît en fondu, seule la fenêtre monte ; marge haute hors de la barre d'état ; le geste
      de défilement ne passe plus à la page derrière (overscroll-behavior). Croix : rond de 40 px, icône i-x. */
   .modal-overlay{position:fixed; inset:0; z-index:50; background:var(--scrim); backdrop-filter:blur(5px); display:flex; padding:20px; padding-top:max(20px, calc(env(safe-area-inset-top,0px) + 12px)); padding-bottom:max(20px, env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; animation:aurFade .18s both}
@@ -2037,7 +2037,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
      .aur-surface (var(--panel)) : les caches des schémas sont peints en #141b27 en Nuit. Les lots F5 à F7
      « décartonnent » chacun leur conteneur ; la règle commune #coursBody, #dsBody… ci-dessous reste en
      place tant qu'ils ne l'ont pas fait, pour ne laisser aucun état intermédiaire cassé. */
-  .wrap > .card:is(#statsScreen,#juryScreen,#adminScreen,#coursScreen,#dsScreen,#edtScreen,#leaderboardScreen,#colleHistoScreen),
+  .wrap > .card:is(#statsScreen,#juryScreen,#adminScreen,#coursScreen,#dsScreen,#edtScreen,#leaderboardScreen,#colleHistoScreen,#khollesScreen),
   #demoScreen.card:not(.fs-active){background:none; border:0; box-shadow:none; padding:0; border-radius:0}
   .aur-title{display:flex !important; align-items:center; gap:12px; font-family:'Literata',serif; font-weight:600;
     font-size:clamp(25px,3.1vw,36px); line-height:1.1; letter-spacing:-.01em; text-transform:none; color:var(--ink); margin:0}
@@ -2522,6 +2522,49 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
   .aur-nitem-n.sue{background:color-mix(in srgb,var(--poly) 18%,transparent); color:var(--ok-text)}
   .aur-ccard.vide{opacity:.6}
   .aur-ccard.vide .aur-ccard-ic{filter:grayscale(.6)}
+  /* ═══ KHÔLLES DE LA SEMAINE (v506) : la rubrique reprend .aur-pills, .aur-panel, .aur-ccard et .aur-nitem ;
+     seuls le sélecteur de semaine, les questions à cocher et les articles d'anglais ont leurs règles. */
+  .kh-sem{display:flex; align-items:center; gap:10px; margin:0 0 16px}
+  .kh-sem > span{flex:1; min-width:0; text-align:center; font-family:'Literata',serif; font-weight:600; font-size:17px; color:var(--ink)}
+  .kh-sem > span small{display:block; font:500 12px 'Lexend',sans-serif; color:var(--muted); margin-top:2px}
+  .kh-sem .btn{flex:none; width:40px; height:40px; min-height:40px; padding:0; border-radius:50%; display:inline-grid; place-items:center;
+    background:var(--tile); border:1px solid var(--tile-line)}
+  .kh-sem .btn svg.i{width:16px; height:16px}
+  .kh-sem .btn:disabled{opacity:.35; cursor:default; pointer-events:none}
+  .kh-sous{margin:18px 2px 10px; font:600 12.5px 'Lexend',sans-serif; color:var(--muted)}
+  .kh-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  .kh-actions .btn, .kh-gcartes{display:inline-flex; align-items:center; gap:7px}
+  .kh-actions .btn svg.i, .kh-gcartes svg.i{width:15px; height:15px}
+  .kh-gcartes{margin-left:auto; padding:6px 13px !important; font-size:12.5px !important}
+  .kh-note{margin:0 0 14px; padding:10px 14px; border-radius:14px; font-size:13px; line-height:1.5; color:var(--ink);
+    background:color-mix(in srgb,var(--accent-bright) 9%,transparent); border:1px solid color-mix(in srgb,var(--accent-bright) 28%,transparent)}
+  .kh-detail{margin-top:16px; font-size:13.5px; color:var(--muted)}
+  .kh-detail summary{cursor:pointer; font-weight:600; color:var(--ink)}
+  .kh-detail p{margin:10px 0 0; line-height:1.6}
+  .kh-detail p b{color:var(--ink); font-weight:600}
+  .kh-compte{margin-left:auto; font:600 12px 'JetBrains Mono',monospace; color:var(--muted)}
+  .kh-groupe + .kh-groupe{margin-top:20px}
+  .kh-groupe > .aur-chead{flex-wrap:nowrap; margin-bottom:10px}
+  .kh-qlist{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+  .kh-q{align-items:flex-start; line-height:1.5}
+  .kh-q .aur-nitem-t{padding-top:2px; overflow-wrap:anywhere}
+  .kh-q[aria-pressed="true"] .aur-nitem-t{color:var(--muted)}
+  .kh-q .aur-nitem-n svg.i, .kh-lu svg.i{width:14px; height:14px}
+  .kh-art{display:flex; align-items:flex-start; gap:12px; padding:13px 14px; border-radius:16px; background:var(--panel-2); border:1px solid var(--tile-line)}
+  .kh-art + .kh-art{margin-top:8px}
+  .kh-lu{border:0; cursor:pointer; font-family:'JetBrains Mono',monospace; --c:var(--accent-bright)}
+  .kh-art-t{flex:1; min-width:0}
+  .kh-art-t > a{font-family:'Literata',serif; font-weight:600; font-size:15.5px; line-height:1.3; color:var(--ink); text-decoration:none}
+  .kh-art-t > a:hover{color:var(--accent-bright); text-decoration:underline}
+  .kh-angle{margin:7px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink)}
+  .kh-voc{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0}
+  .kh-voc span{font-size:12px; padding:4px 10px; border-radius:999px; background:var(--tile); border:1px solid var(--tile-line); color:var(--muted)}
+  .kh-voc b{color:var(--ink); font-weight:600}
+  .kh-theme{margin:0 0 8px; font-family:'Literata',serif; font-weight:600; font-size:clamp(20px,2.4vw,26px); line-height:1.2; color:var(--ink)}
+  .kh-theme span{display:block; font:500 13px 'Lexend',sans-serif; color:var(--muted); margin-top:4px}
+  a.aur-nitem{text-decoration:none}
+  #khollesBody .aur-meta-line a, #khollesBody .empty-state a{color:var(--accent-bright)}
+  #khollesBody .empty-state{line-height:1.7}
   #coursBody .course-sheet.cv-html{background:none; border:0; box-shadow:none; margin:0; padding:4px 0 0; max-width:none; border-radius:0}
   .aur-snav{display:flex; align-items:center; gap:10px; margin-top:18px}
   .aur-snav > span{margin:0 auto; font:600 12.5px 'JetBrains Mono',monospace; color:var(--muted)}
@@ -3640,6 +3683,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
   <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M17.5 5H7l6 7-6 7h10.5"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 9h5M7.5 12h3M9 20l1.5-4M15 20l-1.5-4"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/><path d="M21.5 9v5"/></symbol>
@@ -3715,6 +3759,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
   <button type="button" class="aur-nav" data-aurnav="cours"><svg class="i"><use href="#i-book"/></svg>Cours</button>
   <button type="button" class="aur-nav" data-aurnav="ds"><svg class="i"><use href="#i-ds"/></svg>DS blancs</button>
   <button type="button" class="aur-nav" data-aurnav="demo"><svg class="i"><use href="#i-sigma"/></svg>Démonstrations</button>
+  <button type="button" class="aur-nav" data-aurnav="kholles"><svg class="i"><use href="#i-board"/></svg>Khôlles</button>
   <div class="aur-side-h">Suivi &amp; organisation</div>
   <button type="button" class="aur-nav" data-aurnav="edt"><svg class="i"><use href="#i-calendar"/></svg>Emploi du temps</button>
   <button type="button" class="aur-nav" data-aurnav="lb"><svg class="i"><use href="#i-trophy"/></svg>Classement</button>
@@ -3762,6 +3807,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
           <button class="btn ghost mini icon-only" id="coursIconBtn" aria-label="Cours" title="Lire le cours chapitre par chapitre"><span class="bi" aria-hidden="true">📚</span><span class="bl">Cours</span></button>
           <button class="btn ghost mini icon-only" id="dsIconBtn" aria-label="Révision de DS" title="DS blancs : cours à maîtriser et exercices corrigés"><span class="bi" aria-hidden="true">📝</span><span class="bl">DS blancs</span></button>
           <button class="btn ghost mini icon-only" id="demoIconBtn" aria-label="Démonstrations" title="Les démonstrations du cours, étape par étape"><span class="bi" aria-hidden="true">📐</span><span class="bl">Démonstrations</span></button>
+          <button class="btn ghost mini icon-only" id="khollesIconBtn" aria-label="Khôlles de la semaine" title="Khôlles de la semaine : programmes de colle et questions de cours"><span class="bi" aria-hidden="true"><svg class="i"><use href="#i-board"/></svg></span><span class="bl">Khôlles</span></button>
           <button class="btn ghost mini icon-only" id="edtIconBtn" aria-label="Emploi du temps" title="Emploi du temps : colles, TP, DS de la semaine"><span class="bi" aria-hidden="true">📅</span><span class="bl">Emploi du temps</span></button>
           <button class="btn ghost mini icon-only" id="lbIconBtn" aria-label="Classement" title="Classement de ma classe"><span class="bi" aria-hidden="true">🏅</span><span class="bl">Classement</span></button>
           <button class="btn ghost mini icon-only" id="histoIconBtn" aria-label="Mes oraux" title="Mes oraux : notes, temps et sujets traités"><span class="bi" aria-hidden="true">📋</span><span class="bl">Mes oraux</span></button>
@@ -15483,7 +15529,7 @@ const QUESTIONS = [
 /* Bascule d'écran : une seule liste, pour qu'un écran ajouté plus tard ne soit pas oublié
    dans l'une des vues (c'était le cas de coursScreen, absent de toutes les listes). */
 const ALL_SCREENS = ['startScreen','quizScreen','resultScreen','statsScreen','adminScreen','juryScreen',
-                     'examScreen','leaderboardScreen','coursScreen','colleScreen','colleHistoScreen','oralScreen','dsScreen','edtScreen','demoScreen'];
+                     'examScreen','leaderboardScreen','coursScreen','colleScreen','colleHistoScreen','oralScreen','dsScreen','edtScreen','demoScreen','khollesScreen'];
 function hideScreens(){ ALL_SCREENS.forEach(id=>{ const e=$('#'+id); if(e) e.classList.add('hidden'); }); }
 let selected = new Set(); // P1 : opt-in — aucun chapitre coché par défaut
 let selectedMode = 'all';
@@ -15634,7 +15680,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 505;
+const APP_BUILD = 506;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -24503,6 +24549,281 @@ window.showDemos = function(){
 })();
 
 
+/* ═══ KHÔLLES DE LA SEMAINE (v506) — données ═══════════════════════════════════════════════════
+   Une entrée PAR LIGNE, par semaine et par matière (même discipline que JURY_DATA). On AJOUTE en fin de
+   tableau ; on ne réécrit une entrée que pour corriger un programme mis à jour par le professeur.
+   Les intitulés sont REFORMULÉS : jamais le texte du PDF ni l'énoncé d'un exercice (index.html est public).
+     s    lundi de la semaine (AAAA-MM-JJ)        m    maths | physique | anglais
+     n    numéro du programme                     lib  « du 23 au 27 novembre »
+     u    page du cahier de prépa (relative à KHOLLES_CDP)
+     ch   chapitres : { k: clé(s) de TOPICS, t: intitulé, p: détail, r:1 = révision de 1re année }
+     q    questions : { g: titre du groupe, k: clé(s) de TOPICS, l: [intitulés] }
+     stub:1  programme publié mais pas encore détaillé ici (pub = date de publication ; s absent si la semaine est inconnue)
+   Anglais : theme, themeFr, corpus, voc / meth (clés de TOPICS), prof (liens recommandés par la professeure),
+     art : { t: titre, src, d: date, u: lien, a: angle pour la colle, v: [[anglais, français]…], lim:1 = accès parfois limité }. */
+const KHOLLES_CDP = 'https://cahier-de-prepa.fr/tsi2-chaptal-paris/';
+const KHOLLES_CDP_EN = 'https://cahier-de-prepa.fr/english-chaptal/';
+const KHOLLES = [
+{s:"2026-09-07",m:"physique",n:0,lib:"du 7 au 11 septembre",u:"docs?rep=8",note:"Programme à réviser pour l’interrogation du lundi 14 septembre.",ch:[{k:"p2_statique_fluides",t:"Éléments de statique des fluides dans un référentiel galiléen"},{k:["ph_newton","ph_energie_meca"],t:"Mécanique : lois de Newton, approche énergétique",r:1}],q:[{g:"Lois de Newton",k:"ph_newton",l:["Point matériel dans le champ de pesanteur : établir l’équation du mouvement, puis la résoudre.","Pendule simple : équation différentielle en $\\theta$ par la deuxième loi de Newton ; cas des petites oscillations.","Troisième loi de Kepler pour un mouvement circulaire : l’établir, puis l’énoncer correctement."]},{g:"Approche énergétique",k:"ph_energie_meca",l:["Travail élémentaire d’une force : expression, unité, travail moteur.","Établir l’énergie potentielle de pesanteur (ou élastique) à partir de la force.","Pendule simple : équation différentielle par le théorème de la puissance cinétique ; petites oscillations."]},{g:"Statique des fluides",k:"p2_statique_fluides",l:["Résultante des forces de pression ; force de pesanteur et force volumique de pesanteur.","Relation entre la dérivée de la pression selon la verticale, la masse volumique et le champ de pesanteur : l’établir."]}]},
+{s:"2026-09-14",m:"physique",n:1,lib:"du 14 au 18 septembre",u:"progcolles?phys&n=3",ch:[{k:"p2_statique_fluides",t:"Éléments de statique des fluides"},{k:"p2_ecoulement",t:"Fluide en écoulement stationnaire dans une conduite"},{k:["ph_filtrage","ph_second_ordre"],t:"Électricité : régime sinusoïdal forcé, filtres (sans les ALI)",r:1}],q:[{g:"Filtrage",k:"ph_filtrage",l:["Filtre $RC$ (ou ses variantes : composants échangés, $L$ à la place de $C$) : fonction de transfert et diagramme de Bode asymptotique en gain.","Filtre du second ordre donné par sa fonction de transfert : nature et diagramme de Bode asymptotique en gain."]},{g:"Statique des fluides",k:"p2_statique_fluides",l:["Résultante des forces de pression ; force de pesanteur et force volumique de pesanteur.","Relation entre la dérivée de la pression selon la verticale, la masse volumique et le champ de pesanteur : l’établir.","Évolution de la pression avec l’altitude : fluide incompressible, ou atmosphère isotherme (gaz parfait)."]},{g:"Fluide en écoulement",k:"p2_ecoulement",l:["Débit massique et tube de courant ; débit en fonction de la vitesse ; hypothèse de conservation du débit massique.","Débit volumique : définition, et intérêt pour un fluide incompressible."]}]},
+{s:"2026-09-21",m:"physique",n:2,lib:"du 21 au 25 septembre",u:"progcolles?phys&n=4",ch:[{k:"p2_statique_fluides",t:"Éléments de statique des fluides"},{k:"p2_ecoulement",t:"Fluide en écoulement stationnaire dans une conduite"},{k:"p2_bernoulli",t:"Énergétique des fluides en écoulement laminaire stationnaire"},{k:["ph_filtrage","ph_second_ordre"],t:"Électricité : régime sinusoïdal forcé, filtres (sans les ALI)",r:1}],q:[{g:"Filtrage",k:"ph_filtrage",l:["Filtre $RC$ (ou ses variantes : composants échangés, $L$ à la place de $C$) : fonction de transfert et diagramme de Bode asymptotique en gain.","Filtre du second ordre donné par sa fonction de transfert : nature et diagramme de Bode asymptotique en gain."]},{g:"Statique des fluides",k:"p2_statique_fluides",l:["Résultante des forces de pression ; force de pesanteur et force volumique de pesanteur.","Relation entre la dérivée de la pression selon la verticale, la masse volumique et le champ de pesanteur : l’établir.","Évolution de la pression avec l’altitude : fluide incompressible, ou atmosphère isotherme (gaz parfait)."]},{g:"Fluide en écoulement",k:"p2_ecoulement",l:["Débit massique et tube de courant ; débit en fonction de la vitesse ; hypothèse de conservation du débit massique.","Débit volumique : définition, et intérêt pour un fluide incompressible."]},{g:"Bernoulli et applications",k:"p2_bernoulli",l:["Relation de Bernoulli : énoncé, hypothèses, sens physique de chaque terme.","Exploiter la relation de Bernoulli sur un cas simple : effet Venturi ou vidange de Torricelli.","Relation de Bernoulli généralisée (pertes de charge, travail indiqué massique) : conditions, types de pertes, signe du travail pour une pompe et pour une turbine."]}]},
+{s:"2026-09-28",m:"physique",n:3,lib:"du 28 septembre au 2 octobre",u:"progcolles?phys&n=5",ch:[{k:"p2_ecoulement",t:"Fluides en écoulement (deuxième partie)"},{k:"p2_bernoulli",t:"Énergétique des fluides en écoulement laminaire stationnaire"},{k:"p2_pot_ph",t:"Diagrammes potentiel-pH"},{k:["ph_acide_base","ph_oxydoreduction"],t:"Chimie : réactions acido-basiques et d’oxydoréduction",r:1}],q:[{g:"Réactions acide-base",k:"ph_acide_base",l:["Lien entre le pH et la concentration en ions $\\mathrm{H^+}$, puis en ions $\\mathrm{HO^-}$.","Équilibrer un couple acide-base, identifier l’acide, écrire la constante d’acidité."]},{g:"Réactions d’oxydoréduction",k:"ph_oxydoreduction",l:["Nombre d’oxydation de l’élément principal dans $\\mathrm{O_2}$, $\\mathrm{Cu_2O}$, $\\mathrm{SO_2}$ et $\\mathrm{SO_4^{2-}}$.","Équilibrer deux demi-équations, identifier l’oxydant de chaque couple, écrire la formule de Nernst."]},{g:"Fluide en écoulement",k:"p2_ecoulement",l:["Ordres de grandeur de la viscosité : eau, air, huile moteur.","Conditions aux limites près d’une paroi : fluide visqueux, fluide parfait."]},{g:"Bernoulli et applications",k:"p2_bernoulli",l:["Relation de Bernoulli : énoncé, hypothèses, sens physique de chaque terme.","Exploiter la relation de Bernoulli sur un cas simple : effet Venturi ou vidange de Torricelli.","Relation de Bernoulli généralisée (pertes de charge, travail indiqué massique) : conditions, types de pertes, signe du travail pour une pompe et pour une turbine."]},{g:"Diagrammes potentiel-pH",k:"p2_pot_ph",l:["Ce que délimite une frontière : cas d’un solide, cas d’un ion en solution.","Dismutation et médiamutation : définitions, et comment les prévoir sur un diagramme E-pH.","Stabilité d’une espèce dans l’eau d’après les diagrammes ; nom du phénomène quand la réaction prévue ne se produit pas."]}]},
+{s:"2026-10-05",m:"physique",n:4,lib:"du 5 au 9 octobre",u:"progcolles?phys&n=6",ch:[{k:"p2_pot_ph",t:"Diagrammes potentiel-pH"},{k:"p2_statique_fluides",t:"Expression différentielle des principes thermodynamiques"},{k:["ph_acide_base","ph_oxydoreduction"],t:"Chimie : réactions acido-basiques et d’oxydoréduction",r:1},{k:["ph_premier_principe","ph_second_principe","ph_machines_therm"],t:"Thermodynamique : premier et second principes (sans les transitions de phase)",r:1}],q:[{g:"Réactions acide-base",k:"ph_acide_base",l:["Lien entre le pH et la concentration en ions $\\mathrm{H^+}$, puis en ions $\\mathrm{HO^-}$.","Équilibrer un couple acide-base, identifier l’acide, écrire la constante d’acidité."]},{g:"Réactions d’oxydoréduction",k:"ph_oxydoreduction",l:["Nombre d’oxydation de l’élément principal dans $\\mathrm{O_2}$, $\\mathrm{Cu_2O}$, $\\mathrm{SO_2}$ et $\\mathrm{SO_4^{2-}}$.","Équilibrer deux demi-équations, identifier l’oxydant de chaque couple, écrire la formule de Nernst."]},{g:"Thermodynamique de 1re année",k:["ph_second_principe","ph_machines_therm"],l:["Loi de Laplace : énoncé, hypothèses, définition de chaque grandeur.","Rendement de Carnot d’un moteur ditherme (ou efficacité d’un réfrigérateur) : l’établir."]},{g:"Diagrammes potentiel-pH",k:"p2_pot_ph",l:["Ce que délimite une frontière : cas d’un solide, cas d’un ion en solution.","Dismutation et médiamutation : définitions, et comment les prévoir sur un diagramme E-pH.","Stabilité d’une espèce dans l’eau d’après les diagrammes ; nom du phénomène quand la réaction prévue ne se produit pas."]},{g:"Thermodynamique différentielle",k:"p2_statique_fluides",l:["Premier principe sous forme infinitésimale (système fermé) : nom et unité de chaque terme ; travail des seules forces de pression.","Second principe sous forme infinitésimale (système fermé) : nom et unité de chaque terme.","Variations infinitésimales d’énergie interne et d’enthalpie : gaz parfait, phase condensée."]}]},
+{s:"2026-10-12",m:"physique",n:5,lib:"du 12 au 16 octobre",u:"progcolles?phys&n=7",ch:[{k:"p2_statique_fluides",t:"Expression différentielle des principes thermodynamiques"},{k:"p2_stabilite",t:"Amplificateurs linéaires intégrés"},{k:["ph_premier_principe","ph_second_principe","ph_machines_therm"],t:"Thermodynamique : premier et second principes, transitions de phase",r:1}],q:[{g:"Thermodynamique de 1re année",k:["ph_second_principe","ph_machines_therm"],l:["Loi de Laplace : énoncé, hypothèses, définition de chaque grandeur.","Rendement de Carnot d’un moteur ditherme (ou efficacité d’un réfrigérateur) : l’établir.","Placer les phases dans un diagramme $(P,T)$ ou de Clapeyron $(P,v)$ ; courbes d’ébullition et de rosée, point critique."]},{g:"Thermodynamique différentielle",k:"p2_statique_fluides",l:["Premier principe sous forme infinitésimale (système fermé) : nom et unité de chaque terme ; travail des seules forces de pression.","Second principe sous forme infinitésimale (système fermé) : nom et unité de chaque terme.","Variations infinitésimales d’énergie interne et d’enthalpie : gaz parfait, phase condensée.","Grandeurs extensives et intensives : définitions, et classement de six grandeurs usuelles.","Identités thermodynamiques pour $U$, $H$ et $G$ (système de composition variable).","Température et pression thermodynamiques, potentiel chimique : définitions à partir de l’énergie interne.","Relation entre l’enthalpie libre d’un système chimique et les potentiels chimiques de ses espèces."]},{g:"Amplificateurs linéaires intégrés",k:"p2_stabilite",l:["ALI parfait : hypothèses ; ordres de grandeur du gain statique et du temps de réponse.","Pour un montage à ALI choisi par le colleur : fonction de transfert, puis nom de la fonction réalisée."]}]},
+{s:"2026-11-02",m:"physique",n:6,lib:"du 2 au 6 novembre",u:"progcolles?phys&n=10",ch:[{k:"p2_statique_fluides",t:"Expression différentielle des principes thermodynamiques"},{k:"p2_stabilite",t:"Amplificateur linéaire intégré"},{k:["ph_premier_principe","ph_second_principe","ph_machines_therm"],t:"Thermodynamique : premier et second principes, transitions de phase",r:1},{k:"ph_molecules",t:"Chimie : configurations électroniques et modèle de Lewis",r:1}],q:[{g:"Structure de la matière",k:["ph_molecules","ph_structure_prop"],l:["Configurations électroniques du carbone, de l’oxygène et de l’azote ; en déduire les doublets liants et non liants.","Structures de Lewis de $\\mathrm{CO_2}$, $\\mathrm{H_2O}$ et $\\mathrm{NH_3}$.","Électronégativité : définition ; moment dipolaire de $\\mathrm{CO_2}$ (linéaire) et de $\\mathrm{H_2O}$ (coudée)."]},{g:"Thermodynamique de 1re année",k:["ph_second_principe","ph_machines_therm"],l:["Loi de Laplace : énoncé, hypothèses, définition de chaque grandeur.","Rendement de Carnot d’un moteur ditherme (ou efficacité d’un réfrigérateur) : l’établir.","Placer les phases dans un diagramme $(P,T)$ ou de Clapeyron $(P,v)$ ; courbes d’ébullition et de rosée, point critique."]},{g:"Thermodynamique différentielle",k:"p2_statique_fluides",l:["Premier principe sous forme infinitésimale (système fermé) : nom et unité de chaque terme ; travail des seules forces de pression.","Second principe sous forme infinitésimale (système fermé) : nom et unité de chaque terme.","Variations infinitésimales d’énergie interne et d’enthalpie : gaz parfait, phase condensée.","Grandeurs extensives et intensives : définitions, et classement de six grandeurs usuelles.","Identités thermodynamiques pour $U$, $H$ et $G$ (système de composition variable).","Température et pression thermodynamiques, potentiel chimique : définitions à partir de l’énergie interne.","Relation entre l’enthalpie libre d’un système chimique et les potentiels chimiques de ses espèces."]},{g:"Amplificateurs linéaires intégrés",k:"p2_stabilite",l:["ALI parfait : hypothèses ; ordres de grandeur du gain statique et du temps de réponse.","Les deux limitations de l’ALI qui subsistent en régime linéaire : comment les repérer et les éviter en TP.","Pour un montage à ALI choisi par le colleur : fonction de transfert, puis nom de la fonction réalisée."]}]},
+{s:"2026-11-09",m:"physique",n:7,lib:"du 9 au 13 novembre",u:"progcolles?phys&n=11",ch:[{k:"p2_stabilite",t:"Amplificateur linéaire intégré"},{k:"p2_thermo_chimique",t:"Thermodynamique d’un système siège d’une réaction chimique"},{k:["ph_premier_principe","ph_second_principe","ph_machines_therm"],t:"Thermodynamique : premier et second principes, transitions de phase",r:1},{k:"ph_molecules",t:"Chimie : configurations électroniques et modèle de Lewis",r:1}],q:[{g:"Structure de la matière",k:["ph_molecules","ph_structure_prop"],l:["Configurations électroniques du carbone, de l’oxygène et de l’azote ; en déduire les doublets liants et non liants.","Structures de Lewis de $\\mathrm{CO_2}$, $\\mathrm{H_2O}$ et $\\mathrm{NH_3}$.","Électronégativité : définition ; moment dipolaire de $\\mathrm{CO_2}$ (linéaire) et de $\\mathrm{H_2O}$ (coudée)."]},{g:"Thermodynamique de 1re année",k:["ph_second_principe","ph_machines_therm"],l:["Loi de Laplace : énoncé, hypothèses, définition de chaque grandeur.","Rendement de Carnot d’un moteur ditherme (ou efficacité d’un réfrigérateur) : l’établir.","Placer les phases dans un diagramme $(P,T)$ ou de Clapeyron $(P,v)$ ; courbes d’ébullition et de rosée, point critique."]},{g:"Amplificateurs linéaires intégrés",k:"p2_stabilite",l:["ALI parfait : hypothèses ; ordres de grandeur du gain statique et du temps de réponse.","Les deux limitations de l’ALI qui subsistent en régime linéaire : comment les repérer et les éviter en TP.","Pour un montage à ALI choisi par le colleur : fonction de transfert, puis nom de la fonction réalisée."]},{g:"Thermodynamique des réactions chimiques",k:"p2_thermo_chimique",l:["Relier la variation d’enthalpie à l’enthalpie standard de réaction, pour une réaction isotherme.","Loi de Hess, expliquée sur un exemple.","Relier la variation d’entropie d’une réaction aux entropies absolues des constituants.","Nom d’un constituant dont l’enthalpie standard de formation est nulle ; qualifier une réaction selon le signe de son enthalpie standard de réaction.","Relier la variation d’enthalpie à la variation de température d’un mélange réactionnel : hypothèses, et cas d’un changement d’état."]}]},
+{s:"2026-11-16",m:"physique",n:8,lib:"du 16 au 20 novembre",u:"progcolles?phys&n=12",ch:[{k:"p2_thermo_chimique",t:"Thermodynamique d’un système siège d’une réaction chimique"},{k:"p2_diagrammes",t:"Diagrammes d’état des fluides réels purs"},{k:"p2_thermo_indus",t:"Thermodynamique industrielle : premier principe en écoulement stationnaire"},{k:"ph_champ_magnetique",t:"Physique : champ magnétique (sans l’induction)",r:1}],q:[{g:"Champs magnétiques",k:"ph_champ_magnetique",l:["Champ uniforme : définition ; sur une carte de champ, repérer la zone uniforme, les zones de champ faible et les pôles de la source.","Spire circulaire : sens du courant d’après la carte de champ, expression du moment magnétique.","Allure du champ magnétique créé par un aimant droit.","Ordres de grandeur de champs magnétiques."]},{g:"Thermodynamique des réactions chimiques",k:"p2_thermo_chimique",l:["Relier la variation d’enthalpie à l’enthalpie standard de réaction, pour une réaction isotherme.","Loi de Hess, expliquée sur un exemple.","Relier la variation d’entropie d’une réaction aux entropies absolues des constituants.","Nom d’un constituant dont l’enthalpie standard de formation est nulle ; qualifier une réaction selon le signe de son enthalpie standard de réaction.","Relier la variation d’enthalpie à la variation de température d’un mélange réactionnel : hypothèses, et cas d’un changement d’état."]},{g:"Diagrammes d’état des fluides",k:"p2_diagrammes",l:["Enthalpie et entropie de changement d’état : définitions, lecture sur un diagramme $(P,h)$ ou $(T,s)$ ; ordre de grandeur pour la vaporisation de l’eau.","Règle des moments, appuyée sur un diagramme au choix.","Isothermes, isobares et isochores dans un diagramme de Clapeyron : allure et justification (liquide, mélange, vapeur).","Isentropiques et isothermes d’un gaz parfait dans un diagramme de Clapeyron : allure et justification."]},{g:"Thermodynamique industrielle",k:"p2_thermo_indus",l:["Premier principe industriel : énoncé et signification précise de chaque terme."]}]},
+{s:"2026-11-23",m:"physique",n:9,lib:"du 23 au 27 novembre",u:"progcolles?phys&n=13",ch:[{k:"p2_diagrammes",t:"Diagrammes d’état des fluides réels purs"},{k:"p2_thermo_indus",t:"Thermodynamique industrielle"},{k:"p2_electrostatique",t:"Électrostatique et magnétostatique : introduction (loi de Coulomb, champ électrostatique)"},{k:"ph_champ_magnetique",t:"Physique : champ magnétique (sans l’induction)",r:1}],q:[{g:"Champs magnétiques",k:"ph_champ_magnetique",l:["Champ uniforme : définition ; sur une carte de champ, repérer la zone uniforme, les zones de champ faible et les pôles de la source.","Spire circulaire : sens du courant d’après la carte de champ, expression du moment magnétique.","Allure du champ magnétique créé par un aimant droit.","Ordres de grandeur de champs magnétiques."]},{g:"Diagrammes d’état des fluides",k:"p2_diagrammes",l:["Enthalpie et entropie de changement d’état : définitions, lecture sur un diagramme $(P,h)$ ou $(T,s)$ ; ordre de grandeur pour la vaporisation de l’eau.","Règle des moments, appuyée sur un diagramme au choix.","Isothermes, isobares et isochores dans un diagramme de Clapeyron : allure et justification (liquide, mélange, vapeur).","Isentropiques et isothermes d’un gaz parfait dans un diagramme de Clapeyron : allure et justification."]},{g:"Thermodynamique industrielle",k:"p2_thermo_indus",l:["Premier ou second principe industriel : énoncé et signification précise de chaque terme.","Variation d’enthalpie massique pour un compresseur ou une turbine calorifugés : l’établir.","Variation d’enthalpie pour un détendeur calorifugé : l’établir.","Cycle moteur ou récepteur : le lire sur un diagramme $(P,v)$ ou $(T,s)$.","Rendement (ou efficacité) d’une machine ditherme au choix du colleur : définition et justification.","Ordres de grandeur de puissances mécaniques et thermiques selon la taille de l’installation."]},{g:"Introduction à l’électrostatique",k:"p2_electrostatique",l:["Champ électrostatique créé par une charge ponctuelle : expression, et tracé pour une charge positive.","Force électrostatique exercée par une charge positive sur une charge négative : expression et schéma."]}]},
+{s:"2026-11-30",m:"physique",n:10,lib:"du 30 novembre au 4 décembre",u:"progcolles?phys&n=14",ch:[{k:"p2_thermo_indus",t:"Thermodynamique industrielle",p:"Principes pour un écoulement stationnaire ; compresseur, turbine, échangeur, détendeur ; cycles industriels."},{k:["p2_electrostatique","p2_magnetostatique"],t:"Électrostatique et magnétostatique : introduction",p:"Loi de Coulomb, distributions de charges et de courants, superposition, lignes de champ et équipotentielles, énergie potentielle d’une charge."},{k:"p2_electrostatique",t:"Analyse vectorielle : le gradient"},{k:"ph_optique_geo",t:"Physique : optique géométrique",r:1}],q:[{g:"Optique géométrique",k:"ph_optique_geo",l:["Réflexion totale : dans quel cas l’observe-t-on à une interface ? Établir la condition sur l’angle d’incidence.","Objet et écran distants de $D$ : montrer qu’une lentille convergente de focale $f'$ ne donne une image sur l’écran que si $D\\ge 4f'$.","Lunette astronomique : établir l’expression du grossissement.","Constructions géométriques : image d’un objet $AB$ par une lentille, puis rayon émergent d’un rayon incident donné, en citant les règles utilisées."]},{g:"Thermodynamique industrielle",k:"p2_thermo_indus",l:["Premier ou second principe industriel : énoncé et signification précise de chaque terme (démonstration non traitée en classe).","Variation d’enthalpie massique pour un compresseur ou une turbine calorifugés : l’établir.","Variation d’enthalpie pour un détendeur calorifugé : l’établir.","Cycle moteur ou récepteur : le reconnaître sur un diagramme $(P,v)$ ou $(T,s)$ (cycle supposé réversible dans ce second cas).","Rendement d’une machine ditherme au choix du colleur : définition et justification de l’expression.","Ordres de grandeur de puissances mécaniques et thermiques selon la taille de l’installation."]},{g:"Introduction à l’électrostatique et à la magnétostatique",k:["p2_electrostatique","p2_magnetostatique"],l:["Champ électrostatique créé par une charge ponctuelle : expression, et tracé pour une charge positive.","Force électrostatique exercée par une charge positive sur une charge négative : expression et schéma.","Force subie par une charge dans un champ $\\vec E$, puis dans un champ $\\vec B$ : expressions, en définissant chaque grandeur.","Condensateur plan infini : obtenir le champ électrique à partir de celui d’un plan infini uniformément chargé.","Boule uniformément chargée : champ électrique à l’extérieur, et allure du champ de vecteurs.","Fil infini parcouru par un courant $I$ : champ magnétique, et allure du champ de vecteurs.","Solénoïde infini : champ magnétique, et allure du champ de vecteurs.","Charge volumique, charge surfacique, vecteur densité de courant : définitions et unités.","Gradient en coordonnées cartésiennes : expression.","Potentiel électrique et énergie potentielle électrique : définitions ; conséquence pour la force électrostatique.","Gradient, potentiel et champ électrique : propriétés qui les relient."]}]},
+{s:"2026-12-07",m:"physique",n:11,lib:"du 7 au 11 décembre",u:"progcolles?phys&n=15",ch:[{k:["p2_electrostatique","p2_magnetostatique"],t:"Électrostatique et magnétostatique : introduction",p:"Loi de Coulomb, distributions de charges et de courants, superposition, lignes de champ et équipotentielles, énergie potentielle d’une charge."},{k:"p2_electrostatique",t:"Analyse vectorielle : le gradient"},{k:["p2_ondes_lumineuses","p2_interferences"],t:"Interférences lumineuses",p:"Modèle scalaire, chemin optique, théorème de Malus, formule de Fresnel, contraste, trous d’Young."},{k:"ph_optique_geo",t:"Physique : optique géométrique",r:1}],q:[{g:"Optique géométrique",k:"ph_optique_geo",l:["Réflexion totale : dans quel cas l’observe-t-on à une interface ? Établir la condition sur l’angle d’incidence.","Objet et écran distants de $D$ : montrer qu’une lentille convergente de focale $f'$ ne donne une image sur l’écran que si $D\\ge 4f'$.","Lunette astronomique : établir l’expression du grossissement.","Constructions géométriques : image d’un objet $AB$ par une lentille, puis rayon émergent d’un rayon incident donné, en citant les règles utilisées."]},{g:"Introduction à l’électrostatique et à la magnétostatique",k:["p2_electrostatique","p2_magnetostatique"],l:["Champ électrostatique créé par une charge ponctuelle : expression, et tracé pour une charge positive.","Force électrostatique exercée par une charge positive sur une charge négative : expression et schéma.","Force subie par une charge dans un champ $\\vec E$, puis dans un champ $\\vec B$ : expressions, en définissant chaque grandeur.","Condensateur plan infini : obtenir le champ électrique à partir de celui d’un plan infini uniformément chargé.","Boule uniformément chargée : champ électrique à l’extérieur, et allure du champ de vecteurs.","Fil infini parcouru par un courant $I$ : champ magnétique, et allure du champ de vecteurs.","Solénoïde infini : champ magnétique, et allure du champ de vecteurs.","Charge volumique, charge surfacique, vecteur densité de courant : définitions et unités.","Gradient en coordonnées cartésiennes : expression.","Potentiel électrique et énergie potentielle électrique : définitions ; conséquence pour la force électrostatique.","Gradient, potentiel et champ électrique : propriétés qui les relient."]},{g:"Interférences lumineuses",k:["p2_ondes_lumineuses","p2_interferences"],l:["Grandeur à laquelle les capteurs optiques sont sensibles : l’exprimer à partir de la vibration lumineuse ; ordres de grandeur de temps d’intégration.","Théorème de Malus : énoncé ; définition d’une surface d’onde.","Onde sphérique et onde plane : expressions ; tracer quelques rayons et quelques surfaces d’onde.","Chemin optique : définition, et expression dans un milieu d’indice homogène (en précisant ce que cela signifie).","Formule de Fresnel : démonstration, hypothèses précisées.","Contraste d’une figure d’interférences : définition ; montrer qu’il est maximal quand les deux ondes ont la même intensité.","Ordre d’interférences : en déduire le déphasage pour des interférences constructives, puis destructives.","Trous d’Young ponctuels (source à distance finie, observation à grande distance finie) : intensité sur l’écran."]}]},
+{s:"2026-09-14",m:"maths",n:1,lib:"du 14 au 18 septembre",u:"docs?rep=16",ch:[{k:"m2_edl_lineaires",t:"Équations différentielles linéaires",p:"Ordre 1 : équation homogène, structure des solutions, variation de la constante, problème de Cauchy, superposition. Ordre 2 : structure des solutions, problème de Cauchy, coefficients constants, abaissement de l’ordre, changement de variable. Systèmes différentiels : écriture matricielle, résolution guidée."},{k:"m2_va_finies",t:"Variables aléatoires",p:"Vocabulaire et notations, espérance et variance, inégalité de Bienaymé-Tchebychev."}],q:[{g:"À connaître",l:["Théorème de Cauchy pour une équation différentielle linéaire d’ordre 2.","Espérance et variance d’une variable aléatoire.","Inégalité de Bienaymé-Tchebychev."]},{g:"À savoir refaire",l:["Solutions de $y'+a(x)\\,y=0$, où $a$ est continue sur $I$ : énoncé, démonstration, exemple.","Les solutions de $y''+a(x)\\,y'+b(x)\\,y=0$ forment un espace vectoriel : démonstration, dimension, puis application à un exemple.","Démontrer la formule de Koenig-Huygens.","Résoudre une équation d’ordre 2 par abaissement de l’ordre, connaissant une solution de l’équation homogène.","Résoudre une équation d’ordre 2 par le changement de variable $t=\\cos x$.","Roulette : lois, espérances et écarts-types de deux gains ; comparer les deux façons de jouer."]}]},
+{s:"2026-09-21",m:"maths",n:2,lib:"du 21 au 25 septembre",u:"docs?rep=16",ch:[{k:"m2_va_finies",t:"Variables aléatoires finies",p:"Espérance et variance, $E(aX+b)$ et $V(aX+b)$, inégalité de Bienaymé-Tchebychev, lois uniforme, de Bernoulli et binomiale ; probabilité conditionnelle, loi conditionnelle, probabilités composées, formule de Bayes, indépendance, système complet d’événements, probabilités totales."}],q:[{g:"À connaître",l:["Formule des probabilités composées.","Événements indépendants.","Formule des probabilités totales."]},{g:"À savoir refaire",l:["Loi uniforme : exemple, espérance et variance.","Loi binomiale : exemple, espérance (deux preuves possibles, au choix).","$n$ lancers d’un dé : loi, espérance et variance de cinq variables aléatoires simples.","Rang du premier six en $n$ lancers : loi de $T$, puis vérifier que la somme des probabilités vaut $1$.","Maximum de deux lancers : calculer $P(Z=4)$ à l’aide d’un système complet d’événements.","Plus difficile : échanges de jetons entre deux boîtes (loi de $X_1$, valeurs de $X_n$, lien entre les lois de $X_{n+1}$ et de $X_n$)."]}]},
+{s:"2026-09-28",m:"maths",n:3,lib:"du 28 septembre au 2 octobre",u:"docs?rep=16",ch:[{k:"m2_algebre_compl",t:"Compléments d’algèbre linéaire",p:"Familles libres et génératrices (finies ou infinies), bases, dimension, coordonnées, rang, matrice de passage ; sous-espaces vectoriels, somme directe, supplémentaires ; applications linéaires, noyau, image, sous-espaces stables, théorème du rang ; matrices, trace, transposée."}],q:[{g:"À connaître",l:["Famille libre : cas d’une famille finie, cas d’une famille infinie.","Noyau et image d’une application linéaire ; caractérisation de l’injectivité et de la surjectivité.","Plusieurs méthodes pour montrer que deux sous-espaces vectoriels sont supplémentaires."]},{g:"À savoir refaire",l:["Le noyau de $f$ est un sous-espace vectoriel, stable par $f$ si $f$ est un endomorphisme.","L’image de $f$ est un sous-espace vectoriel, stable par $f$ si $f$ est un endomorphisme.","La famille infinie des fonctions $x\\mapsto\\cos^n x$, $n\\in\\mathbb{N}$, est libre.","Fonctions paires et fonctions impaires : deux sous-espaces supplémentaires.","Un endomorphisme de $\\mathbb{R}_3[X]$ : linéarité, bases du noyau et de l’image ; plus difficile : noyau et image supplémentaires.","Plus difficile : $\\mathrm{Tr}(AB)=\\mathrm{Tr}(BA)$, puis deux matrices semblables ont la même trace."]}]},
+{s:"2026-10-05",m:"maths",n:4,lib:"du 5 au 9 octobre",u:"docs?rep=16",ch:[{k:"m2_algebre_compl",t:"Compléments d’algèbre linéaire",p:"Le programme précédent, plus : opérations sur les matrices, trace, transposée, matrices inversibles, matrice d’une application linéaire, matrices semblables, projecteurs ($p\\circ p=p$)."},{k:"m2_integ_quelconque",t:"Intégrales jusqu’à l’infini",p:"Calculs sur un segment (primitives, intégration par parties, changement de variable), formule de Taylor avec reste intégral, sommes de Riemann ; convergence de $\\int_a^{+\\infty}f$, intégrales de Riemann et exponentielles, comparaison, équivalents et négligeabilité pour les fonctions positives."}],q:[{g:"À connaître",l:["Produit matriciel : taille et coefficients de $C=AB$.","Formule de Taylor avec reste intégral.","Intégrales de référence : Riemann et exponentielle."]},{g:"À savoir refaire",l:["Matrices symétriques et antisymétriques : deux sous-espaces supplémentaires de $\\mathcal{M}_n(\\mathbb{R})$.","Si $p\\circ p=p$, alors $\\mathrm{Ker}\\,p$ et $\\mathrm{Im}\\,p$ sont supplémentaires.","Calcul d’une intégrale par le changement de variable $x=\\tan t$.","Limite d’une suite reconnue comme une somme de Riemann.","Convergence de $\\int_1^{+\\infty}\\frac{dt}{t^{\\alpha}}$ selon $\\alpha$.","Convergence de $\\int_0^{+\\infty}e^{-\\alpha t}\\,dt$ selon $\\alpha$.","Convergence et valeur de $\\int_1^{+\\infty}\\ln\\!\\left(1+\\frac{1}{t^2}\\right)dt$."]}]},
+{s:"2026-10-12",m:"maths",n:5,lib:"du 12 au 16 octobre",u:"docs?rep=16",ch:[{k:"m2_integ_quelconque",t:"Intégrales jusqu’à l’infini",p:"Convergence, intégrales de référence, propriétés, comparaison, équivalents, négligeabilité, convergence absolue, calcul par intégration par parties ou changement de variable."},{k:"m2_determinants",t:"Déterminants",p:"Définition, propriétés, déterminant d’un produit, de l’inverse, de la transposée, formules pour $n=2$ et $n=3$ (Sarrus), matrices diagonales et triangulaires, développement selon une ligne ou une colonne, déterminant d’une famille de vecteurs, d’un endomorphisme."}],q:[{g:"À connaître",l:["Nature de $\\int_a^{+\\infty}(f+g)$ selon celles de $\\int_a^{+\\infty}f$ et de $\\int_a^{+\\infty}g$.","Critère de négligeabilité pour les intégrales jusqu’à l’infini.","Citer au moins trois propriétés du déterminant."]},{g:"À savoir refaire",l:["Démontrer le théorème de comparaison pour les intégrales de fonctions positives.","Deux matrices semblables ont le même déterminant.","Un déterminant d’ordre 5 à paramètres, par développements bien choisis.","Un déterminant d’ordre 3 dépendant de $x$ : en obtenir une forme factorisée.","Déterminant d’un endomorphisme de $\\mathbb{R}_2[X]$."]}]},
+{s:"2026-11-02",m:"maths",n:6,lib:"du 2 au 6 novembre",u:"docs?rep=16",ch:[{k:"m2_series_num",t:"Séries numériques (première partie)",p:"Convergence et divergence, restes, séries télescopiques, opérations, séries de référence (Riemann, géométrique, géométrique dérivée, exponentielle), limite monotone, comparaison, équivalents et négligeabilité pour les termes positifs, règle de d’Alembert."}],q:[{g:"À connaître",l:["Nature des séries de référence : Riemann, géométrique, exponentielle.","Théorème de comparaison pour les séries à termes positifs.","Règle de d’Alembert."]},{g:"À savoir refaire",l:["Convergence et somme de $\\sum_{n\\ge 2}\\frac{1}{2^n}$.","Divergence de la série harmonique.","Convergence de $\\sum_{n\\ge 1}\\frac{1}{n^2}$.","Convergence et somme de $\\sum_{n\\ge 1}n\\,q^{n-1}$ pour $|q|<1$.","$\\sum_{n\\ge 0}\\frac{x^n}{n!}$ converge vers $e^x$ (démonstration pour $x\\ge 0$).","Nature de $\\sum\\frac{\\ln n}{n}$, de $\\sum\\frac{\\ln n}{n^3}$ et de $\\sum\\frac{\\ln n}{n^2}$."]}]},
+{s:"2026-11-09",m:"maths",n:7,lib:"du 9 au 14 novembre",u:"docs?rep=16",ch:[{k:"m2_series_num",t:"Séries à termes positifs",p:"Tout le programme précédent."},{k:"m2_va_finies",t:"Couples de variables aléatoires réelles finies",p:"Loi conjointe, lois marginales, loi conditionnelle de $Y$ sachant $(X=x)$, indépendance de deux variables aléatoires, lemme des coalitions, covariance, formule de Koenig-Huygens."}],q:[{g:"À connaître",l:["Loi conjointe et lois marginales d’un couple de variables aléatoires.","Indépendance de deux variables aléatoires : définition.","Covariance et formule de Koenig-Huygens."]},{g:"À savoir refaire",l:["Tirage simultané dans une urne à trois couleurs : loi du couple $(X,Y)$, lois marginales, $P(X+Y=3)$, $E(XY)$.","Loi conjointe donnée par un tableau à paramètre $a$ : trouver $a$, lois marginales, indépendance, loi de $Z=XY$.","Une boîte puis un jeton tirés au hasard : loi conditionnelle, loi conjointe, loi de $Y$, $P(X=Y)$.","Deux lancers indépendants d’un dé : deux calculs de probabilité."]}]},
+{s:"2026-11-16",m:"maths",n:8,lib:"du 16 au 20 novembre",u:"docs?rep=16",ch:[{k:"m2_va_finies",t:"Couples de variables aléatoires",p:"Le programme précédent, plus la covariance."},{k:"m2_reduction",t:"Éléments propres",p:"Rappels (matrice d’un endomorphisme, projection et symétrie, somme directe, base adaptée) ; valeur propre, vecteur propre, sous-espaces propres, polynôme caractéristique."}],q:[{g:"À connaître",l:["Projection sur $F$ parallèlement à $G$ et symétrie associée, quand $E=F\\oplus G$.","Valeur propre et vecteur propre d’un endomorphisme.","Polynôme caractéristique d’une matrice, d’un endomorphisme."]},{g:"À savoir refaire",l:["Formule de Koenig-Huygens pour la covariance.","Si $f$ et $g$ commutent, tout sous-espace propre de $f$ est stable par $g$.","$E_\\lambda(f)$ est un sous-espace vectoriel de $E$, stable par $f$.","Deux matrices semblables ont le même polynôme caractéristique."]}]},
+{s:"2026-11-23",m:"maths",n:9,lib:"du 23 au 27 novembre",u:"docs?rep=16",note:"Version « 9 bis » du 22 novembre : même programme, la question sur la série harmonique alternée est désormais guidée.",ch:[{k:"m2_reduction",t:"Éléments propres",p:"Tout le programme précédent."},{k:"m2_series_num",t:"Séries numériques (deuxième partie)",p:"Séries télescopiques, opérations, séries de référence, limite monotone, comparaison, équivalents et négligeabilité, comparaison série-intégrale, règle de d’Alembert, convergence absolue et semi-convergence, théorème des séries alternées."}],q:[{g:"À connaître",l:["Convergence, semi-convergence et convergence absolue : définitions et exemples.","Théorème de comparaison série-intégrale.","Théorème des séries alternées ; encadrement de la somme."]},{g:"À savoir refaire",l:["Équivalent de $H_n=\\sum_{k=1}^{n}\\frac{1}{k}$ par comparaison série-intégrale.","La série harmonique alternée $\\sum_{k\\ge 1}\\frac{(-1)^k}{k}$ converge et sa somme vaut $-\\ln 2$ : démonstration guidée (somme géométrique finie de raison $-t$, intégration sur $[0,1]$, majoration du reste intégral).","Nature de $\\sum_{n\\ge 1}\\frac{(-1)^n}{n^{\\alpha}}$ selon $\\alpha\\in\\mathbb{R}$ ; pour les volontaires : nature de $\\sum_{n\\ge 2}\\ln\\!\\left(1+\\frac{(-1)^n}{n^{\\alpha}}\\right)$ pour $\\alpha>0$."]}]},
+{s:"2026-11-30",m:"maths",n:10,lib:"du 30 novembre au 4 décembre",u:"docs?rep=16",ch:[{k:"m2_series_num",t:"Séries numériques (deuxième partie)",p:"Tout le programme précédent."},{k:"m2_proba_denombrable",t:"Probabilités sur un univers dénombrable",p:"Ensembles dénombrables ; univers, évènements, suites infinies d’évènements ; probabilité, $\\sigma$-additivité, caractérisation atomique ; évènement négligeable, presque sûr ; systèmes complets et quasi-complets ; indépendance d’une famille finie ; probabilités conditionnelles ; formules des probabilités composées, des probabilités totales, de Bayes."}],q:[{g:"À connaître",l:["Système complet d’évènements, système quasi-complet d’évènements.","Formule des probabilités totales.","Formule des probabilités composées."]},{g:"À savoir refaire",l:["Si $A$ et $B$ sont indépendants, alors $\\overline{A}$ et $B$ le sont aussi.","Lancers d’un dé jusqu’au premier six : les évènements « premier six au $n$-ième lancer » forment un système quasi-complet ; en déduire la probabilité de n’obtenir que des numéros pairs.","Même expérience : probabilité de n’obtenir que des 1 avant le premier six ; sachant cela, loi du rang du six ; question d’indépendance.","Urne de Pólya (une rouge, une verte ; on remet la boule tirée avec une boule de la même couleur) : probabilité de ne tirer que des rouges aux $n$ premiers tirages par les probabilités composées ; ★ probabilité de ne jamais tirer que des rouges."]}]},
+{s:"2026-12-07",m:"maths",n:11,lib:"du 7 au 11 décembre",u:"docs?rep=16",ch:[{k:["m2_reduction","m2_diagonalisation"],t:"Réduction des endomorphismes",p:"Rappels (matrice d’un endomorphisme, projection et symétrie, changements de base) ; valeurs propres, vecteurs propres, sous-espaces propres, polynôme caractéristique ; endomorphismes et matrices diagonalisables, trigonalisables (aucune méthode de trigonalisation à connaître : l’énoncé guide) ; applications : puissances de matrices, récurrences $X_{n+1}=AX_n$, suites récurrentes linéaires d’ordre 2, systèmes différentiels linéaires à coefficients constants."}],q:[{g:"À connaître",l:["Matrice de passage d’une base $\\mathcal{B}$ à une base $\\mathcal{B}'$ : comment on l’obtient ; formules de changement de base pour un vecteur ($X$, $X'$), puis pour un endomorphisme de matrice $M$ dans $\\mathcal{B}$.","Caractérisation des endomorphismes diagonalisables (théorème 1 du cours).","Endomorphisme ou matrice trigonalisable : définition et caractérisation."]},{g:"À savoir refaire",l:["Si $M$ n’a qu’une seule valeur propre $\\lambda$, alors $M$ est diagonalisable si et seulement si $M=\\lambda I_n$.","Matrice $4\\times 4$ dont les quatre lignes valent $(2\\ \\ 1\\ \\ 1\\ \\ 1)$ : justifier qu’elle est diagonalisable sans calculer le polynôme caractéristique.","Si le polynôme caractéristique de $A$ est scindé : $\\mathrm{tr}(A)=\\sum_{i=1}^{n}\\lambda_i$ et $\\det(A)=\\prod_{i=1}^{n}\\lambda_i$ (valeurs propres comptées avec leur multiplicité).","★ Suite vérifiant $u_{n+2}+a\\,u_{n+1}+b\\,u_n=0$ : expression de $u_n$, avec démonstration, quand le discriminant de l’équation caractéristique est strictement positif."]}]},
+{s:"2026-12-07",m:"anglais",theme:"The Climate Emergency",themeFr:"L’urgence climatique",corpus:"Corpus 2, depuis novembre",voc:["en_voc_enviro","en_voc_agriculture","en_recap3"],meth:["en_cours_methode","en_oral","en_connecteurs"],prof:[{t:"COP31 ends in failure",src:"BBC Global News Podcast (premier sujet)",u:"https://www.bbc.com/audio/play/p0ppdfkn"},{t:"Lab-grown meat was supposed to save the world: what happened?",src:"The Guardian",u:"https://www.theguardian.com/news/ng-interactive/2026/nov/05/lab-grown-meat-save-the-world-food-revolution-climate-crisis-food-system"},{t:"Undoing Brexit",src:"The New York Times",u:"https://www.nytimes.com/2026/11/18/world/19int-theworld-brexit-trump-xi-putin.html"},{t:"The midterms explained",src:"The Guardian",u:"https://www.theguardian.com/us-news/2026/oct/26/what-are-midterm-elections"},{t:"Weather as a culture war issue",src:"The Guardian",u:"https://www.theguardian.com/commentisfree/2026/aug/14/weather-forecasts-britain-safe-chat-climate-culture-wars"}],art:[{t:"Bedfordshire datacentre plan faces legal challenge over carbon emissions",src:"The Guardian",d:"2026-12-06",u:"https://www.theguardian.com/uk-news/2026/dec/06/bedfordshire-datacentre-legal-challenge-co2-use",a:"Des militants attaquent en justice un projet de centre de données approuvé sans étude d’impact : l’essor du numérique face aux objectifs carbone du Royaume-Uni.",v:[["an environmental impact assessment","une étude d’impact environnemental"],["to mount a legal challenge","engager un recours en justice"],["a carbon footprint","une empreinte carbone"]]},{t:"‘Untapped potential’: How households can use natural solutions to plug the flood adaptation gap",src:"The Guardian",d:"2026-12-06",u:"https://www.theguardian.com/environment/2026/dec/06/how-households-can-use-natural-solutions-flood-adaptation-gap",a:"Le risque d’inondation augmente au Royaume-Uni alors que sa gestion reste dispersée : s’adapter (zones humides, plaines inondables, gestes des ménages) plutôt que seulement réduire les émissions.",v:[["nature-based solutions","des solutions fondées sur la nature"],["a flood plain","une plaine inondable"],["to lag behind","être à la traîne"]]},{t:"The picturesque California city under siege from the sea: ‘We’re constantly worried’",src:"The Guardian",d:"2026-12-06",u:"https://www.theguardian.com/us-news/2026/dec/06/california-el-nino-storms-pacifica",a:"Pacifica, en Californie, après une année El Niño historique et de grandes marées : une ville côtière qui se relève avant la prochaine tempête.",v:[["coastal erosion","l’érosion côtière"],["a king tide","une marée d’une hauteur exceptionnelle"],["climate-driven","causé ou aggravé par le changement climatique"]]},{t:"Democrats Are Quietly Rewriting Their Climate Agenda",src:"The New York Times",d:"2026-12-01",lim:1,u:"https://www.nytimes.com/2026/12/01/climate/democrats-climate-agenda-congress-states.html",a:"Au Congrès et dans les États, les démocrates cherchent à faire avancer des mesures climatiques sans les présenter comme telles : le climat, sujet de guerre culturelle.",v:[["a political liability","un handicap politique"],["to rebrand a policy","présenter une politique sous un nouveau nom"],["to tone down one’s rhetoric","modérer son discours"]]},{t:"El Niño Is Weakening a Key Natural Defense Against Warming",src:"The New York Times",d:"2026-12-06",lim:1,u:"https://www.nytimes.com/2026/12/06/climate/el-nino-drought-fires.html",a:"Sécheresse, chaleur et incendies liés à El Niño réduisent fortement le dioxyde de carbone absorbé par les forêts et les sols.",v:[["a carbon sink","un puits de carbone"],["to soak up","absorber"],["a feedback loop","une boucle de rétroaction"]]}]}
+];
+
+/* ═══ KHÔLLES DE LA SEMAINE (v506) — rubrique ══════════════════════════════════════════════════
+   Écran injecté (même patron que Cours / DS blancs / Démonstrations) : #khollesScreen > #khollesBody,
+   ouvert par le bouton masqué #khollesIconBtn (barre latérale et menu « Plus » le cliquent).
+   Lecture seule : la rubrique affiche KHOLLES, relie chaque chapitre du programme aux cartes du site
+   (startReviewForTopics) et retient les cases cochées dans KH_LS — local, hors SRS et hors cloud. */
+const KH_LS = 'quiztsi_kholles_v1';
+const KH_MAT = [['maths', 'Mathématiques'], ['physique', 'Physique-Chimie'], ['anglais', 'Anglais']];
+const KH_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+let _khMat = 'maths', _khSem = null;   // matière et semaine affichées (null = la semaine visée)
+
+function khEsc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function khAttr(s){ return khEsc(s).replace(/"/g, '&quot;'); }
+function khDate(iso){ const p = String(iso).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
+function khIso(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function khJour(iso){ const d = khDate(iso); return (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + KH_MOIS[d.getMonth()]; }
+/* Semaine visée : celle en cours du lundi au vendredi ; dès le samedi, la suivante (on prépare la colle à venir). */
+function khSemaineVisee(){
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  const j = (d.getDay() + 6) % 7;                      // lundi = 0
+  d.setDate(d.getDate() - j + (j >= 5 ? 7 : 0));
+  return khIso(d);
+}
+function khWeekend(){ return ((new Date().getDay() + 6) % 7) >= 5; }
+
+/* ── Cases cochées (« je sais la refaire », « lu ») : { 'AAAA-MM-JJ|matière': ['0.2', 'a.1', …] } ── */
+function khEtat(){ try{ const o = JSON.parse(localStorage.getItem(KH_LS) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
+function khCoche(cle, id){ const a = khEtat()[cle]; return Array.isArray(a) && a.includes(id); }
+function khBascule(cle, id){
+  const o = khEtat(), a = Array.isArray(o[cle]) ? o[cle] : [];
+  const i = a.indexOf(id); if(i >= 0) a.splice(i, 1); else a.push(id);
+  if(a.length) o[cle] = a; else delete o[cle];
+  const vivantes = new Set(KHOLLES.filter(e => e.s).map(e => e.s + '|' + e.m));   // ménage : semaines sorties de KHOLLES
+  Object.keys(o).forEach(k => { if(!vivantes.has(k)) delete o[k]; });
+  try{ localStorage.setItem(KH_LS, JSON.stringify(o)); }catch(e){}
+  return i < 0;
+}
+
+/* ── Lecture de KHOLLES ── */
+function khEntrees(m){ return KHOLLES.filter(e => e.m === m); }
+function khSemaines(m){
+  const s = new Set(khEntrees(m).filter(e => e.s).map(e => e.s)); s.add(khSemaineVisee());
+  return [...s].sort();
+}
+/* L'anglais n'est pas découpé en programmes : faute d'entrée datée de la semaine, la sélection la plus récente reste valable. */
+function khTrouver(m, s){
+  const L = khEntrees(m).filter(e => e.s);
+  const pile = L.find(e => e.s === s); if(pile || m !== 'anglais') return pile || null;
+  const avant = L.filter(e => e.s <= s).sort((a, b) => a.s < b.s ? 1 : -1);
+  return avant[0] || null;
+}
+function khCles(k){ return (Array.isArray(k) ? k : (k ? [k] : [])).filter(x => TOPICS[x]); }
+let _khNb = null;
+function khNbCartes(keys){
+  if(!_khNb){ _khNb = {}; QUESTIONS.forEach(q => { _khNb[q.topic] = (_khNb[q.topic] || 0) + 1; }); }
+  return keys.reduce((n, k) => n + (_khNb[k] || 0), 0);
+}
+function khDues(){   // cartes à revoir aujourd'hui, par chapitre
+  const o = {};
+  try{ const M = qByHashMap(); SRS.due().forEach(c => { const q = M[c.h]; if(q) o[q.topic] = (o[q.topic] || 0) + 1; }); }catch(e){}
+  return o;
+}
+function khCouleur(k){ const c = khCles(k)[0]; return c ? TOPICS[c].raw : 'var(--accent-bright)'; }
+function khNumero(k){
+  const c = khCles(k)[0]; if(!c) return '·';
+  const m = /^\s*(\d+)[.)]\s*/.exec(TOPICS[c].name || ''); return m ? m[1].padStart(2, '0') : '·';
+}
+function khLien(e, txt){
+  return '<a href="' + khAttr(KHOLLES_CDP + (e.u || 'progcolles')) + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>';
+}
+
+/* ── Révision : même accès que la révision espacée (classe approuvée ou abonnement) ── */
+function khReviser(keys){
+  keys = [...new Set(keys)].filter(k => TOPICS[k]);
+  if(!keys.length) return;
+  if(typeof revisionAllowed === 'function' && !revisionAllowed()){ showAccessGate(); return; }
+  startReviewForTopics(keys);
+}
+
+/* ── Rendu ── */
+function khCarteChap(c, i, dues){
+  const keys = khCles(c.k), n = khNbCartes(keys), d = keys.reduce((a, k) => a + (dues[k] || 0), 0);
+  const sous = n ? n + ' carte' + (n > 1 ? 's' : '') + (d ? ' · ' + d + ' à revoir' : '') : 'pas encore de cartes sur le site';
+  return '<button type="button" class="aur-ccard' + (n ? '' : ' vide') + '" data-khch="' + i + '"' + (n ? '' : ' disabled') + ' style="--c:' + khCouleur(c.k) + '">'
+    + '<span class="aur-ccard-ic">' + khNumero(c.k) + '</span>'
+    + '<span class="aur-ccard-txt"><b>' + khEsc(c.t) + '</b><span>' + sous + '</span></span>'
+    + (n ? '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>' : '') + '</button>';
+}
+function khProgHTML(e){
+  const cle = e.s + '|' + e.m, dues = khDues();
+  const ch = e.ch || [], cours = ch.map((c, i) => [c, i]).filter(x => !x[0].r), rev = ch.map((c, i) => [c, i]).filter(x => x[0].r);
+  const tout = [...new Set(cours.flatMap(x => khCles(x[0].k)))], nTout = khNbCartes(tout);
+  let h = '<div class="aur-grid"><section class="aur-panel wide"><p class="section-label">Au programme</p>'
+    + '<p class="aur-meta-line">Programme n°&nbsp;' + e.n + (e.lib ? ' · ' + khEsc(e.lib) : '') + ' · ' + khLien(e, 'l’original sur le cahier de prépa') + '</p>';
+  if(e.note) h += '<p class="kh-note">' + khEsc(e.note) + '</p>';
+  h += '<div class="aur-cgrid">' + cours.map(x => khCarteChap(x[0], x[1], dues)).join('') + '</div>';
+  if(rev.length) h += '<p class="kh-sous">Révisions de 1re année</p><div class="aur-cgrid">' + rev.map(x => khCarteChap(x[0], x[1], dues)).join('') + '</div>';
+  if(nTout) h += '<div class="kh-actions"><button type="button" class="btn mini" id="khTout"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Réviser le programme</button></div>';
+  const det = ch.filter(c => c.p);
+  if(det.length) h += '<details class="kh-detail"><summary>Détail du programme</summary>' + det.map(c => '<p><b>' + khEsc(c.t) + '.</b> ' + khEsc(c.p) + '</p>').join('') + '</details>';
+  h += '</section>';
+  const Q = e.q || [], total = Q.reduce((n, g) => n + g.l.length, 0);
+  if(total){
+    const sues = Q.reduce((n, g, gi) => n + g.l.filter((t, qi) => khCoche(cle, gi + '.' + qi)).length, 0);
+    h += '<section class="aur-panel wide"><p class="section-label">Questions de cours<span class="kh-compte" id="khCompte">' + sues + ' / ' + total + '</span></p>'
+      + '<p class="aur-meta-line">Touche une question quand tu sais la traiter au tableau, sans notes.</p>';
+    Q.forEach((g, gi) => {
+      const col = khCouleur(g.k), keys = khCles(g.k);
+      h += '<div class="kh-groupe" style="--c:' + col + '"><div class="aur-chead"><span class="aur-ctag"><span>' + khEsc(g.g) + '</span></span>'
+        + (keys.length && khNbCartes(keys) ? '<button type="button" class="btn ghost mini kh-gcartes" data-khg="' + gi + '"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Cartes</button>' : '')
+        + '</div><div class="aur-nlist kh-qlist">';
+      g.l.forEach((t, qi) => {
+        const id = gi + '.' + qi, ok = khCoche(cle, id);
+        h += '<button type="button" class="aur-nitem kh-q" data-khq="' + id + '" aria-pressed="' + ok + '">'
+          + '<span class="aur-nitem-n' + (ok ? ' sue' : '') + '">' + (ok ? '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>' : (qi + 1)) + '</span>'
+          + '<span class="aur-nitem-t">' + khEsc(t) + '</span></button>';
+      });
+      h += '</div></div>';
+    });
+    h += '</section>';
+  }
+  return h + '</div>';
+}
+function khStubHTML(e){
+  return '<div class="empty-state"><b style="color:var(--ink)">Programme n°&nbsp;' + e.n + '</b>' + (e.pub ? ', publié le ' + khJour(e.pub) : '') + '.<br>'
+    + 'Il n’est pas encore détaillé ici : ' + khLien(e, 'le lire sur le cahier de prépa') + '.</div>';
+}
+function khVideHTML(m, s){
+  const L = khEntrees(m);
+  const der = L.filter(e => e.s && !e.stub && e.s < s).sort((a, b) => a.s < b.s ? 1 : -1)[0];
+  const flottants = L.filter(e => e.stub && !e.s && (!der || !e.pub || e.pub > der.s));
+  let h = '<div class="empty-state">Le programme de la semaine du ' + khJour(s) + ' n’est pas encore relevé ici.';
+  flottants.forEach(e => { h += '<br>Programme n°&nbsp;' + e.n + (e.pub ? ', publié le ' + khJour(e.pub) : '') + ' : ' + khLien(e, 'le lire sur le cahier de prépa') + '.'; });
+  if(!flottants.length) h += '<br>' + khLien({ u: m === 'maths' ? 'docs?rep=16' : 'progcolles?phys' }, 'Voir le cahier de prépa') + '.';
+  if(der) h += '<div class="kh-actions" style="justify-content:center"><button type="button" class="btn ghost mini" id="khDernier" data-s="' + der.s + '">Dernier programme détaillé : semaine du ' + khJour(der.s) + '</button></div>';
+  return h + '</div>';
+}
+function khAnglaisHTML(e){
+  const cle = e.s + '|' + e.m, dues = khDues(), art = e.art || [], prof = e.prof || [];
+  const chap = [...(e.voc || []), ...(e.meth || [])].filter(k => TOPICS[k]);
+  let h = '<div class="aur-grid"><section class="aur-panel wide"><p class="section-label">Thème du moment</p>'
+    + '<p class="kh-theme">' + khEsc(e.theme) + '<span>' + khEsc(e.themeFr || '') + (e.corpus ? ' · ' + khEsc(e.corpus) : '') + '</span></p>'
+    + '<p class="aur-meta-line">En colle : résumé puis commentaire d’un article de presse (Centrale, Mines : 20 min de préparation) ou d’un extrait audio (CCINP : 30 min, trois écoutes). Un fait d’actualité précis nourrit le commentaire.</p>';
+  if(chap.length) h += '<p class="kh-sous">Vocabulaire et méthode sur le site</p><div class="aur-cgrid">'
+    + chap.map((k, i) => khCarteChap({ k, t: String(TOPICS[k].name || k).replace(/^\s*\d+[.)]\s*/, '') }, 'e' + i, dues)).join('') + '</div>';
+  h += '</section>';
+  if(art.length){
+    const lus = art.filter((a, i) => khCoche(cle, 'a.' + i)).length;
+    h += '<section class="aur-panel wide"><p class="section-label">À lire cette semaine<span class="kh-compte" id="khCompte">' + lus + ' / ' + art.length + '</span></p>'
+      + '<p class="aur-meta-line">Sélection du ' + khJour(e.s) + ', en lien avec le thème. Coche un article une fois lu.</p>';
+    art.forEach((a, i) => {
+      const ok = khCoche(cle, 'a.' + i);
+      h += '<div class="kh-art"><button type="button" class="aur-nitem-n kh-lu' + (ok ? ' sue' : '') + '" data-khq="a.' + i + '" aria-pressed="' + ok + '" aria-label="Article lu">'
+        + (ok ? '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>' : (i + 1)) + '</button>'
+        + '<div class="kh-art-t"><a href="' + khAttr(a.u) + '" target="_blank" rel="noopener noreferrer">' + khEsc(a.t) + '</a>'
+        + '<span class="aur-nitem-s">' + khEsc(a.src) + (a.d ? ' · ' + khJour(a.d) : '') + (a.lim ? ' · accès parfois limité' : '') + '</span>'
+        + (a.a ? '<p class="kh-angle">' + khEsc(a.a) + '</p>' : '')
+        + (a.v && a.v.length ? '<p class="kh-voc">' + a.v.map(v => '<span><b>' + khEsc(v[0]) + '</b> ' + khEsc(v[1]) + '</span>').join('') + '</p>' : '')
+        + '</div></div>';
+    });
+    h += '</section>';
+  }
+  if(prof.length){
+    h += '<section class="aur-panel wide"><p class="section-label">Recommandé par ta professeure</p><div class="aur-nlist">'
+      + prof.map(p => '<a class="aur-nitem" href="' + khAttr(p.u) + '" target="_blank" rel="noopener noreferrer"><span class="aur-nitem-t"><b>' + khEsc(p.t) + '</b>'
+        + '<span class="aur-nitem-s">' + khEsc(p.src || '') + '</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>').join('')
+      + '</div><p class="aur-meta-line" style="margin:14px 2px 0">Liste tenue à jour sur le <a href="' + KHOLLES_CDP_EN + '" target="_blank" rel="noopener noreferrer">cahier de prépa d’anglais</a>.</p></section>';
+  }
+  return h + '</div>';
+}
+function khRender(){
+  const body = $('#khollesBody'); if(!body) return;
+  if(lockedLevel && !allowedLevels().includes('tsi2')){
+    body.innerHTML = '<div class="empty-state">Les programmes de colle ne sont relevés que pour la TSI2 pour l’instant.</div>';
+    return;
+  }
+  const visee = khSemaineVisee(), sems = khSemaines(_khMat);
+  if(!_khSem || !sems.includes(_khSem)) _khSem = visee;
+  const i = sems.indexOf(_khSem), e = khTrouver(_khMat, _khSem);
+  const quand = _khSem === visee ? (khWeekend() ? 'la semaine prochaine' : 'cette semaine') : (_khSem < visee ? 'semaine passée' : 'à venir');
+  let h = '<div class="aur-pills" style="margin-bottom:14px">'
+    + KH_MAT.map(([k, nom]) => '<button type="button" class="aur-pill' + (k === _khMat ? ' on' : '') + '" data-khmat="' + k + '">' + nom + '</button>').join('') + '</div>'
+    + '<div class="kh-sem"><button type="button" class="btn ghost" id="khPrec" aria-label="Semaine précédente"' + (i > 0 ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>'
+    + '<span aria-live="polite">Semaine du ' + khJour(_khSem) + '<small>' + quand + '</small></span>'
+    + '<button type="button" class="btn ghost" id="khSuiv" aria-label="Semaine suivante"' + (i < sems.length - 1 ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button></div>';
+  h += !e ? khVideHTML(_khMat, _khSem) : e.stub ? khStubHTML(e) : (_khMat === 'anglais' ? khAnglaisHTML(e) : khProgHTML(e));
+  body.innerHTML = h;
+
+  body.querySelectorAll('[data-khmat]').forEach(b => b.onclick = () => { _khMat = b.dataset.khmat; _khSem = null; khRender(); });
+  const aller = d => { const s = sems[i + d]; if(s){ _khSem = s; khRender(); } };
+  const bp = $('#khPrec'), bs = $('#khSuiv'), bd = $('#khDernier'), bt = $('#khTout');
+  if(bp) bp.onclick = () => aller(-1);
+  if(bs) bs.onclick = () => aller(1);
+  if(bd) bd.onclick = () => { _khSem = bd.dataset.s; khRender(); };
+  if(!e || e.stub){ return; }
+  const cle = e.s + '|' + e.m, ch = e.ch || [];
+  if(bt) bt.onclick = () => khReviser(ch.filter(c => !c.r).flatMap(c => khCles(c.k)));
+  body.querySelectorAll('[data-khch]').forEach(b => b.onclick = () => {
+    const id = b.dataset.khch;
+    if(id.charAt(0) === 'e'){ const L = [...(e.voc || []), ...(e.meth || [])].filter(k => TOPICS[k]); khReviser([L[+id.slice(1)]]); }
+    else khReviser(khCles((ch[+id] || {}).k));
+  });
+  body.querySelectorAll('[data-khg]').forEach(b => b.onclick = () => khReviser(khCles(((e.q || [])[+b.dataset.khg] || {}).k)));
+  body.querySelectorAll('[data-khq]').forEach(b => b.onclick = () => {
+    const ok = khBascule(cle, b.dataset.khq), n = b.dataset.khq.split('.')[1];
+    const pastille = b.classList.contains('kh-lu') ? b : b.querySelector('.aur-nitem-n');
+    b.setAttribute('aria-pressed', ok);
+    pastille.classList.toggle('sue', ok);
+    pastille.innerHTML = ok ? '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>' : (+n + 1);
+    const c = $('#khCompte'); if(c){ const p = c.textContent.split(' / '); c.textContent = (body.querySelectorAll('[data-khq][aria-pressed="true"]').length) + ' / ' + p[1]; }
+  });
+  typeset(body);
+}
+
+window.showKholles = function(){
+  if(typeof revisionAllowed === 'function' && !revisionAllowed()){ showAccessGate(); return; }
+  hideScreens();
+  const sc = $('#khollesScreen'); if(!sc) return;
+  sc.classList.remove('hidden'); window.scrollTo(0, 0);
+  _khSem = null;
+  khRender();
+};
+(function(){
+  const anchor = document.getElementById('juryScreen') || document.getElementById('startScreen');
+  if(anchor && !document.getElementById('khollesScreen')){
+    const scr = document.createElement('div'); scr.className = 'card hidden'; scr.id = 'khollesScreen';
+    scr.innerHTML = '<p class="section-label aur-title"><svg class="i" aria-hidden="true"><use href="#i-board"/></svg>Khôlles de la semaine</p>'
+      + '<p class="aur-subtitle">Le programme de colle de la TSI2, semaine après semaine, et de quoi le préparer.</p>'
+      + '<div id="khollesBody"></div>';
+    anchor.parentNode.appendChild(scr);
+  }
+  const b = $('#khollesIconBtn'); if(b) b.onclick = () => showKholles();
+})();
+
+
 /* ═══════════════════ EMPLOI DU TEMPS — TSI 2 Chaptal 2026-2027 ═══════════════════
    Sources : EDT_TSI2_26-27.pdf · Colloscope_TSI2_26-27.pdf · Calendrier DS_TSI2_26-27.pdf
    Un seul choix est demandé à l'élève — son numéro de trinôme, ex. « 3.1 ». On en déduit
@@ -25286,6 +25607,7 @@ const EDT_RUBRIQUES = [
     ['coursIconBtn', 'book',     'Cours',           'Le cours, chapitre par chapitre'],
     ['dsIconBtn',    'ds',       'DS blancs',       'Sujets de DS et exercices corrigés'],
     ['demoIconBtn',  'sigma',    'Démonstrations',  'Les démonstrations du cours, étape par étape'],
+    ['khollesIconBtn','board',   'Khôlles de la semaine', 'Programmes de colle, questions de cours, articles d’anglais'],
     ['oralBtn',      'cap',      'Oral blanc',      'Centrale-Supélec et CCINP, en conditions réelles']   // F7 : accès direct à l'oral
   ]],
   ['Mon suivi', [
@@ -28431,9 +28753,9 @@ window.addEventListener('pagehide', ()=>{ try{ flushSession('leave'); }catch(e){
    d'origine, exactement comme le menu « Rubriques ». L'entrée active se déduit de l'écran visible,
    que l'on observe sur .wrap (les barres sont hors de .wrap : leurs propres classes ne relancent rien). */
 const AUR_NAV_BTN = {home:'homeIconBtn', stats:'statsBtn', jury:'juryBtn', cours:'coursIconBtn', ds:'dsIconBtn',
-  demo:'demoIconBtn', edt:'edtIconBtn', lb:'lbIconBtn', histo:'histoIconBtn', admin:'adminBtn', plus:'rubriquesBtn'};
+  demo:'demoIconBtn', kholles:'khollesIconBtn', edt:'edtIconBtn', lb:'lbIconBtn', histo:'histoIconBtn', admin:'adminBtn', plus:'rubriquesBtn'};
 const AUR_SCREEN_NAV = {startScreen:'home', quizScreen:'revise', resultScreen:'revise', examScreen:'revise',
-  statsScreen:'stats', juryScreen:'jury', coursScreen:'cours', dsScreen:'ds', demoScreen:'demo', edtScreen:'edt',
+  statsScreen:'stats', juryScreen:'jury', coursScreen:'cours', dsScreen:'ds', demoScreen:'demo', khollesScreen:'kholles', edtScreen:'edt',
   leaderboardScreen:'lb', colleHistoScreen:'histo', colleScreen:'histo', oralScreen:'histo', adminScreen:'admin'};
 const AUR_SEANCE = ['quizScreen','examScreen','colleScreen','oralScreen'];   // écrans où la barre d'onglets s'efface
 /* classement_oraux-v1-01 : l'oral n'est une séance (barre d'onglets masquée, retour gardé) que lancé
