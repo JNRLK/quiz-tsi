@@ -2562,6 +2562,30 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
   .kh-voc b{color:var(--ink); font-weight:600}
   .kh-theme{margin:0 0 8px; font-family:'Literata',serif; font-weight:600; font-size:clamp(20px,2.4vw,26px); line-height:1.2; color:var(--ink)}
   .kh-theme span{display:block; font:500 13px 'Lexend',sans-serif; color:var(--muted); margin-top:4px}
+  /* lot 3 : ta colle (colloscope) et khôlle blanche */
+  .kh-colle{display:flex; align-items:center; gap:12px; margin:0 0 16px; padding:12px 16px; border-radius:16px; background:var(--tile);
+    border:1px solid var(--tile-line); font-size:14px; line-height:1.45; color:var(--ink)}
+  .kh-colle > svg.i{flex:none; width:20px; height:20px; color:var(--accent-bright)}
+  .kh-colle > span{flex:1; min-width:0}
+  .kh-colle b{font-weight:600}
+  .kh-colle small{display:block; font-size:12.5px; color:var(--muted)}
+  .kh-colle .btn{flex:none}
+  .kh-colle.passee > span > b{color:var(--muted)}
+  .kb-lancer{margin:0 0 18px; align-items:center}
+  .kb-lancer > span{font-size:12.5px; color:var(--muted)}
+  .kb-top{display:flex; align-items:center; gap:12px; margin:0 0 18px}
+  .kb-top .btn{display:inline-flex; align-items:center; gap:6px}
+  .kb-top .btn svg.i{width:14px; height:14px; transform:rotate(180deg)}
+  .kb-step{font:600 12.5px 'Lexend',sans-serif; color:var(--muted)}
+  .kb-chrono{margin-left:auto; font:600 16px 'JetBrains Mono',monospace; font-variant-numeric:tabular-nums; color:var(--accent-bright)}
+  .kb-chrono.tard{color:var(--due)}
+  .kb-q{margin:4px 2px 12px; font-family:'Literata',serif; font-weight:600; font-size:clamp(19px,2.4vw,24px); line-height:1.45; color:var(--ink); overflow-wrap:anywhere}
+  .kb-q:focus{outline:none}
+  .kb-q mjx-container{max-width:100%; overflow-x:auto; overflow-y:hidden}
+  .kb .kh-groupe > .aur-chead{margin-bottom:12px}
+  .kb .kh-actions .btn{display:inline-flex; align-items:center; gap:7px}
+  .kb-bilan{margin-top:6px}
+  .kb-bilan .aur-nitem{cursor:default}
   a.aur-nitem{text-decoration:none}
   #khollesBody .aur-meta-line a, #khollesBody .empty-state a{color:var(--accent-bright)}
   #khollesBody .empty-state{line-height:1.7}
@@ -5000,6 +5024,7 @@ onAuthStateChanged(auth, async (user)=>{
    profil validé hors ligne renvoyé s'il n'est jamais arrivé). Renvoie true si l'écran de profil est requis. */
 function _appliquerCompteCloud(user, udoc){
   try{ rtpCompte(user, udoc); }catch(e){ console.warn('rattrapage', e); }   // rattrapage (30/11/2026)
+  try{ khCloudRecu(user && user.uid, udoc); }catch(e){ console.warn('khôlles (compte)', e); }   // khôlles lot 3 : cases cochées du compte
   myClassStatus = (udoc && udoc.profile && udoc.profile.classStatus) || null;
   /* Pseudo : le profil cloud d'abord, le displayName du doc ensuite (il est écrit à l'inscription).
      On le recopie dans le profil local pour que cet appareil l'ait aussi hors ligne. */
@@ -15680,7 +15705,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 506;
+const APP_BUILD = 507;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -24594,7 +24619,9 @@ const KHOLLES = [
    Écran injecté (même patron que Cours / DS blancs / Démonstrations) : #khollesScreen > #khollesBody,
    ouvert par le bouton masqué #khollesIconBtn (barre latérale et menu « Plus » le cliquent).
    Lecture seule : la rubrique affiche KHOLLES, relie chaque chapitre du programme aux cartes du site
-   (startReviewForTopics) et retient les cases cochées dans KH_LS — local, hors SRS et hors cloud. */
+   (startReviewForTopics) et retient les cases cochées dans KH_LS, hors de la progression SRS. Lot 3 : créneau de
+   colle lu dans le colloscope (khColleHTML), khôlle blanche (khBlanche*), cases synchronisées avec le compte dans le
+   champ `kholles` de users/{uid} (khCloud*). */
 const KH_LS = 'quiztsi_kholles_v1';
 const KH_MAT = [['maths', 'Mathématiques'], ['physique', 'Physique-Chimie'], ['anglais', 'Anglais']];
 const KH_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -24615,17 +24642,34 @@ function khSemaineVisee(){
 function khWeekend(){ return ((new Date().getDay() + 6) % 7) >= 5; }
 
 /* ── Cases cochées (« je sais la refaire », « lu ») : { 'AAAA-MM-JJ|matière': ['0.2', 'a.1', …] } ── */
-function khEtat(){ try{ const o = JSON.parse(localStorage.getItem(KH_LS) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
-function khCoche(cle, id){ const a = khEtat()[cle]; return Array.isArray(a) && a.includes(id); }
-function khBascule(cle, id){
-  const o = khEtat(), a = Array.isArray(o[cle]) ? o[cle] : [];
-  const i = a.indexOf(id); if(i >= 0) a.splice(i, 1); else a.push(id);
-  if(a.length) o[cle] = a; else delete o[cle];
-  const vivantes = new Set(KHOLLES.filter(e => e.s).map(e => e.s + '|' + e.m));   // ménage : semaines sorties de KHOLLES
-  Object.keys(o).forEach(k => { if(!vivantes.has(k)) delete o[k]; });
-  try{ localStorage.setItem(KH_LS, JSON.stringify(o)); }catch(e){}
-  return i < 0;
+/* Lot 3 : deux clés de service à côté des semaines. _t = { clé: heure de sa dernière modification } et _u = le compte
+   auquel l'état appartient ; les cases d'un autre compte restées sur l'appareil sont ignorées. */
+function khEtat(){
+  try{
+    const o = JSON.parse(localStorage.getItem(KH_LS) || '{}');
+    return (o && typeof o === 'object' && !Array.isArray(o) && !(o._u && currentUser && o._u !== currentUser.uid)) ? o : {};
+  }catch(e){ return {}; }
 }
+function khEcrire(o){ try{ localStorage.setItem(KH_LS, JSON.stringify(o)); }catch(e){} }
+function khCoche(cle, id){ const a = khEtat()[cle]; return Array.isArray(a) && a.includes(id); }
+/* val absent : bascule ; true ou false : pose l'état demandé (khôlle blanche). Rend l'état final de la case. */
+function khPoser(cle, id, val){
+  const o = khEtat(), a = Array.isArray(o[cle]) ? o[cle] : [];
+  const i = a.indexOf(id), ok = (val === undefined) ? i < 0 : !!val;
+  if(ok === (i >= 0)) return ok;
+  if(ok) a.push(id); else a.splice(i, 1);
+  if(a.length) o[cle] = a; else delete o[cle];
+  const t = (o._t && typeof o._t === 'object') ? o._t : {};
+  t[cle] = Date.now(); o._t = t;
+  const vivantes = khVivantes();                                                  // ménage : semaines sorties de KHOLLES
+  Object.keys(o).forEach(k => { if(k.charAt(0) !== '_' && !vivantes.has(k)) delete o[k]; });
+  Object.keys(t).forEach(k => { if(!vivantes.has(k)) delete t[k]; });
+  if(currentUser) o._u = currentUser.uid;
+  khEcrire(o);
+  khCloudSale(cle);
+  return ok;
+}
+function khBascule(cle, id){ return khPoser(cle, id); }
 
 /* ── Lecture de KHOLLES ── */
 function khEntrees(m){ return KHOLLES.filter(e => e.m === m); }
@@ -24694,7 +24738,9 @@ function khProgHTML(e){
   if(total){
     const sues = Q.reduce((n, g, gi) => n + g.l.filter((t, qi) => khCoche(cle, gi + '.' + qi)).length, 0);
     h += '<section class="aur-panel wide"><p class="section-label">Questions de cours<span class="kh-compte" id="khCompte">' + sues + ' / ' + total + '</span></p>'
-      + '<p class="aur-meta-line">Touche une question quand tu sais la traiter au tableau, sans notes.</p>';
+      + '<p class="aur-meta-line">Touche une question quand tu sais la traiter au tableau, sans notes.</p>'
+      + '<div class="kh-actions kb-lancer"><button type="button" class="btn mini" id="khBlanche"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Khôlle blanche</button>'
+      + '<span>' + (total >= KH_B_N ? KH_B_N + ' questions tirées au sort, chronométrées' : total > 1 ? total + ' questions, chronométrées' : 'une question, chronométrée') + '</span></div>';
     Q.forEach((g, gi) => {
       const col = khCouleur(g.k), keys = khCles(g.k);
       h += '<div class="kh-groupe" style="--c:' + col + '"><div class="aur-chead"><span class="aur-ctag"><span>' + khEsc(g.g) + '</span></span>'
@@ -24774,6 +24820,7 @@ function khRender(){
     + '<div class="kh-sem"><button type="button" class="btn ghost" id="khPrec" aria-label="Semaine précédente"' + (i > 0 ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>'
     + '<span aria-live="polite">Semaine du ' + khJour(_khSem) + '<small>' + quand + '</small></span>'
     + '<button type="button" class="btn ghost" id="khSuiv" aria-label="Semaine suivante"' + (i < sems.length - 1 ? '' : ' disabled') + '><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button></div>';
+  h += khColleHTML(_khMat, _khSem);
   h += !e ? khVideHTML(_khMat, _khSem) : e.stub ? khStubHTML(e) : (_khMat === 'anglais' ? khAnglaisHTML(e) : khProgHTML(e));
   body.innerHTML = h;
 
@@ -24783,9 +24830,11 @@ function khRender(){
   if(bp) bp.onclick = () => aller(-1);
   if(bs) bs.onclick = () => aller(1);
   if(bd) bd.onclick = () => { _khSem = bd.dataset.s; khRender(); };
+  const be = $('#khVersEdt'); if(be) be.onclick = () => showEDT();
   if(!e || e.stub){ return; }
   const cle = e.s + '|' + e.m, ch = e.ch || [];
   if(bt) bt.onclick = () => khReviser(ch.filter(c => !c.r).flatMap(c => khCles(c.k)));
+  const bb = $('#khBlanche'); if(bb) bb.onclick = () => khBlancheLancer(e);
   body.querySelectorAll('[data-khch]').forEach(b => b.onclick = () => {
     const id = b.dataset.khch;
     if(id.charAt(0) === 'e'){ const L = [...(e.voc || []), ...(e.meth || [])].filter(k => TOPICS[k]); khReviser([L[+id.slice(1)]]); }
@@ -24803,12 +24852,197 @@ function khRender(){
   typeset(body);
 }
 
+/* ── Ta colle (lot 3) : créneau de la semaine affichée, lu dans le colloscope de l'emploi du temps (EDT, edtColles) ── */
+const KH_EDT = { maths: ['Maths', 'de maths'], physique: ['Physique', 'de physique-chimie'], anglais: ['Anglais', 'd’anglais'] };
+function khHeure(h){ const m = /^(\d+)h(\d*)$/.exec(h || ''); return m ? m[1] + ' h' + (m[2] ? ' ' + m[2] : '') : (h || ''); }
+function khColleHTML(m, s){
+  try{
+    const ref = KH_EDT[m]; if(!ref || typeof EDT === 'undefined') return '';
+    const iso = d => khIso(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12));
+    const i = edtIdxDe(khDate(s)), c0 = i - EDT.COLLO0;
+    if(iso(EDT.lundiDe(i)) !== s || c0 < 0 || c0 > 28) return '';            // semaine hors du colloscope publié
+    const boite = (cls, txt, btn) => '<div class="kh-colle' + cls + '"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span>' + txt + '</span>' + (btn || '') + '</div>';
+    const id = edtId();
+    if(!id) return boite('', 'Indique ton groupe de colle : ton créneau de la semaine s’affichera ici.',
+      '<button type="button" class="btn ghost mini" id="khVersEdt">Emploi du temps</button>');
+    const cal = EDT.CAL[EDT.NUM[i]] || {};
+    const moi = k => edtColles(id, k).filter(x => x.m === ref[0]);
+    const c = moi(i)[0];
+    if(c){
+      const jour = khDate(s); jour.setDate(jour.getDate() + c.j);
+      const auj = new Date(); auj.setHours(12, 0, 0, 0);
+      const ecart = Math.round((jour - auj) / 86400000);
+      const quand = ecart === 0 ? 'aujourd’hui' : ecart === 1 ? 'demain' : EDT.J[c.j] + ' ' + khJour(khIso(jour));
+      const ferie = (cal.ferieJours || []).includes(c.j);
+      return boite(ecart < 0 ? ' passee' : '', '<small>Ta colle ' + ref[1] + (ecart < 0 ? ' (passée)' : '') + '</small>'
+        + '<b>' + quand + ' à ' + khHeure(c.h) + '</b> · ' + khEsc(c.k) + ' · salle ' + khEsc(c.s)
+        + (ferie ? '<small>Jour férié : elle sera sans doute déplacée.</small>' : ''));
+    }
+    if(cal.conge) return boite('', 'Pas de colle pendant les congés.');
+    let suite = '';
+    for(let k = i + 1; k <= Math.min(i + 6, EDT.COLLO0 + 28, EDT.NUM.length - 1); k++){
+      if(moi(k).length){ suite = ' La prochaine : semaine du ' + khJour(iso(EDT.lundiDe(k))) + '.'; break; }
+    }
+    return boite('', 'Pas de colle ' + ref[1] + ' pour toi la semaine du ' + khJour(s) + '.' + suite);
+  }catch(err){ return ''; }
+}
+
+/* ── Khôlle blanche (lot 3) : trois questions de cours tirées dans le programme affiché, celles qui ne sont pas cochées
+   d'abord et, si possible, dans des parties différentes. Un chronomètre par question, puis une auto-évaluation :
+   « Je la maîtrise » coche la case du programme, « À revoir » la décoche. C'est un sous-niveau de la rubrique (le retour
+   du téléphone ramène au programme) ; rien n'est à confirmer en sortant, chaque réponse est enregistrée aussitôt. ── */
+const KH_B_N = 3, KH_B_CIBLE = 300;   // nombre de questions ; repère de temps par question, en secondes
+let _khB = null, _khBT = null;
+function khBlancheTirage(e, n){
+  const cle = e.s + '|' + e.m, P = [];
+  (e.q || []).forEach((g, gi) => g.l.forEach((t, qi) => P.push({ gi, qi, t, g: g.g, k: g.k, su: khCoche(cle, gi + '.' + qi) ? 1 : 0, r: Math.random() })));
+  P.sort((a, b) => (a.su - b.su) || (a.r - b.r));
+  const out = [], pris = new Set();
+  while(out.length < n && out.length < P.length){
+    const reste = P.filter(x => !out.includes(x)), paquet = reste.filter(x => x.su === reste[0].su);
+    const x = paquet.find(y => !pris.has(y.gi)) || paquet[0];
+    out.push(x); pris.add(x.gi);
+  }
+  return out;
+}
+function khBlancheLancer(e){
+  const tir = khBlancheTirage(e, KH_B_N); if(!tir.length) return;
+  const suite = !!_khB;                                   // « Nouveau tirage » : on reste dans le même sous-niveau
+  clearInterval(_khBT); _khBT = null;
+  _khB = { e, cle: e.s + '|' + e.m, tir, i: 0, phase: 'q', t0: Date.now(), s: 0, res: [] };
+  if(!suite){ try{ aurPushSub({ kb: 1 }); }catch(err){} }
+  window.scrollTo(0, 0);
+  khBlancheRender();
+}
+function khBlancheStop(){ clearInterval(_khBT); _khBT = null; _khB = null; }
+function khBlancheQuitter(){ f6Remonter('kholles', () => { khBlancheStop(); khRender(); }); }
+function khSub(sub){ if(!sub && _khB){ khBlancheStop(); khRender(); } }
+function khBlancheSecondes(){ return _khB ? Math.max(0, Math.floor((Date.now() - _khB.t0) / 1000)) : 0; }
+function khBlancheTick(){
+  const el = $('#kbChrono'), sc = $('#khollesScreen');
+  if(!_khB || _khB.phase !== 'q' || !el || !sc || sc.classList.contains('hidden')){ clearInterval(_khBT); _khBT = null; return; }
+  const s = khBlancheSecondes();
+  el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  el.classList.toggle('tard', s > KH_B_CIBLE);
+}
+function khBlancheNote(ok, s){
+  const B = _khB; if(!B) return;
+  const x = B.tir[B.i];
+  khPoser(B.cle, x.gi + '.' + x.qi, ok);
+  B.res.push({ ok, s });
+  clearInterval(_khBT); _khBT = null;
+  if(++B.i >= B.tir.length) B.phase = 'bilan'; else { B.phase = 'q'; B.t0 = Date.now(); }
+  khBlancheRender();
+}
+function khBlancheRender(){
+  const body = $('#khollesBody'), B = _khB; if(!body || !B) return;
+  const n = B.tir.length, coche = '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>';
+  const tete = droite => '<div class="kb-top"><button type="button" class="btn ghost mini" id="kbQuitter"><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>Programme</button>' + droite + '</div>';
+  let h = '<div class="aur-grid"><section class="aur-panel wide kb">';
+  if(B.phase === 'bilan'){
+    const ok = B.res.filter(r => r.ok).length, duree = B.res.reduce((a, r) => a + r.s, 0);
+    const aRevoir = [...new Set(B.tir.filter((x, i) => !B.res[i].ok).flatMap(x => khCles(x.k)))];
+    h += tete('<span class="kb-step">Khôlle blanche terminée</span>')
+      + '<p class="kb-q" tabindex="-1">' + ok + ' question' + (ok > 1 ? 's' : '') + ' sur ' + n + ' maîtrisée' + (ok > 1 ? 's' : '') + '</p>'
+      + '<p class="aur-meta-line">' + (duree ? 'En ' + fmtSec(duree) + '. ' : '') + 'Les cases du programme sont à jour.</p><div class="aur-nlist kb-bilan">';
+    B.tir.forEach((x, i) => {
+      const r = B.res[i];
+      h += '<div class="aur-nitem kh-q" style="--c:' + khCouleur(x.k) + '"><span class="aur-nitem-n' + (r.ok ? ' sue' : '') + '">' + (r.ok ? coche : '<svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>') + '</span>'
+        + '<span class="aur-nitem-t">' + khEsc(x.t) + '<span class="aur-nitem-s">' + (r.ok ? 'Maîtrisée' : 'À revoir') + ' · ' + khEsc(x.g) + (r.s ? ' · ' + fmtSec(r.s) : '') + '</span></span></div>';
+    });
+    h += '</div><div class="kh-actions">'
+      + (aRevoir.length && khNbCartes(aRevoir) ? '<button type="button" class="btn mini" id="kbCartes"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Revoir les cartes</button>' : '')
+      + '<button type="button" class="btn ghost mini" id="kbEncore"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Nouveau tirage</button></div>';
+  } else {
+    const x = B.tir[B.i];
+    h += tete('<span class="kb-step">Question ' + (B.i + 1) + ' sur ' + n + '</span>'
+        + (B.phase === 'q' ? '<span class="kb-chrono" id="kbChrono" role="timer" aria-label="Temps écoulé">0:00</span>' : '<span class="kb-chrono">' + Math.floor(B.s / 60) + ':' + String(B.s % 60).padStart(2, '0') + '</span>'))
+      + '<div class="kh-groupe" style="--c:' + khCouleur(x.k) + '"><div class="aur-chead"><span class="aur-ctag"><span>' + khEsc(x.g) + '</span></span></div></div>'
+      + '<p class="kb-q" tabindex="-1">' + khEsc(x.t) + '</p>';
+    if(B.phase === 'q') h += '<p class="aur-meta-line">Traite-la à voix haute et au brouillon, comme au tableau, sans notes ni cartes. Repère : ' + (KH_B_CIBLE / 60) + ' minutes.</p>'
+      + '<div class="kh-actions"><button type="button" class="btn" id="kbFini">J’ai fini</button><button type="button" class="btn ghost" id="kbSeche">Je sèche</button></div>';
+    else h += '<p class="aur-meta-line">Traitée en ' + fmtSec(B.s) + '. Sois exigeant : énoncé complet, hypothèses, démonstration menée au bout.</p>'
+      + '<div class="kh-actions"><button type="button" class="btn" id="kbOui">' + coche + 'Je la maîtrise</button><button type="button" class="btn ghost" id="kbNon">À revoir</button></div>';
+  }
+  body.innerHTML = h + '</section></div>';
+  const sur = (id, fn) => { const b = body.querySelector('#' + id); if(b) b.onclick = fn; };
+  sur('kbQuitter', khBlancheQuitter);
+  sur('kbFini', () => { B.s = khBlancheSecondes(); B.phase = 'eval'; clearInterval(_khBT); _khBT = null; khBlancheRender(); });
+  sur('kbSeche', () => khBlancheNote(false, khBlancheSecondes()));
+  sur('kbOui', () => khBlancheNote(true, B.s));
+  sur('kbNon', () => khBlancheNote(false, B.s));
+  sur('kbEncore', () => khBlancheLancer(B.e));
+  sur('kbCartes', () => khReviser(B.tir.filter((x, i) => !B.res[i].ok).flatMap(x => khCles(x.k))));
+  typeset(body);
+  const q = body.querySelector('.kb-q'); if(q){ try{ q.focus({ preventScroll: true }); }catch(err){} }
+  if(B.phase === 'q'){ clearInterval(_khBT); khBlancheTick(); _khBT = setInterval(khBlancheTick, 1000); }
+}
+setTimeout(() => { try{ aurOnSub('kholles', khSub); }catch(err){} }, 0);   // après l'évaluation du module (bloc AURORA)
+
+/* ── Synchronisation des cases avec le compte (lot 3) : champ `kholles` de users/{uid}, à côté de la progression et
+   sans y toucher. { c: { 'semaine|matière': { t: heure de la modification, l: [cases cochées] } } } ; pour chaque clé,
+   la modification la plus récente l'emporte. Envoi différé après une coche (seules les clés touchées partent, en
+   fusion) ; réception à chaque lecture du compte, par _appliquerCompteCloud : aucune lecture supplémentaire. ── */
+const _khSales = new Set();
+let _khEnvoiT = null, _khSalesUid = null;                 // _khSalesUid : le compte auquel appartiennent les clés en attente
+function khVivantes(){ return new Set(KHOLLES.filter(e => e.s).map(e => e.s + '|' + e.m)); }
+function khCloudSale(cle){
+  const uid = currentUser ? currentUser.uid : null;
+  if(_khSalesUid && _khSalesUid !== uid) _khSales.clear();
+  if(uid) _khSalesUid = uid;
+  _khSales.add(cle);
+  clearTimeout(_khEnvoiT); _khEnvoiT = setTimeout(khCloudEnvoyer, 2500);
+}
+function khCloudEnvoyer(){
+  clearTimeout(_khEnvoiT); _khEnvoiT = null;
+  const u = currentUser; if(!u || !_khSales.size) return;
+  const o = khEtat(), lot = [..._khSales]; _khSales.clear();
+  if((_khSalesUid && _khSalesUid !== u.uid) || (o._u && o._u !== u.uid)) return;   // cases d'un autre compte : elles ne partent pas sur celui-ci
+  const t = (o._t && typeof o._t === 'object') ? o._t : {}, c = {};
+  lot.forEach(k => { c[k] = { t: +t[k] || 1, l: Array.isArray(o[k]) ? o[k].slice(0, 200) : [] }; });
+  try{
+    setDoc(doc(db, 'users', u.uid), { kholles: { c } }, { merge: true })
+      .catch(e => { lot.forEach(k => _khSales.add(k)); console.warn('khôlles (synchro)', e); });
+  }catch(e){ console.warn('khôlles (synchro)', e); }
+}
+function khCloudRecu(uid, udoc){
+  if(!uid || !udoc) return;                               // document absent : rien à fusionner
+  const cc = (udoc.kholles && udoc.kholles.c && typeof udoc.kholles.c === 'object') ? udoc.kholles.c : {};
+  let o = khEtat();
+  if(o._u && o._u !== uid) o = {};                        // cases laissées par un autre compte sur cet appareil
+  if(_khSalesUid && _khSalesUid !== uid) _khSales.clear();
+  _khSalesUid = uid;
+  const t = (o._t && typeof o._t === 'object') ? o._t : {}, vivantes = khVivantes();
+  const pareil = (a, b) => a.length === b.length && [...a].sort().join('\n') === [...b].sort().join('\n');
+  let change = false, ecrire = o._u !== uid;
+  new Set([...Object.keys(cc), ...Object.keys(o).filter(k => k.charAt(0) !== '_'), ...Object.keys(t)]).forEach(k => {
+    if(!vivantes.has(k)) return;
+    const loc = Array.isArray(o[k]) ? o[k] : [], d = cc[k];
+    const dist = (d && Array.isArray(d.l)) ? d.l.filter(x => typeof x === 'string').slice(0, 200) : [];
+    const tl = +t[k] || 0, td = d ? (+d.t || 1) : 0;
+    let fin = loc, tf = tl;
+    if(!tl && loc.length){ fin = [...new Set([...loc, ...dist])]; tf = td || 1; }           // cases d'avant la synchronisation : réunies
+    else if(td > tl){ fin = dist; tf = td; }                                                  // le compte est plus récent
+    else if(td === tl && td && !pareil(loc, dist)){ fin = [...new Set([...loc, ...dist])]; }  // même heure, contenus différents
+    if(!pareil(fin, loc)){ if(fin.length) o[k] = fin; else delete o[k]; change = true; }
+    if(tf !== tl){ t[k] = tf; ecrire = true; }
+    if(tf > td || (tf === td && tf && !pareil(fin, dist))) _khSales.add(k);                   // le compte est en retard sur cet appareil
+  });
+  if(change || ecrire){ o._t = t; o._u = uid; khEcrire(o); }
+  if(_khSales.size){ clearTimeout(_khEnvoiT); _khEnvoiT = setTimeout(khCloudEnvoyer, 2500); }
+  const sc = $('#khollesScreen');
+  if(change && !_khB && sc && !sc.classList.contains('hidden')) khRender();
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden' && _khEnvoiT) khCloudEnvoyer(); });
+
 window.showKholles = function(){
   if(typeof revisionAllowed === 'function' && !revisionAllowed()){ showAccessGate(); return; }
   hideScreens();
   const sc = $('#khollesScreen'); if(!sc) return;
   sc.classList.remove('hidden'); window.scrollTo(0, 0);
   _khSem = null;
+  khBlancheStop();                                        // lot 3 : rouvrir la rubrique ramène au programme
+  try{ const st = aurEtat(); if(st.aur === 'kholles' && st.sub && st.d > 1) aurHistGo(st.d - 1); }catch(err){}
   khRender();
 };
 (function(){
