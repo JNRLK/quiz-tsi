@@ -15441,6 +15441,34 @@ const QUESTIONS = [
 {topic:"en_cours_methode",mode:"flash",consigne:"Traduis en anglais",q:"Le roman semble faire écho à cette idée, étant donné que le narrateur évoque sa jeunesse.",answer:"The novel <b>seems to echo</b> that idea, <b>given that</b> the narrator evokes memories of his youth.",exp:"Convergence entre un texte et une fiction : <i>echo</i>, ou <i>mirror</i> (refléter). <i>Given that</i> = étant donné que."},
 {topic:"en_cours_methode",mode:"flash",q:"Verbes introducteurs : quelle règle LMW donne-t-elle pour une synthèse ?",answer:"<b>Ne jamais employer deux fois le même verbe introducteur.</b>",exp:"Varier : <i>argue, contend, assert, underline, highlight, point out, suggest, imply, outline, explore, deal with, depict, portray, shed light on, challenge, echo, mirror</i>."},
 {topic:"en_cours_methode",mode:"flash",consigne:"Traduis en anglais",q:"comme l'explique le doc 3 (et non « the doc 3 »)",answer:"<b>as explained in doc 3</b> / <b>doc 3 makes clear that</b>…",exp:"Rapport du jury CCINP 2020 (best-of de LMW) : <i>doc. 1 makes clear that</i>, <i>as it is explained in doc 3</i>, jamais <i>the doc 3</i>. Ces renvois sont pénalisés à Centrale."},
+/* ===== TSI2 — PHYSIQUE-CHIMIE, chapitre « 11. Superposition d'ondes et trous d'Young » (p2_interferences) :
+         19 cartes, notes de cours d'Arthur « P09 Interférences lumineuses », parties II « Comment expliquer les
+         interférences » et III « trous de Young » jusqu'à l'interfrange (scan du 06/12/2026, 9 pages), dans l'ordre
+         du cours. 16 cartes animées (scènes fres, young et ouverture du moteur ANIM ; 2026-11-30-anim/).
+         Comparaison : aucune TSI2 publique n'a encore traité le chapitre (Artaud en est à la mécanique des fluides) ;
+         lus à la place les cours 23 et 24 de PT d'É. Thibierge (Blaise Pascal, 2024-25) : trains d'onde pour
+         l'incohérence, « contraste nul ≠ interférences destructives », convention opposée δ = (S2M) − (S1M) = +ax/D
+         (signalée, la convention du cours est gardée). Coquilles des notes signalées en vig : « Δφ = φ1 + φ2 »,
+         développement de S1M avec « − a²/8D² ». ===== */
+  {topic:"p2_interferences",mode:"flash",q:"Deux ondes lumineuses arrivent au même point $M$. Que vaut la vibration totale, et pourquoi l'intensité n'est-elle pas simplement $I_1+I_2$ ?",answer:"Le milieu est linéaire : $s=s_1+s_2$ (<b>principe de superposition</b>). Comme $I=K\\langle s^2\\rangle$ :$$I=I_1+I_2+2K\\langle s_1s_2\\rangle$$ Le dernier terme est le <b>terme d'interférences</b>.",exp:"$(s_1+s_2)^2=s_1^2+s_2^2+2s_1s_2$ : on ajoute les vibrations, pas les intensités. Selon le déphasage entre $s_1$ et $s_2$, la somme est plus grande ou plus petite que chaque onde seule. AU programme TSI2 (3.2).",anim:{s:"fres",balayage:true}},
+  {topic:"p2_interferences",mode:"flash",q:"Quelles sont les deux conditions pour que deux ondes lumineuses interfèrent ?",answer:"Elles doivent être <b>synchrones</b> (même pulsation $\\omega$) et <b>cohérentes</b> (déphasage $\\Delta\\varphi$ constant dans le temps), ce qui impose qu'elles proviennent de la <b>même source</b>.",exp:"Si $\\omega_1\\neq\\omega_2$, le terme d'interférences contient $\\cos\\big((\\omega_1-\\omega_2)t-\\dots\\big)$, de moyenne nulle : $I=I_1+I_2$. AU programme TSI2 (3.2 : « égalité des pulsations et déphasage constant dans le temps »).",anim:{s:"fres",mode:"omega"}},
+  {topic:"p2_interferences",mode:"flash",q:"Deux sources lumineuses distinctes, de même pulsation, éclairent le point $M$. Que vaut l'intensité, et pourquoi ?",answer:"$I=I_1+I_2$ : les intensités <b>s'ajoutent</b>. Les deux sources sont <b>incohérentes</b> : leur déphasage varie au hasard, donc $\\langle\\cos\\Delta\\varphi\\rangle=0$.",exp:"Chaque source émet des trains d'onde successifs, sans relation de phase avec ceux de l'autre : pendant le temps d'intégration du capteur, $\\Delta\\varphi$ prend toutes les valeurs. AU programme TSI2 (3.2 : « Justifier et exploiter l'additivité des intensités »).",anim:{s:"fres",mode:"trains"}},
+  {topic:"p2_interferences",mode:"flash",q:"Énonce la formule de Fresnel pour deux ondes synchrones et cohérentes, d'intensités $I_1$ et $I_2$.",answer:"$$I=I_1\\!+\\!I_2\\!+\\!2\\sqrt{I_1I_2}\\cos\\Delta\\varphi$$ avec $\\Delta\\varphi=\\varphi_1(M)-\\varphi_2(M)$, le déphasage entre les deux ondes en $M$.",exp:"L'intensité varie autour de $I_1+I_2$, entre $I_{min}$ ($\\Delta\\varphi=\\pi$) et $I_{max}$ ($\\Delta\\varphi=0$). AU programme TSI2 (3.2 : « Établir et exploiter la formule de Fresnel »).",vig:"Les notes écrivent une fois $\\Delta\\varphi=\\varphi_1(M)+\\varphi_2(M)$ : c'est bien une <b>différence</b>.",anim:{s:"fres",dphi:60}},
+  {topic:"p2_interferences",mode:"flash",consigne:"Énonce d'abord les hypothèses, puis la démonstration.",q:"Établis la formule de Fresnel.",answer:"<b>Hypothèses</b> : $s_i=s_{0i}\\cos(\\omega t-\\varphi_i)$, même $\\omega$, $\\Delta\\varphi=\\varphi_1-\\varphi_2$ constant ; $K=1$.<br>$I=\\langle(s_1+s_2)^2\\rangle$, soit $I=I_1+I_2+2\\langle s_1s_2\\rangle$.<br>$2s_1s_2=s_{01}s_{02}\\cos\\Delta\\varphi$<br>$+\\,s_{01}s_{02}\\cos(2\\omega t-\\varphi_1-\\varphi_2)$,<br>et ce second terme a une moyenne nulle.<br>Avec $I_i=\\dfrac{s_{0i}^2}{2}$, on a $s_{01}s_{02}=2\\sqrt{I_1I_2}$ :$$\\boxed{I=I_1\\!+\\!I_2\\!+\\!2\\sqrt{I_1I_2}\\cos\\Delta\\varphi}$$",exp:"On utilise $\\cos a\\cos b=\\frac12\\cos(a-b)$ $+\\,\\frac12\\cos(a+b)$. Démonstration exigible : le programme de TSI2 demande d'établir la formule, admise en première année."},
+  {topic:"p2_interferences",mode:"flash",q:"Interférences constructives : condition sur le déphasage $\\Delta\\varphi$, et intensité obtenue ?",answer:"$\\Delta\\varphi=2p\\pi$, $p\\in\\mathbb Z$ (ondes <b>en phase</b>) : $I_{max}=I_1+I_2+2\\sqrt{I_1I_2}$. Si $I_1=I_2=I_0$ : $I_{max}=4I_0$.",exp:"Les amplitudes s'ajoutent : amplitude double, donc intensité quadruple, et non double. L'énergie n'est pas créée : elle manque là où les interférences sont destructives.",anim:{s:"fres",dphi:0}},
+  {topic:"p2_interferences",mode:"flash",q:"À quelle condition sur $\\Delta\\varphi$ deux ondes cohérentes se détruisent-elles en $M$ (interférences destructives) ? Que vaut alors l'intensité ?",answer:"$\\Delta\\varphi=(2p+1)\\pi$, $p\\in\\mathbb Z$ (ondes <b>en opposition de phase</b>) : $I_{min}=I_1+I_2-2\\sqrt{I_1I_2}$. Si $I_1=I_2$ : $I_{min}=0$.",exp:"$I_{min}=\\big(\\sqrt{I_1}-\\sqrt{I_2}\\big)^2$ : l'extinction n'est totale que si les deux ondes ont la même intensité. De la lumière ajoutée à de la lumière peut donner de l'obscurité.",anim:{s:"fres",dphi:180}},
+  {topic:"p2_interferences",mode:"flash",q:"Deux ondes issues de sources en phase $S_1$ et $S_2$ arrivent en $M$. Relie leur déphasage $\\Delta\\varphi$ à la différence de marche $\\delta$.",answer:"$$\\Delta\\varphi=\\dfrac{2\\pi}{\\lambda}\\,\\delta$$ où $\\delta=(S_1M)-(S_2M)$ est la <b>différence de marche</b> : la différence des chemins optiques.",exp:"Pour chaque onde, $\\varphi_i(M)=\\dfrac{2\\pi}{\\lambda}(S_iM)$ ; on soustrait. Dans l'air, $(S_iM)=S_iM$. AU programme TSI2.",anim:{s:"young",mode:"delta",montre:"dphi"}},
+  {topic:"p2_interferences",mode:"flash",q:"Définis l'ordre d'interférence $p$ en un point $M$. Que vaut-il sur une frange brillante ? sur une frange sombre ?",answer:"$p=\\dfrac{\\delta}{\\lambda}=\\dfrac{\\Delta\\varphi}{2\\pi}$. Frange <b>brillante</b> : $p$ entier ($\\delta=p\\lambda$). Frange <b>sombre</b> : $p$ demi-entier.",exp:"Pour savoir si les interférences sont constructives en $M$, on calcule $\\delta/\\lambda$ et on regarde si c'est un entier relatif. AU programme TSI2 (3.3 : « Exprimer et utiliser l'ordre d'interférences »).",anim:{s:"young",mode:"frange",montre:"ordre"}},
+  {topic:"p2_interferences",mode:"flash",q:"Définis le contraste $C$ d'une figure d'interférences. Entre quelles valeurs varie-t-il ?",answer:"$$C=\\dfrac{I_{max}-I_{min}}{I_{max}+I_{min}}$$ $0\\le C\\le1$ : pour $C=1$ les franges sombres sont noires ; pour $C=0$ il n'y a plus de franges.",exp:"AU programme TSI2 (3.2 : facteur de contraste).",vig:"Contraste nul ne veut pas dire interférences destructives : l'écran est alors uniformément éclairé (figure brouillée), il n'est pas noir.",anim:{s:"fres",montre:"contraste"}},
+  {topic:"p2_interferences",mode:"flash",q:"Exprime le contraste en fonction de $I_1$ et $I_2$. À quelle condition est-il maximal ?",answer:"$$C=\\dfrac{2\\sqrt{I_1I_2}}{I_1+I_2}$$ $C=1$ si et seulement si $I_1=I_2$ : un bon contraste demande des <b>intensités voisines</b>.",exp:"$I_{max}-I_{min}=4\\sqrt{I_1I_2}$ et $I_{max}+I_{min}=2(I_1+I_2)$. $C=1$ équivaut à $\\big(\\sqrt{I_1}-\\sqrt{I_2}\\big)^2=0$. AU programme TSI2 (3.2 : « Associer un bon contraste à des intensités voisines »).",anim:{s:"fres",montre:"contraste",balayage:true}},
+  {topic:"p2_interferences",mode:"saisie",q:"Deux ondes cohérentes ont pour intensités $I_1$ et $I_2=4I_1$. Que vaut le contraste de la figure d'interférences ?",answer:"$C=\\dfrac{2\\sqrt{I_1I_2}}{I_1+I_2}=\\dfrac45=0{,}8$",accept:["0,8", "0.8", "0,80", "0.80", "4/5", "80 %"],exp:"$2\\sqrt{I_1\\cdot4I_1}=4I_1$ et $I_1+I_2=5I_1$. Ici $I_{max}=9I_1$ et $I_{min}=I_1$ : les franges sombres ne sont pas noires."},
+  {topic:"p2_interferences",mode:"flash",q:"Trous d'Young : quelles conditions faut-il réunir pour observer des interférences ?",answer:"Une lumière <b>monochromatique</b> ; deux sources secondaires $S_1$ et $S_2$ <b>cohérentes</b>, obtenues en éclairant les deux trous par une <b>même source</b> $S$ ; des faisceaux qui <b>se recouvrent</b>, grâce à la diffraction par les trous.",exp:"$S_1$ et $S_2$ ont la même longueur d'onde et un déphasage constant : le dispositif divise le front d'onde issu de $S$. AU programme TSI2 (3.3).",anim:{s:"young"}},
+  {topic:"p2_interferences",mode:"flash",q:"Trous d'Young : pourquoi les trous doivent-ils être très fins ? Quelle largeur a la tache de diffraction d'un trou sur l'écran ?",answer:"Un trou de largeur $b$ <b>diffracte</b> la lumière dans un cône de demi-angle $\\theta\\approx\\dfrac{\\lambda}{b}$ : à la distance $D$, sa tache a une largeur de l'ordre de $\\dfrac{\\lambda D}{b}$. Plus $b$ est petit, plus les deux taches s'élargissent et se recouvrent : c'est le <b>champ d'interférences</b>.",exp:"Le cours prend $b\\lt100\\,\\lambda$. Sans diffraction, les deux faisceaux resteraient séparés. Les franges s'observent à l'intérieur de la tache de diffraction.",anim:{s:"ouverture",nom:"b"}},
+  {topic:"p2_interferences",mode:"flash",consigne:"Énonce d'abord les hypothèses, puis la démonstration.",q:"Trous d'Young distants de $a$, écran à la distance $D$, point $M$ d'abscisse $x$ : établis l'expression de $\\delta=(S_1M)-(S_2M)$.",qctx:"Dans l'air ; $S$ sur l'axe, à égale distance des deux trous ; $S_1$ en $+\\dfrac a2$ et $S_2$ en $-\\dfrac a2$.",answer:"<b>Hypothèses</b> : air ($n=1$), $S_1$ et $S_2$ en phase, $D\\gg a$ et $D\\gg|x|$.<br>$S_1M=\\sqrt{D^2+\\big(x-\\frac a2\\big)^2}$ $\\approx D+\\dfrac{\\big(x-\\frac a2\\big)^2}{2D}$,<br>et de même $S_2M\\approx D+\\dfrac{\\big(x+\\frac a2\\big)^2}{2D}$.<br>En soustrayant :$$\\boxed{\\delta=-\\dfrac{a\\,x}{D}}$$",exp:"$\\sqrt{1+\\varepsilon}\\approx1+\\frac{\\varepsilon}{2}$ ; les termes en $x^2$ et $a^2$ s'éliminent. Avec $\\delta=(S_2M)-(S_1M)$ on trouve $+\\dfrac{ax}{D}$ : le signe dépend de la convention, pas les franges. $S$ étant à égale distance des trous, $(SS_1)=(SS_2)$ ne compte pas.",vig:"Dans les notes, le développement de $S_1M$ porte $-\\dfrac{a^2}{8D^2}$ : c'est $+\\dfrac{a^2}{8D^2}$ (sans effet sur $\\delta$, ce terme s'élimine).",anim:{s:"young",mode:"delta"}},
+  {topic:"p2_interferences",mode:"flash",q:"Trous d'Young éclairés de la même façon ($I_1=I_2=I_0$) : exprime l'intensité $I(x)$ sur l'écran.",answer:"$$I(x)=2I_0\\Big[1+\\cos\\dfrac{2\\pi\\,a\\,x}{\\lambda D}\\Big]$$ Elle varie entre $0$ et $4I_0$.",exp:"Formule de Fresnel avec $\\Delta\\varphi=\\dfrac{2\\pi\\delta}{\\lambda}$ et $\\delta=-\\dfrac{ax}{D}$ ; le cosinus est pair, le signe de $\\delta$ ne change rien. En $x=0$ : $\\delta=0$, la frange centrale est brillante.",anim:{s:"young",mode:"frange",montre:"intensite"}},
+  {topic:"p2_interferences",mode:"trou",q:"Trous d'Young distants de $a$, écran à la distance $D$, longueur d'onde $\\lambda$ : l'interfrange vaut $i=\\square$.",answer:"$\\dfrac{\\lambda D}{a}$",accept:["λD/a", "Dλ/a", "D*lambda/a", "(λD)/a", "λ.D/a", "λ×D/a", "fracλDa"],exp:"L'interfrange est la période de $I(x)$ : la distance entre deux franges brillantes voisines. $\\dfrac{2\\pi a\\,i}{\\lambda D}=2\\pi$ donne $i=\\dfrac{\\lambda D}{a}$. Plus les trous sont proches, plus les franges s'écartent. AU programme TSI2 (3.3 : interfrange).",anim:{s:"young",mode:"frange",montre:"i"}},
+  {topic:"p2_interferences",mode:"saisie",q:"Trous d'Young : $\\lambda=600\\ \\text{nm}$, $D=2{,}0\\ \\text{m}$, $a=0{,}50\\ \\text{mm}$. Que vaut l'interfrange, en mm ?",answer:"$i=\\dfrac{\\lambda D}{a}=2{,}4\\ \\text{mm}$",accept:["2,4", "2.4", "2,4 mm", "2.4 mm", "2,40", "2.40", "2,40 mm", "2.40 mm", "2,4e-3 m", "2.4e-3 m", "0,0024 m", "0.0024 m"],exp:"$i=\\dfrac{600\\cdot10^{-9}\\times2{,}0}{0{,}50\\cdot10^{-3}}$, soit $2{,}4\\cdot10^{-3}\\ \\text{m}$. Ordre de grandeur à retenir : quelques millimètres, visible à l'œil nu."},
+  {topic:"p2_interferences",mode:"flash",q:"Trous d'Young : quelle est la forme des franges sur l'écran, et où sont les franges brillantes ?",answer:"Des franges <b>rectilignes</b>, parallèles entre elles, perpendiculaires à la droite $S_1S_2$ et <b>équidistantes</b>. Les franges brillantes sont en $x_p=p\\,\\dfrac{\\lambda D}{a}$, $p\\in\\mathbb Z$ ; la frange centrale ($x=0$) est brillante.",exp:"$\\delta$ ne dépend que de $x$ : tous les points de même $x$ ont le même éclairement, d'où des droites. Franges sombres en $x=\\big(p+\\frac12\\big)\\dfrac{\\lambda D}{a}$. AU programme TSI2 (3.3 : « Justifier la forme des franges observées »).",anim:{s:"young",mode:"frange"}},
 ];
 
 /* ===================== DÉMO BÉTA retirée =====================
@@ -15606,7 +15634,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 503;
+const APP_BUILD = 504;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -17331,7 +17359,7 @@ document.addEventListener('click', function(ev){
    carte » de #quizScreen (setupGradeSwipe) : régler le curseur ne note pas la carte.
    Découverte : le HTML produit par ANIM.html porte la classe anim-neuf ; un MutationObserver la repère quand la
    carte est affichée (révélation, correction, aperçu), où qu'elle le soit.
-   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard, chemin, surf, incline. Elles
+   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard, chemin, surf, incline ; chapitre 11 : fres, young. Elles
    reprennent animations_ondes_TSI2.html (conversation du 29-30/11/2026), redessinées pour un téléphone. */
 var ANIM = (function(){
   var TAU = Math.PI * 2;
@@ -17397,6 +17425,7 @@ var ANIM = (function(){
     for(var i = 1; i < pts.length; i++){ var u = clamp((t - pts[i][0]) / tr, 0, 1); u = u * u * (3 - 2 * u); v += (pts[i][1] - v) * u; }
     return v;
   }
+  function hasard(n){ var v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); }
   function taille(W){ return W < 330 ? 11 : W < 460 ? 12 : 13; }
   function police(t, gras){ return (gras ? '600 ' : '400 ') + t + 'px Lexend, system-ui, -apple-system, sans-serif'; }
   function morceaux(s){   // « s_0^{2}/2 » → [{t:'s',n:0},{t:'0',n:-1},{t:'2',n:1},{t:'/2',n:0}]
@@ -17492,9 +17521,9 @@ var ANIM = (function(){
   SC.ouverture = {
     alt:"Onde plane traversant une fente de largeur a : faisceau rectiligne si a est grand devant la longueur d'onde, lumière étalée si a est de l'ordre de la longueur d'onde",
     ratio:.84, hmin:225, hmax:360, duree:18, fixe:16,
-    regl:{lab:'a', min:1, max:12, pas:.5, val:10, aria:"Largeur de la fente, en longueurs d'onde", fmt:function(v){ return nb(v, 1) + ' λ'; }},
+    regl:function(p){ return {lab:p.nom || 'a', min:1, max:12, pas:.5, val:10, aria:"Largeur de la fente, en longueurs d'onde", fmt:function(v){ return nb(v, 1) + ' λ'; }}; },
     draw:function(a, g, W, H, t){
-      var st = a.st, fs = taille(W), aL;
+      var st = a.st, fs = taille(W), aL, nm = a.p.nom || 'a';
       if(a.manuel) aL = a.v; else { aL = t < 6 ? 10 : t < 12 ? 4 : 1.5; majCurseur(a, aL); }
       var cs = 2, nx = Math.ceil(W / cs), ny = Math.ceil(H / cs), lp = clamp(W / 28, 8, 13), k = TAU / lp;
       var xs = Math.round(W * .3), yc = ny * cs / 2, ap = aL * lp;
@@ -17511,16 +17540,16 @@ var ANIM = (function(){
       seg(g, xs + 3, yT, W, yT, C.mut, 1.2, [5, 4]); seg(g, xs + 3, yB, W, yB, C.mut, 1.2, [5, 4]);
       txt(a, 'rayons', W - 6, yT - 5, C.mut, fs - 1, 'right', false, true);
       if(ap >= 14) dbl(g, xs - 9, yT + 1, xs - 9, yB - 1, C.repere, 1.4);
-      txt(a, 'a', xs - 14, yc + fs * .35, C.repere, fs + 1, 'right', true, true);
+      txt(a, nm, xs - 14, yc + fs * .35, C.repere, fs + 1, 'right', true, true);
       seg(g, 10, H - 12, 10 + lp, H - 12, C.ink, 2.2); txt(a, 'λ', 14 + lp, H - 8, C.ink, fs, 'left', true, true);
       txt(a, 'onde plane', 8, H - 24, C.mut, fs - 1, 'left', false, true);
       var m1, m2;
-      if(aL >= 6){ m1 = 'a ≫ λ : faisceau rectiligne'; m2 = '→ on peut raisonner en rayons'; }
-      else if(aL > 2.5){ m1 = 'a = ' + nb(aL, 1) + ' λ : le faisceau s\'élargit'; m2 = 'ses bords ne sont plus nets'; }
-      else { m1 = 'a ~ λ : la lumière s\'étale'; m2 = '(diffraction) → modèle ondulatoire'; }
+      if(aL >= 6){ m1 = nm + ' ≫ λ : faisceau rectiligne'; m2 = '→ on peut raisonner en rayons'; }
+      else if(aL > 2.5){ m1 = nm + ' = ' + nb(aL, 1) + ' λ : le faisceau s\'élargit'; m2 = 'ses bords ne sont plus nets'; }
+      else { m1 = nm + ' ~ λ : la lumière s\'étale'; m2 = '(diffraction) → modèle ondulatoire'; }
       txt(a, m1, W - 8, fs + 6, C.ink, fs, 'right', true, true);
       txt(a, m2, W - 8, 2 * fs + 11, C.ink, fs, 'right', false, true);
-      txt(a, 'a = ' + nb(aL, 1) + ' λ', W - 8, H - 8, C.repere, fs, 'right', true, true);
+      txt(a, nm + ' = ' + nb(aL, 1) + ' λ', W - 8, H - 8, C.repere, fs, 'right', true, true);
     }
   };
 
@@ -18067,6 +18096,181 @@ var ANIM = (function(){
         txt(a, '(BS′) = (A′S′) : même plan d\'onde', 8, y1, C.mut, fs, 'left', false, true);
         txt(a, '(BS′) − (AS′) = −(AA′) = −a sin α', 8, y2, C.repere, fs, 'left', true, true);
       }
+    }
+  };
+
+  /* 11. fres : superposition de deux ondes en M. En haut : s1, s2 et s = s1 + s2 au cours du temps ; en bas :
+        l'intensité I(Δφ) = I1 + I2 + 2√(I1 I2) cos Δφ (formule de Fresnel) et le point de fonctionnement.
+        mode 'coh' (Δφ constant, réglable ; balayage:true le fait défiler), 'trains' (Δφ saute au hasard : sources
+        distinctes, incohérentes), 'omega' (ω1 ≠ ω2 : Δφ défile) : dans ces deux cas le capteur mesure I1 + I2.
+        montre:'contraste' : le curseur règle I2/I1 (balayage:true le fait varier) ; I_max, I_min et le contraste. */
+  SC.fres = {
+    alt:"Superposition de deux ondes : les signaux s1, s2 et leur somme, puis l'intensité en fonction du déphasage",
+    ratio:1, hmin:258, hmax:400, duree:18, fixe:4,
+    regl:function(p){
+      if(p.montre === 'contraste') return {lab:'I<sub>2</sub>/I<sub>1</sub>', min:.02, max:1, pas:.02, val:p.r || .25, aria:"Rapport des intensités I2 sur I1", fmt:function(v){ return nb(v, 2); }};
+      if(p.mode === 'trains' || p.mode === 'omega') return null;
+      return {lab:'Δφ', min:0, max:360, pas:5, val:p.dphi || 0, aria:"Déphasage entre les deux ondes, en degrés", fmt:function(v){ return Math.round(v) + '°'; }};
+    },
+    draw:function(a, g, W, H, t){
+      var p = a.p, mode = p.mode || 'coh', con = p.montre === 'contraste', fs = taille(W), inc = mode !== 'coh';
+      var r = p.r || 1, u = t * .55, dphi;
+      if(con){ if(a.manuel || !p.balayage) r = a.v; else { r = .51 - .49 * Math.cos(TAU * t / 10); majCurseur(a, r); } }
+      var E2 = Math.sqrt(r);
+      var ph2 = function(v){ return mode === 'trains' ? TAU * hasard(Math.floor(v / 1.6) + 17.3) : mode === 'omega' ? TAU * .13 * v : dphi; };
+      if(con) dphi = (TAU * t / 8) % TAU;
+      else if(!inc){ if(a.manuel || !p.balayage) dphi = a.v * Math.PI / 180; else { dphi = (TAU * t / 12) % TAU; majCurseur(a, dphi * 180 / Math.PI); } }
+      var cour = ((ph2(u) % TAU) + TAU) % TAU;   // déphasage à l'instant présent
+      var Iv = function(d){ return 1 + r + 2 * E2 * Math.cos(d); };   // I / I1
+      // signaux
+      var xl = 10, xr = W - 10, y1 = Math.round(H * .25), Au = H * .068, Tw = 4;
+      seg(g, xl, y1, xr, y1, C.line, 1);
+      var tr = function(fn, col, w){ courbe(g, xl, xr, function(x){ return y1 - Au * fn(u - (xr - x) / (xr - xl) * Tw); }, col, w); };
+      var s1 = function(v){ return Math.cos(TAU * v); }, s2 = function(v){ return E2 * Math.cos(TAU * v - ph2(v)); };
+      tr(s1, C.onde, 1.5); tr(s2, C.repere, 1.5); tr(function(v){ return s1(v) + s2(v); }, C.ink, 2.5);
+      var lx = xl; lx += txt(a, 's_1', lx, fs + 5, C.onde, fs, 'left', true, true) + 12; lx += txt(a, 's_2', lx, fs + 5, C.repere, fs, 'left', true, true) + 12; txt(a, 's = s_1 + s_2', lx, fs + 5, C.ink, fs, 'left', true, true);
+      // intensité en fonction du déphasage
+      var bl = 34, br = W - (inc ? 46 : 14), yb = Math.round(H * .8), yt = Math.round(H * .5);
+      var X = function(d){ return bl + d / TAU * (br - bl); }, Y = function(i){ return yb - i / 4 * (yb - yt); };
+      seg(g, bl, yb, br, yb, C.line, 1); seg(g, bl, yt - 4, bl, yb, C.line, 1);
+      txt(a, 'I', bl - 6, yt + 4, C.mut, fs, 'right', true); txt(a, '4I_1', bl - 4, Y(4) + 14, C.mut, fs - 2, 'right'); txt(a, '0', bl - 4, yb + 3, C.mut, fs - 2, 'right');
+      if(con){ g.fillStyle = C.onde; g.globalAlpha = .1; g.fillRect(bl, Y(Iv(0)), br - bl, Y(Iv(Math.PI)) - Y(Iv(0))); g.globalAlpha = 1; }
+      seg(g, bl, Y(1 + r), br, Y(1 + r), C.ink, 1, [5, 4]); txt(a, 'I_1 + I_2', br - 2, Y(1 + r) - 4, C.ink, fs - 1, 'right', false, true);
+      courbe(g, bl, br, function(x){ return Y(Iv((x - bl) / (br - bl) * TAU)); }, C.onde, 2.2);
+      rond(g, X(cour), Y(Iv(cour)), 5, C.mesure);
+      if(con){
+        txt(a, 'I_{max}', bl + 4, Y(Iv(0)) - 4, C.onde, fs - 1, 'left', true, true); txt(a, 'I_{min}', X(Math.PI), Y(Iv(Math.PI)) + fs + 2, C.onde, fs - 1, 'center', true, true);
+        g.fillStyle = '#000'; g.fillRect(bl, yb + 5, br - bl, 12);
+        for(var x = bl; x < br; x += 1){ g.fillStyle = C.sombre ? C.onde : '#7dd3fc'; g.globalAlpha = clamp(Iv((x - bl) / (br - bl) * 2 * TAU) / 4, 0, 1); g.fillRect(x, yb + 5, 1.1, 12); }
+        g.globalAlpha = 1;
+      } else {
+        [[0, '0'], [Math.PI, 'π'], [TAU, '2π']].forEach(function(q){ seg(g, X(q[0]), yb, X(q[0]), yb + 3, C.mut, 1); txt(a, q[1], X(q[0]), yb + fs + 3, C.mut, fs - 1, 'center'); });
+        txt(a, 'Δφ', br - 14, yb - 5, C.mut, fs - 1, 'right', true, true);
+      }
+      var msg;
+      if(inc){   // le capteur moyenne sur un temps très long devant les sauts de Δφ
+        var moy = 0, N = 60, k;
+        for(k = 0; k < N; k++) moy += mode === 'trains' ? Iv(TAU * hasard(Math.floor(u / 1.6) - k + 17.3)) : Iv(TAU * .13 * (u - k * .9));
+        moy /= N;
+        var bx = W - 30; g.strokeStyle = C.mut; g.lineWidth = 1; g.strokeRect(bx, yt, 16, yb - yt);
+        g.fillStyle = C.mesure; g.fillRect(bx + 2, Y(moy), 12, yb - Y(moy)); seg(g, bx - 4, Y(1 + r), bx + 20, Y(1 + r), C.ink, 1.6);
+        txt(a, 'capteur', bx + 8, yt - 5, C.mesure, fs - 1.5, 'center', true, true);
+        msg = mode === 'trains' ? 'Δφ saute au hasard : mesure I_1 + I_2' : 'ω_1 ≠ ω_2 : Δφ défile, mesure I_1 + I_2';
+      } else if(con){
+        var Cc = 2 * E2 / (1 + r); msg = 'I_2 = ' + nb(r, 2) + ' I_1 : contraste C = ' + nb(Cc, 2);
+      } else {
+        var dg = Math.round(cour * 180 / Math.PI) % 360, Ic = Iv(cour);
+        msg = r === 1 && (dg < 4 || dg > 356) ? 'en phase : s double, I = 4 I_1' : r === 1 && Math.abs(dg - 180) < 4 ? 'en opposition : s = 0, I = 0' : 'Δφ = ' + dg + '° : I = ' + nb(Ic, 2) + ' I_1';
+      }
+      txt(a, msg, xl, H - 6, C.ink, fs, 'left', true);
+    }
+  };
+
+  /* 12. young : trous d'Young. mode 'champ' : vue de dessus, S éclaire deux trous S1 et S2 (écart a) qui rayonnent
+        en phase ; lignes sombres = interférences destructives ; franges sur l'écran. mode 'delta' : la différence de
+        marche δ = (S1M) − (S2M) lue sur la figure (x : position de M ; montre:'dphi' affiche Δφ). mode 'frange' :
+        I(x) = 2I0(1 + cos(2πax/λD)) et les franges, a réglable en mm (λ = 600 nm, D = 2 m) ; montre:'i' cote
+        l'interfrange, 'ordre' repère les ordres, 'intensite' les niveaux 4 I0 et 0. Géométrie dilatée (en vrai a ≪ D). */
+  SC.young = {
+    alt:"Trous d'Young : deux sources secondaires cohérentes, différence de marche et franges d'interférences sur l'écran",
+    ratio:.92, hmin:245, hmax:380, duree:16, fixe:6,
+    regl:function(p){
+      var m = p.mode || 'champ';
+      if(m === 'delta') return {lab:'x', min:-1, max:1, pas:.02, val:.55, aria:"Position du point M sur l'écran", fmt:function(v){ return (v > 0 ? '+' : '') + nb(v, 2); }};
+      if(m === 'frange') return {lab:'a', min:.2, max:1, pas:.02, val:p.a || .5, aria:"Écart entre les trous, en millimètres", fmt:function(v){ return nb(v, 2) + ' mm'; }};
+      return {lab:'a', min:2, max:8, pas:.5, val:4, aria:"Écart entre les trous, en longueurs d'onde", fmt:function(v){ return nb(v, 1) + ' λ'; }};
+    },
+    draw:function(a, g, W, H, t){
+      var p = a.p, m = p.mode || 'champ', mo = p.montre || '', fs = taille(W), st = a.st, cy = Math.round(H * .47);
+      var y1 = H - fs * 1.7 - 5, y2 = H - 6;
+      if(m === 'champ'){
+        var aL; if(a.manuel) aL = a.v; else { aL = t < 8 ? 4 : 7; majCurseur(a, aL); }
+        var lv = clamp(W / 28, 8, 12), k = TAU / lv, xh = Math.round(W * .2), xe = Math.round(W * .84), Hc = Math.round(H * .86), yc = Hc / 2, ap = aL * lv;
+        var S = [W * .04, yc], cs = 2, nx = Math.ceil(xe / cs), ny = Math.ceil(Hc / cs), i0 = Math.ceil(xh / cs);
+        hors(st, nx, ny);
+        var cle = W + '|' + H + '|' + aL;
+        if(st.cle !== cle){
+          st.cle = cle; st.R1 = new Float32Array(nx * ny); st.R2 = new Float32Array(nx * ny);
+          for(var j = 0; j < ny; j++) for(var i = 0; i < nx; i++){
+            var x = (i + .5) * cs, y = (j + .5) * cs, q = j * nx + i;
+            if(i < i0){ st.R1[q] = Math.hypot(x - S[0], y - S[1]); st.R2[q] = -1; }
+            else { st.R1[q] = Math.hypot(x - xh, y - (yc - ap / 2)); st.R2[q] = Math.hypot(x - xh, y - (yc + ap / 2)); }
+          }
+        }
+        var d = st.img.data, R1 = st.R1, R2 = st.R2, rc = C.rOnde, ph = TAU * t / 1.3, r0 = lv * 2;
+        for(var n = 0, N = nx * ny; n < N; n++){
+          var v, jj = 4 * n;
+          if(R2[n] < 0) v = .5 + .5 * Math.cos(ph - k * R1[n]);
+          else v = Math.max(0, (Math.cos(ph - k * R1[n]) / Math.sqrt(R1[n] / r0 + 1) + Math.cos(ph - k * R2[n]) / Math.sqrt(R2[n] / r0 + 1)) * .95);
+          d[jj] = rc[0]; d[jj + 1] = rc[1]; d[jj + 2] = rc[2]; d[jj + 3] = 235 * Math.min(1, v);
+        }
+        st.ctx.putImageData(st.img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(st.off, 0, 0, nx * cs, ny * cs);
+        var ya = yc - ap / 2, yb = yc + ap / 2;
+        g.fillStyle = C.ink; g.fillRect(xh - 2.5, 0, 5, ya - 3); g.fillRect(xh - 2.5, ya + 3, 5, yb - ya - 6); g.fillRect(xh - 2.5, yb + 3, 5, Hc - yb - 3);
+        seg(g, xe, 0, xe, Hc, C.ink, 2.2);
+        // écran : éclairement moyen (franges) et son profil
+        g.fillStyle = '#000'; g.fillRect(xe + 3, 0, 14, Hc);
+        var prof = [];
+        for(var yy = 0; yy < Hc; yy += 1){ var dl = Math.hypot(xe - xh, yy - yb) - Math.hypot(xe - xh, yy - ya), I = .5 * (1 + Math.cos(k * dl)); g.fillStyle = C.sombre ? C.onde : '#7dd3fc'; g.globalAlpha = I; g.fillRect(xe + 3, yy, 14, 1.1); prof.push([xe + 20 + I * (W - xe - 24), yy]); }
+        g.globalAlpha = 1; trace(g, prof, C.onde, 1.6);
+        rond(g, S[0], S[1], 4, C.ink); txt(a, 'S', S[0] + 1, S[1] - 9, C.ink, fs, 'center', true, true);
+        txt(a, 'S_1', xh + 6, ya - 5, C.ink, fs, 'left', true, true); txt(a, 'S_2', xh + 6, yb + fs + 3, C.ink, fs, 'left', true, true);
+        dbl(g, xh - 9, ya, xh - 9, yb, C.repere, 1.3); txt(a, 'a', xh - 13, yc + 4, C.repere, fs + 1, 'right', true, true);
+        dbl(g, xh, Hc - 9, xe, Hc - 9, C.ink, 1.2); txt(a, 'D', (xh + xe) / 2, Hc - 14, C.ink, fs, 'center', true, true);
+        txt(a, 'écran', xe - 4, fs + 4, C.mut, fs - 1, 'right', false, true);
+        txt(a, 'S_1, S_2 : même source S, donc cohérentes', 8, y1, C.ink, fs, 'left', true);
+        txt(a, 'a = ' + nb(aL, 1) + ' λ : a plus grand, franges plus serrées', 8, y2, C.mut, fs - 1, 'left');
+        return;
+      }
+      if(m === 'delta'){
+        var xv = a.manuel ? a.v : (majCurseur(a, .55 * Math.sin(TAU * t / 9) + .1), .55 * Math.sin(TAU * t / 9) + .1);
+        var xh2 = Math.round(W * .16), xe2 = Math.round(W * .86), apx = H * .24, Hs = H * .32, lam = 13, yM = cy - xv * Hs;
+        var P1 = [xh2, cy - apx / 2], P2 = [xh2, cy + apx / 2], M = [xe2, yM], d1 = Math.hypot(M[0] - P1[0], M[1] - P1[1]), d2 = Math.hypot(M[0] - P2[0], M[1] - P2[1]);
+        seg(g, 4, cy, W - 4, cy, C.line, 1, [4, 4]);
+        seg(g, xh2, cy - Hs - 8, xh2, cy + Hs + 8, C.mut, 2); seg(g, xe2, cy - Hs - 10, xe2, cy + Hs + 10, C.ink, 2.4);
+        fleche(g, xe2 + 10, cy + 6, xe2 + 10, cy - Hs - 6, C.mut, 1.2, 6); txt(a, 'x', xe2 + 14, cy - Hs, C.mut, fs, 'left', true);
+        seg(g, P1[0], P1[1], M[0], M[1], C.onde, 2); seg(g, P2[0], P2[1], M[0], M[1], C.repere, 2);
+        // le plus long des deux trajets dépasse l'autre de |δ| : on le reporte depuis sa source
+        var long2 = d2 >= d1, Ps = long2 ? P2 : P1, dd = Math.abs(d2 - d1), dl2 = long2 ? d2 : d1, Hp = [Ps[0] + (M[0] - Ps[0]) * dd / dl2, Ps[1] + (M[1] - Ps[1]) * dd / dl2], Pc = long2 ? P1 : P2;
+        if(dd > 1.5){ seg(g, Ps[0], Ps[1], Hp[0], Hp[1], C.mesure, 4.5); seg(g, Pc[0], Pc[1], Hp[0], Hp[1], C.mut, 1, [3, 3]); txt(a, '|δ|', Hp[0] + 6, Hp[1] + (long2 ? fs + 2 : -5), C.mesure, fs, 'left', true, true); }
+        point(a, P1[0], P1[1], C.onde); point(a, P2[0], P2[1], C.repere); point(a, M[0], M[1], C.ink);
+        txt(a, 'S_1', xh2 - 6, P1[1] - 5, C.onde, fs, 'right', true, true); txt(a, 'S_2', xh2 - 6, P2[1] + fs + 3, C.repere, fs, 'right', true, true); txt(a, 'M', M[0] - 7, M[1] - 7, C.ink, fs + 1, 'right', true, true);
+        dbl(g, xh2 + 9, P1[1], xh2 + 9, P2[1], C.ink, 1.1); txt(a, 'a', xh2 + 13, cy + 4, C.ink, fs, 'left', true, true);
+        var yD = cy + Hs + 14; dbl(g, xh2, yD, xe2, yD, C.ink, 1.1); txt(a, 'D', (xh2 + xe2) / 2, yD - 4, C.ink, fs, 'center', true, true);
+        var del = (d1 - d2) / lam;   // convention du cours : δ = (S1M) − (S2M)
+        txt(a, 'δ = (S_1M) − (S_2M) = ' + (del < 0 ? '−' : '') + nb(Math.abs(del), 2) + ' λ', 8, y1, C.ink, fs, 'left', true);
+        txt(a, mo === 'dphi' ? 'Δφ = 2πδ/λ = ' + (del < 0 ? '−' : '') + nb(Math.abs(2 * del), 2) + ' π' : 'si D ≫ a et x : δ ≈ −a·x/D', 8, y2, mo === 'dphi' ? C.mesure : C.mut, fs, 'left', mo === 'dphi');
+        return;
+      }
+      // frange : I(x) et les franges sur l'écran (λ = 600 nm, D = 2 m, a en mm)
+      var lamn = p.lam || 600, Dm = 2, am; 
+      if(a.manuel || mo !== 'i') am = a.v; else { am = .6 - .3 * Math.cos(TAU * t / 10); majCurseur(a, am); }
+      var inter = lamn * 1e-9 * Dm / (am * 1e-3) * 1e3, xmax = 6;   // interfrange et demi-largeur de l'écran, en mm
+      var xl = 30, xr = W - 10, yb2 = Math.round(H * .56), yt2 = Math.round(H * .13), X = function(mm){ return (xl + xr) / 2 + mm / xmax * (xr - xl) / 2; }, Y = function(i){ return yb2 - i / 4 * (yb2 - yt2); };
+      var col = spectre(lamn), cs2 = 'rgb(' + col.join(',') + ')', If = function(mm){ return 2 * (1 + Math.cos(TAU * mm / inter)); };
+      seg(g, xl, yb2, xr, yb2, C.line, 1); seg(g, X(0), yt2 - 6, X(0), yb2, C.line, 1);
+      txt(a, '4I_0', xl - 3, Y(4) + 4, C.mut, fs - 1, 'right'); txt(a, '2I_0', xl - 3, Y(2) + 4, C.mut, fs - 1, 'right'); txt(a, '0', xl - 3, yb2 + 3, C.mut, fs - 1, 'right');
+      if(mo === 'intensite'){ seg(g, xl, Y(4), xr, Y(4), C.mut, 1, [4, 4]); txt(a, 'constructives', xr, Y(4) - 4, C.mut, fs - 1, 'right', false, true); txt(a, 'destructives : I = 0', xr, yb2 - 4, C.mut, fs - 1, 'right', false, true); }
+      var pts = []; for(var px = xl; px <= xr; px += 1) pts.push([px, Y(If((px - (xl + xr) / 2) / ((xr - xl) / 2) * xmax))]);
+      if(!C.sombre) trace(g, pts, 'rgba(0,0,0,.3)', 4); trace(g, pts, cs2, 2.4);
+      // l'écran (noir) et ses franges
+      var ye = yb2 + fs + 14, he = Math.round(H * .13);
+      g.fillStyle = '#000'; g.fillRect(xl, ye, xr - xl, he);
+      for(var px2 = xl; px2 < xr; px2 += 1){ g.fillStyle = cs2; g.globalAlpha = If((px2 - (xl + xr) / 2) / ((xr - xl) / 2) * xmax) / 4; g.fillRect(px2, ye, 1.1, he); }
+      g.globalAlpha = 1;
+      [-4, -2, 0, 2, 4].forEach(function(mm){ seg(g, X(mm), yb2, X(mm), yb2 + 3, C.mut, 1); txt(a, String(mm), X(mm), yb2 + fs + 3, C.mut, fs - 1.5, 'center'); });
+      txt(a, 'mm', xr, yb2 + fs + 3, C.mut, fs - 1.5, 'right'); if(mo !== 'ordre') txt(a, 'I(x)', X(0) - 5, yt2 - 1, C.mut, fs - 1, 'right', true);
+      if(mo === 'ordre'){
+        for(var pp = -3; pp <= 3; pp++){ var xp = pp * inter; if(Math.abs(xp) > xmax - .3) continue; txt(a, pp === 0 ? 'p = 0' : '±' + Math.abs(pp), X(xp), Y(4) - 5, C.ink, fs - 1, 'center', true, true); }
+        var xm = 4.6 * Math.sin(TAU * t / 11), pv = Math.abs(xm) / inter, fr = pv - Math.floor(pv);
+        seg(g, X(xm), Y(4), X(xm), ye + he, C.ink, 1.3, [3, 3]); rond(g, X(xm), Y(If(xm)), 4.5, C.ink);
+        txt(a, '|x| = ' + nb(Math.abs(xm), 1) + ' mm : |p| = |δ|/λ = ' + nb(pv, 2), 8, y1, C.ink, fs, 'left', true);
+        txt(a, fr < .08 || fr > .92 ? 'p entier : frange brillante' : Math.abs(fr - .5) < .08 ? 'p demi-entier : frange sombre' : 'entre une frange brillante et une sombre', 8, y2, C.mut, fs, 'left');
+        return;
+      }
+      if(inter <= xmax - .5){ var ya2 = Y(4) - 9; if(mo !== 'intensite'){ dbl(g, X(0), ya2, X(inter), ya2, C.ink, 1.3); txt(a, 'i', X(inter / 2), ya2 - 4, C.ink, fs + 1, 'center', true, true); } }
+      txt(a, mo === 'intensite' ? 'I(x) = 2I_0 [1 + cos(2πax/λD)]' : 'a = ' + nb(am, 2) + ' mm : i = λD/a = ' + nb(inter, 1) + ' mm', 8, y1, C.ink, fs, 'left', true);
+      txt(a, 'λ = ' + lamn + ' nm, D = 2,0 m' + (mo === 'intensite' ? ', a = ' + nb(am, 2) + ' mm' : ''), 8, y2, C.mut, fs - 1, 'left');
     }
   };
 
