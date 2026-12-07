@@ -15606,7 +15606,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 500;
+const APP_BUILD = 501;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -26678,6 +26678,29 @@ const JURY_DATA = [
    text:"Synthèse : traduire l'évolution d'un diagramme d'état SysML en chronogramme donne des réponses souvent incohérentes, alors que lire et construire des chronogrammes est jugé essentiel pour un futur ingénieur. Pour un codeur incrémental, peu de candidats indiquent qu'il faut deux voies A et B décalées pour connaître le sens de rotation, et très peu savent en donner le principe de fonctionnement."},
   {concours:'ccinp', year:2022, subject:'si', theme:'Méthode & rédaction', type:'citation',
    text:"Les candidats doivent commencer par présenter aux examinateurs le système (sa fonction, son contexte d’utilisation, sa chaîne d’énergie et d’information, ...), ainsi que la ou les problématique(s) du sujet."},
+  /* ——— CCINP TSI 2026 — écrits de physique-chimie et de SII ; CCINP TSI 2020 — écrit de physique-chimie — source : https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/TSI/Rapport%20Epreuves%20%C3%A9crites%20TSI%202026%20-%20Physique-Chimie%20V06_VF.pdf?download=true ; https://www.concours-commun-inp.fr/_attachment/annales-tsi-article/RAPPORT_TSI_physique-chimie_2020.pdf?download=true ; https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/TSI/Rapport%20Epreuves%20%C3%A9crites%20TSI%202026%20-%20Sciences%20Industrielles%20V03_VF.pdf?download=true ——— */
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Méthode & rédaction', type:'citation',
+   text:"Il est important pour les candidats de distinguer les actions demandées dans les questions. En effet, il y a une différence entre \" rappeler \" une relation et \" l’établir \" ou la \" justifier \". Dans le dernier cas, le barème associe, par exemple, la majorité des points aux éléments de justification."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Ondes', type:'citation',
+   text:"La définition du vecteur de Poynting est souvent sue, mais de nombreux raisonnements n'aboutissent pas à un résultat correct, car beaucoup de candidats oublient que la valeur moyenne d'un vecteur est un vecteur."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Chimie', type:'synthese',
+   text:"Synthèse : le jury relève une mauvaise maîtrise de l'expression du potentiel chimique et de la relation de Nernst à 298 K, et de fréquentes confusions entre potentiel chimique (équilibres de phases) et potentiel d'oxydoréduction. Rappel, pour $\\alpha\\,\\mathrm{Ox}+n\\,e^-=\\beta\\,\\mathrm{Red}$ : $E=E^\\circ+\\dfrac{0{,}06}{n}\\log\\dfrac{a_{\\mathrm{Ox}}^{\\alpha}}{a_{\\mathrm{Red}}^{\\beta}}$ (en V, à 298 K) : l'oxydant au numérateur, les autres espèces de la demi-équation (comme $\\mathrm{H^+}$) avec leur coefficient, et l'activité d'un solide vaut 1."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Électricité & électromagnétisme', type:'synthese',
+   text:"Synthèse : modéliser une bobine par un solénoïde infini ne se justifie pas par le seul grand nombre de spires : il faut une longueur grande devant le rayon (et raisonner loin des extrémités). L'établissement de $B=\\mu_0\\,n\\,I$ par le théorème d'Ampère doit partir d'une étude correcte des symétries et invariances et gagne à s'appuyer sur un schéma du contour choisi et de la surface qu'il délimite. Quand le résultat est donné, un signe « $-$ » ne doit pas apparaître sans justification."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Mécanique', type:'citation',
+   text:"La définition de la puissance d'une force est souvent connue. Il ne faut toutefois pas oublier qu'elle ne se résume pas à une multiplication de normes mais correspond au produit scalaire de la force et de la vitesse du point étudié."},
+  {concours:'ccinp', year:2020, subject:'physique', theme:'Thermodynamique', type:'citation',
+   text:"Dans la loi de Fourier, on rappelle que la température est bien une grandeur scalaire et non vectorielle."},
+  {concours:'ccinp', year:2020, subject:'physique', theme:'Chimie', type:'synthese',
+   text:"Synthèse (cristallographie) : pour déterminer le nombre d'atomes dans une maille, il ne suffit pas de compter les points de la figure : chaque atome compte pour la fraction qui appartient à la maille (sommet $1/8$, arête $1/4$, face $1/2$, centre $1$), et ce nombre intervient ensuite dans le calcul du paramètre de maille. Le jury rappelle aussi de penser au site octaédrique occupant le centre du cube, sans le confondre avec les sites tétraédriques."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Asservissement (SLCI)', type:'synthese',
+   text:"Synthèse : pour justifier la présence ou l'absence d'erreur en régime permanent, « correcteur P donc erreur, correcteur PI donc pas d'erreur » ne suffit pas : le jury demande plus de précision. Rappel : l'erreur se calcule par le théorème de la valeur finale ; elle dépend du type d'entrée (échelon, rampe) et du nombre d'intégrations de la FTBO, qui doivent se trouver en amont du point d'entrée de la perturbation pour en annuler l'effet."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Cinématique & mouvement', type:'synthese',
+   text:"Synthèse : les calculs de vitesse sont bien menés tant qu'on ne projette pas dans la base $B_0$ ; sinon l'expression devient ingérable : garder les vecteurs des bases mobiles et ne projeter qu'à la fin. Autre erreur fréquente : supposer que tous les points ont la même vitesse, ce qui n'est vrai que pour un solide en translation ; sinon $\\vec V(B)=\\vec V(A)+\\vec{BA}\\wedge\\vec\\Omega$."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Statique & dynamique', type:'synthese',
+   text:"Synthèse : les erreurs sur les torseurs persistent d'une année sur l'autre : point d'écriture oublié, confusion entre torseur cinématique ($\\vec\\Omega$, $\\vec V$) et torseur cinétique ($m\\vec V_G$, moment cinétique), changement de point d'un moment mal maîtrisé. Rappel : $\\vec M(B)=\\vec M(A)+\\vec{BA}\\wedge\\vec R$."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Méthode & rédaction', type:'citation',
+   text:"Conclusion trop souvent absente, ou bien présente alors que le calcul n'a pas été effectué !"},
 ];
 
 const JURY_THEMES_BY_SUBJECT = {
