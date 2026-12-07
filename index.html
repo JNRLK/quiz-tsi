@@ -15540,6 +15540,29 @@ const QUESTIONS = [
   {topic:"p2_interferences",mode:"trou",q:"Trous d'Young distants de $a$, écran à la distance $D$, longueur d'onde $\\lambda$ : l'interfrange vaut $i=\\square$.",answer:"$\\dfrac{\\lambda D}{a}$",accept:["λD/a", "Dλ/a", "D*lambda/a", "(λD)/a", "λ.D/a", "λ×D/a", "fracλDa"],exp:"L'interfrange est la période de $I(x)$ : la distance entre deux franges brillantes voisines. $\\dfrac{2\\pi a\\,i}{\\lambda D}=2\\pi$ donne $i=\\dfrac{\\lambda D}{a}$. Plus les trous sont proches, plus les franges s'écartent. AU programme TSI2 (3.3 : interfrange).",anim:{s:"young",mode:"frange",montre:"i"}},
   {topic:"p2_interferences",mode:"saisie",q:"Trous d'Young : $\\lambda=600\\ \\text{nm}$, $D=2{,}0\\ \\text{m}$, $a=0{,}50\\ \\text{mm}$. Que vaut l'interfrange, en mm ?",answer:"$i=\\dfrac{\\lambda D}{a}=2{,}4\\ \\text{mm}$",accept:["2,4", "2.4", "2,4 mm", "2.4 mm", "2,40", "2.40", "2,40 mm", "2.40 mm", "2,4e-3 m", "2.4e-3 m", "0,0024 m", "0.0024 m"],exp:"$i=\\dfrac{600\\cdot10^{-9}\\times2{,}0}{0{,}50\\cdot10^{-3}}$, soit $2{,}4\\cdot10^{-3}\\ \\text{m}$. Ordre de grandeur à retenir : quelques millimètres, visible à l'œil nu."},
   {topic:"p2_interferences",mode:"flash",q:"Trous d'Young : quelle est la forme des franges sur l'écran, et où sont les franges brillantes ?",answer:"Des franges <b>rectilignes</b>, parallèles entre elles, perpendiculaires à la droite $S_1S_2$ et <b>équidistantes</b>. Les franges brillantes sont en $x_p=p\\,\\dfrac{\\lambda D}{a}$, $p\\in\\mathbb Z$ ; la frange centrale ($x=0$) est brillante.",exp:"$\\delta$ ne dépend que de $x$ : tous les points de même $x$ ont le même éclairement, d'où des droites. Franges sombres en $x=\\big(p+\\frac12\\big)\\dfrac{\\lambda D}{a}$. AU programme TSI2 (3.3 : « Justifier la forme des franges observées »).",anim:{s:"young",mode:"frange"}},
+/* ===== TSI2 — PHYSIQUE-CHIMIE, chapitre « 11. Superposition d'ondes et trous d'Young » (p2_interferences) :
+         11 cartes, suite des notes de cours d'Arthur « P09 Interférences lumineuses » : fin du III (fentes d'Young,
+         fil et fente) et IV « réseau » (scan du 07/12/2026, 3 pages), dans l'ordre du cours. Toutes animées
+         (scène reseau du moteur ANIM, modes fentes et fil de la scène young ; 2026-11-30-anim/).
+         Pas de doublon : l'encadré « À retenir » sur l'interfrange des trous d'Young, en tête du scan, est déjà
+         couvert par les cartes du 06/12 et n'est pas repris.
+         Comparaison : aucune TSI2 publique n'a encore traité le chapitre ; lu à la place le cours 24 de PT
+         d'É. Thibierge (Blaise Pascal, 2024-25), § III.C (fentes d'Young) et IV (réseaux) : même formule
+         sin θp − sin θ0 = pλ/a, « maxima très concentrés » pour un grand nombre de traits, rouge plus dévié, pas une
+         déviation de prisme ; il annonce « quelques centaines voire quelques milliers de traits par mm », le cours
+         d'Arthur « 100 à 600 » (gardé). Cartes 9 et 10 (angle de l'ordre 1, nombre d'ordres) : applications
+         numériques ajoutées, absentes des notes. ===== */
+  {topic:"p2_interferences",mode:"flash",q:"On remplace les deux trous d'Young par deux <b>fentes</b> fines parallèles, de même écart $a$. Qu'est-ce qui change sur l'écran, qu'est-ce qui ne change pas ?",answer:"Les <b>franges</b> ne changent pas : même interfrange $i=\\dfrac{\\lambda D}{a}$. Seule la <b>figure de diffraction</b> qui les contient change, et l'ensemble est plus <b>lumineux</b>.",exp:"Une fente ne diffracte que perpendiculairement à sa longueur : la tache ronde d'un trou devient une bande. Les interférences, elles, ne dépendent que de l'écart $a$. Programme TSI2 (3.3) : les fentes d'Young sont abordées de manière <b>expérimentale</b> seulement.",anim:{s:"young",mode:"fentes"}},
+  {topic:"p2_interferences",mode:"flash",q:"Un laser éclaire un fil (ou un cheveu) d'épaisseur $a$. Quelle figure observe-t-on sur un écran placé à la distance $D$ ?",answer:"La <b>même</b> figure de diffraction qu'avec une <b>fente de largeur $a$</b> : des taches alignées perpendiculairement au fil, avec une tache centrale de largeur $L=\\dfrac{2\\lambda D}{a}$.",exp:"Un obstacle et l'ouverture de même forme diffractent de la même façon, en dehors du faisceau direct (résultat admis). On mesure ainsi l'épaisseur d'un cheveu : $a=\\dfrac{2\\lambda D}{L}$.",vig:"Plus le fil est <b>fin</b>, plus la tache centrale est <b>large</b>.",anim:{s:"young",mode:"fil"}},
+  {topic:"p2_interferences",mode:"flash",q:"Qu'est-ce qu'un réseau par transmission ? Que désigne son pas $a$ ?",answer:"Un très grand nombre de <b>fentes fines parallèles</b>, identiques et régulièrement espacées (les traits). Le <b>pas</b> $a$ est la distance entre deux traits voisins.",exp:"Ordre de grandeur : 100 à 600 traits par mm, soit $a$ de quelques µm. Chaque trait diffracte la lumière dans toutes les directions ; les interférences entre toutes ces ondes n'en gardent que quelques-unes. AU programme TSI2 (3.2 : réseau par transmission).",anim:{s:"reseau",mode:"pas"}},
+  {topic:"p2_interferences",mode:"saisie",q:"Un réseau porte $n=500$ traits par millimètre. Que vaut son pas $a$, en µm ?",answer:"$a=\\dfrac1n=2{,}0\\ \\mu\\text{m}$",accept:["2", "2,0", "2.0", "2 µm", "2,0 µm", "2.0 µm", "2 μm", "2,0 μm", "2.0 μm", "2 um", "2,0 um", "2.0 um", "2e-6 m", "2,0e-6 m", "2.0e-6 m"],exp:"$a=\\dfrac{1\\ \\text{mm}}{500}=2{,}0\\cdot10^{-3}\\ \\text{mm}$, soit $2{,}0\\ \\mu\\text{m}$ : quelques longueurs d'onde du visible seulement.",vig:"$n$ est donné en traits par <b>millimètre</b> : en mètres, $a=\\dfrac{10^{-3}}{n}$.",anim:{s:"reseau",mode:"pas",n:500}},
+  {topic:"p2_interferences",mode:"flash",q:"Réseau de pas $a$ éclairé sous l'incidence $i$ et observé à l'infini dans la direction $\\theta$. Établis la différence de marche $\\delta$ entre les ondes passant par deux traits voisins $S_1$ et $S_2$.",answer:"On trace deux plans d'onde : $(S_2H_1)$ avant le réseau, $(S_1H_2)$ après, avec $H_1$ sur le rayon qui arrive en $S_1$ et $H_2$ sur le rayon qui part de $S_2$. D'après le théorème de Malus :$$\\delta=(S_2H_2)-(H_1S_1)$$ $$\\delta=a(\\sin\\theta-\\sin i)$$",exp:"Dans les triangles rectangles : $H_1S_1=a\\sin i$ et $S_2H_2=a\\sin\\theta$. Après le réseau, Malus s'applique grâce au <b>retour inverse</b> de la lumière (source fictive au point d'observation). AU programme TSI2 (3.2 : « différence de marche entre deux motifs consécutifs »).",vig:"$i$ et $\\theta$ sont comptés depuis la normale au réseau, dans le <b>même sens</b> : d'où le signe moins.",anim:{s:"reseau",mode:"delta"}},
+  {topic:"p2_interferences",mode:"flash",q:"Énonce la formule des réseaux : directions $\\theta_p$ des maxima de lumière, pour un réseau de pas $a$ éclairé sous l'incidence $i$.",answer:"$$a(\\sin\\theta_p-\\sin i)=p\\lambda$$ avec $p\\in\\mathbb{Z}$ : c'est l'<b>ordre</b> du maximum.",exp:"Interférences constructives entre deux traits voisins : $\\delta=p\\lambda$. Comme $\\delta$ est la même pour tous les couples de voisins, <b>toutes</b> les ondes sont alors en phase. AU programme TSI2 (3.2 : relation fondamentale des réseaux).",anim:{s:"reseau",mode:"ordres",i:20}},
+  {topic:"p2_interferences",mode:"flash",q:"Réseau : que change le très grand nombre $N$ de traits éclairés, par rapport à deux trous d'Young ?",answer:"Les maxima restent dans les <b>mêmes directions</b> ($\\delta=p\\lambda$), mais ils deviennent très <b>fins</b> et très <b>lumineux</b>. Entre eux, l'intensité est quasi nulle.",exp:"Dès que $\\delta$ s'écarte un peu de $p\\lambda$, les $N$ ondes se décalent de proche en proche et se compensent. Résultat qualitatif : le programme TSI2 (3.2) exclut tout calcul sur les $N$ ondes.",anim:{s:"reseau",mode:"N"}},
+  {topic:"p2_interferences",mode:"flash",q:"Réseau de pas $a$ éclairé en <b>incidence normale</b> : dans quelles directions $\\theta_p$ trouve-t-on les maxima ?",answer:"$$\\sin\\theta_p=\\dfrac{p\\lambda}{a}$$ Les ordres $p$ et $-p$ sont symétriques : $\\theta_{\\pm1}=\\pm\\arcsin\\dfrac{\\lambda}{a}$.",exp:"On fait $i=0$ dans $a(\\sin\\theta_p-\\sin i)=p\\lambda$. L'ordre 0 reste dans l'axe du faisceau incident.",vig:"Pas d'approximation des petits angles : $a$ est proche de $\\lambda$, les angles sont grands. On garde le sinus.",anim:{s:"reseau",mode:"ordres"}},
+  {topic:"p2_interferences",mode:"saisie",q:"Réseau de $500$ traits/mm éclairé en incidence normale, $\\lambda=600\\ \\text{nm}$. Que vaut l'angle $\\theta_1$ de l'ordre 1, en degrés ?",answer:"$\\theta_1=\\arcsin\\dfrac{\\lambda}{a}\\approx17{,}5^\\circ$",accept:["17,5", "17.5", "17,5°", "17.5°", "17", "17°", "17,46", "17.46", "17,46°", "17.46°", "17,5 degrés", "17.5 degrés"],exp:"$a=2{,}0\\ \\mu\\text{m}$, donc $\\sin\\theta_1=\\dfrac{600\\cdot10^{-9}}{2{,}0\\cdot10^{-6}}=0{,}30$ et $\\theta_1\\approx17{,}5^\\circ$.",vig:"Calculatrice en <b>degrés</b> (en radians, on lirait $0{,}305$).",anim:{s:"reseau",mode:"ordres",n:500}},
+  {topic:"p2_interferences",mode:"saisie",q:"Réseau de $500$ traits/mm éclairé en incidence normale, $\\lambda=600\\ \\text{nm}$. Combien de maxima (taches lumineuses) observe-t-on au total ?",answer:"$7$",accept:["7", "sept", "7 taches", "7 maxima", "7 ordres"],exp:"Il faut $|\\sin\\theta_p|=\\dfrac{|p|\\lambda}{a}\\le1$, soit $|p|\\le\\dfrac{a}{\\lambda}=3{,}3$ : $p$ va de $-3$ à $3$, soit $7$ taches.",vig:"Ne pas oublier l'ordre 0 ni les ordres négatifs : $2\\times3+1=7$.",anim:{s:"reseau",mode:"ordres",n:500,montre:"compte"}},
+  {topic:"p2_interferences",mode:"flash",q:"Un réseau est éclairé en <b>lumière blanche</b>. Qu'observe-t-on dans l'ordre 0 ? dans les autres ordres ?",answer:"Ordre 0 : une tache <b>blanche</b>, car $\\theta_0=i$ pour toutes les longueurs d'onde. Ordres $p\\neq0$ : un <b>spectre</b>, où le <b>rouge</b> est le plus dévié.",exp:"$\\sin\\theta_p-\\sin i=\\dfrac{p\\lambda}{a}$ : plus $\\lambda$ est grande, plus le faisceau s'écarte de l'ordre 0. C'est le principe du spectroscope à réseau (AU programme TSI2, 3.2).",vig:"C'est l'inverse du prisme, qui dévie davantage le violet.",anim:{s:"reseau",montre:"spectre"}},
 ];
 
 /* ===================== DÉMO BÉTA retirée =====================
@@ -15705,7 +15728,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 507;
+const APP_BUILD = 508;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -17430,7 +17453,7 @@ document.addEventListener('click', function(ev){
    carte » de #quizScreen (setupGradeSwipe) : régler le curseur ne note pas la carte.
    Découverte : le HTML produit par ANIM.html porte la classe anim-neuf ; un MutationObserver la repère quand la
    carte est affichée (révélation, correction, aperçu), où qu'elle le soit.
-   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard, chemin, surf, incline ; chapitre 11 : fres, young. Elles
+   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard, chemin, surf, incline ; chapitre 11 : fres, young, reseau. Elles
    reprennent animations_ondes_TSI2.html (conversation du 29-30/11/2026), redessinées pour un téléphone. */
 var ANIM = (function(){
   var TAU = Math.PI * 2;
@@ -17515,9 +17538,10 @@ var ANIM = (function(){
     if(buf) out.push({t:buf, n:0});
     return out;
   }
-  function txt(a, s, x, y, col, t, al, gras, halo){
+  function txt(a, s, x, y, col, t, al, gras, halo, maxw){   // maxw : largeur à ne pas dépasser (la taille diminue pour que la ligne tienne)
     var g = a.g, m = morceaux(String(s)), L = 0, i, p, ts = Math.round(t * .74);
     for(i = 0; i < m.length; i++){ p = m[i]; g.font = police(p.n ? ts : t, gras); p.w = g.measureText(p.t).width; L += p.w; }
+    if(maxw && L > maxw && t > 8) return txt(a, s, x, y, col, Math.max(8, Math.floor(t * maxw / L * 2) / 2), al, gras, halo);
     var x0 = al === 'center' ? x - L / 2 : al === 'right' ? x - L : x;
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
     for(i = 0; i < m.length; i++){
@@ -18241,7 +18265,9 @@ var ANIM = (function(){
         en phase ; lignes sombres = interférences destructives ; franges sur l'écran. mode 'delta' : la différence de
         marche δ = (S1M) − (S2M) lue sur la figure (x : position de M ; montre:'dphi' affiche Δφ). mode 'frange' :
         I(x) = 2I0(1 + cos(2πax/λD)) et les franges, a réglable en mm (λ = 600 nm, D = 2 m) ; montre:'i' cote
-        l'interfrange, 'ordre' repère les ordres, 'intensite' les niveaux 4 I0 et 0. Géométrie dilatée (en vrai a ≪ D). */
+        l'interfrange, 'ordre' repère les ordres, 'intensite' les niveaux 4 I0 et 0. mode 'fentes' : deux écrans, deux
+        trous et deux fentes, mêmes franges dans une tache de diffraction différente ; mode 'fil' : une fente de largeur
+        a et un fil d'épaisseur a, même figure de diffraction. Géométrie dilatée (en vrai a ≪ D). */
   SC.young = {
     alt:"Trous d'Young : deux sources secondaires cohérentes, différence de marche et franges d'interférences sur l'écran",
     ratio:.92, hmin:245, hmax:380, duree:16, fixe:6,
@@ -18249,6 +18275,8 @@ var ANIM = (function(){
       var m = p.mode || 'champ';
       if(m === 'delta') return {lab:'x', min:-1, max:1, pas:.02, val:.55, aria:"Position du point M sur l'écran", fmt:function(v){ return (v > 0 ? '+' : '') + nb(v, 2); }};
       if(m === 'frange') return {lab:'a', min:.2, max:1, pas:.02, val:p.a || .5, aria:"Écart entre les trous, en millimètres", fmt:function(v){ return nb(v, 2) + ' mm'; }};
+      if(m === 'fentes') return {lab:'a', min:.3, max:1, pas:.02, val:.5, aria:"Écart entre les deux trous ou les deux fentes, en millimètres", fmt:function(v){ return nb(v, 2) + ' mm'; }};
+      if(m === 'fil') return {lab:'a', min:.05, max:.3, pas:.01, val:.1, aria:"Largeur de la fente et épaisseur du fil, en millimètres", fmt:function(v){ return nb(v, 2) + ' mm'; }};
       return {lab:'a', min:2, max:8, pas:.5, val:4, aria:"Écart entre les trous, en longueurs d'onde", fmt:function(v){ return nb(v, 1) + ' λ'; }};
     },
     draw:function(a, g, W, H, t){
@@ -18313,6 +18341,33 @@ var ANIM = (function(){
         txt(a, mo === 'dphi' ? 'Δφ = 2πδ/λ = ' + (del < 0 ? '−' : '') + nb(Math.abs(2 * del), 2) + ' π' : 'si D ≫ a et x : δ ≈ −a·x/D', 8, y2, mo === 'dphi' ? C.mesure : C.mut, fs, 'left', mo === 'dphi');
         return;
       }
+      if(m === 'fentes' || m === 'fil'){   // deux écrans côte à côte (λ = 600 nm, D = 2 m). 'fentes' : deux trous et deux fentes, mêmes franges ; 'fil' : fente de largeur a et fil d'épaisseur a, même figure
+        var fil = m === 'fil', af;
+        if(a.manuel) af = a.v; else { af = fil ? .13 - .06 * Math.cos(TAU * t / 10) : .65 - .3 * Math.cos(TAU * t / 10); majCurseur(a, af); }
+        var itf = 1.2 / af, cf = spectre(600), bw = Math.floor((W - 30) / 2), bh = Math.round(H * .5), by = fs * 2 + 10, mmpx = (fil ? 80 : 14) / bw;   // itf = λD/a, en mm
+        var nxf = Math.ceil(W / 2), nyf = Math.ceil(H / 2); hors(st, nxf, nyf);
+        var df = st.img.data, sinc2 = function(v){ if(Math.abs(v) < 1e-4) return 1; var q = Math.sin(Math.PI * v) / (Math.PI * v); return q * q; };
+        for(var jf = 0; jf < nyf; jf++) for(var kf = 0; kf < nxf; kf++){
+          var px = (kf + .5) * 2, py = (jf + .5) * 2, id = 4 * (jf * nxf + kf), pan = px < W / 2 ? 0 : 1, x0f = pan ? 20 + bw : 10, I = 0, blc = 0;
+          if(px >= x0f && px < x0f + bw && py >= by && py < by + bh){
+            var xm = (px - x0f - bw / 2) * mmpx, ym = (py - by - bh / 2) * mmpx;
+            if(fil){ I = Math.pow(sinc2(xm / itf), .3) * Math.exp(-ym * ym / 12); if(pan){ blc = Math.exp(-(xm * xm + ym * ym) / 16); I = Math.max(I, 1.3 * blc); } }   // fil : le faisceau direct, non diffracté, reste au centre
+            else { var fr = .5 * (1 + Math.cos(TAU * xm / itf)); I = pan ? fr * sinc2(xm / 6.5) * Math.exp(-ym * ym / .5) : fr * sinc2(Math.hypot(xm, ym) / 6.5); }
+          }
+          df[id] = cf[0] + (255 - cf[0]) * blc; df[id + 1] = cf[1] + (255 - cf[1]) * blc; df[id + 2] = cf[2] + (255 - cf[2]) * blc; df[id + 3] = 255 * Math.min(1, I * 1.15);
+        }
+        g.fillStyle = '#000'; g.fillRect(10, by, bw, bh); g.fillRect(20 + bw, by, bw, bh);
+        st.ctx.putImageData(st.img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(st.off, 0, 0, nxf * 2, nyf * 2);
+        txt(a, fil ? 'fente, largeur a' : 'deux trous', 10 + bw / 2, by - 6, C.ink, fs, 'center', true); txt(a, fil ? 'fil, épaisseur a' : 'deux fentes', 20 + bw + bw / 2, by - 6, C.ink, fs, 'center', true);
+        var yi = by + bh + 9, xc = 10 + bw / 2, lg = itf / mmpx;
+        [0, bw + 10].forEach(function(dx){
+          if(fil){ if(lg < bw / 2 - 2){ dbl(g, xc - lg + dx, yi, xc + lg + dx, yi, C.ink, 1.2); txt(a, 'L', xc + dx, yi + fs + 2, C.ink, fs + 1, 'center', true); } }
+          else if(lg < bw / 2 - 2){ dbl(g, xc + dx, yi, xc + lg + dx, yi, C.ink, 1.2); txt(a, 'i', xc + lg / 2 + dx, yi + fs + 2, C.ink, fs + 1, 'center', true); }
+        });
+        if(fil){ txt(a, 'même tache centrale : L = 2λD/a = ' + nb(2 * itf, 0) + ' mm', 8, y1, C.ink, fs, 'left', true, false, W - 14); txt(a, 'fil : le faisceau direct reste au centre', 8, y2, C.mut, fs, 'left', false, false, W - 14); }
+        else { txt(a, 'même interfrange i = λD/a = ' + nb(itf, 1) + ' mm', 8, y1, C.ink, fs, 'left', true, false, W - 14); txt(a, 'seule la tache de diffraction change', 8, y2, C.mut, fs, 'left', false, false, W - 14); }
+        return;
+      }
       // frange : I(x) et les franges sur l'écran (λ = 600 nm, D = 2 m, a en mm)
       var lamn = p.lam || 600, Dm = 2, am; 
       if(a.manuel || mo !== 'i') am = a.v; else { am = .6 - .3 * Math.cos(TAU * t / 10); majCurseur(a, am); }
@@ -18342,6 +18397,116 @@ var ANIM = (function(){
       if(inter <= xmax - .5){ var ya2 = Y(4) - 9; if(mo !== 'intensite'){ dbl(g, X(0), ya2, X(inter), ya2, C.ink, 1.3); txt(a, 'i', X(inter / 2), ya2 - 4, C.ink, fs + 1, 'center', true, true); } }
       txt(a, mo === 'intensite' ? 'I(x) = 2I_0 [1 + cos(2πax/λD)]' : 'a = ' + nb(am, 2) + ' mm : i = λD/a = ' + nb(inter, 1) + ' mm', 8, y1, C.ink, fs, 'left', true);
       txt(a, 'λ = ' + lamn + ' nm, D = 2,0 m' + (mo === 'intensite' ? ', a = ' + nb(am, 2) + ' mm' : ''), 8, y2, C.mut, fs - 1, 'left');
+    }
+  };
+
+  /* 13. reseau : réseau par transmission. mode 'pas' : vue de face très agrandie, pas a = 1/n. mode 'delta' : deux
+        motifs voisins S1, S2, incidence i, observation θ ; plans d'onde par S2 (avant) et S1 (après), d'où H1, H2 et
+        δ = S2H2 − H1S1 = a(sin θ − sin i). mode 'ordres' : directions θ_p des maxima, a(sin θ_p − sin i) = pλ
+        (i en degrés, λ = 600 nm ; n : nombre de traits par mm imposé ; montre:'compte' : les ordres apparaissent un à un et
+        on les compte ; montre:'spectre' : trois longueurs d'onde). mode 'N' : intensité en fonction de
+        sin θ pour N motifs : les maxima restent au même endroit et s'affinent. */
+  SC.reseau = {
+    alt:"Réseau par transmission : son pas, la différence de marche entre deux motifs voisins et les directions des maxima",
+    ratio:.94, hmin:245, hmax:380, duree:16, fixe:6,
+    regl:function(p){
+      var m = p.mode || 'ordres', dg = function(v){ return Math.round(v) + '°'; };
+      if(m === 'delta') return {lab:'θ', min:0, max:55, pas:1, val:35, aria:"Direction d'observation, en degrés", fmt:dg};
+      if(m === 'N') return {lab:'N', min:2, max:30, pas:1, val:2, aria:"Nombre de motifs éclairés", fmt:function(v){ return String(Math.round(v)); }};
+      return {lab:'n', min:100, max:m === 'pas' ? 600 : 900, pas:50, val:p.n || (m === 'pas' ? 300 : p.montre === 'spectre' ? 750 : 500), aria:"Nombre de traits par millimètre", fmt:function(v){ return Math.round(v) + ' /mm'; }};
+    },
+    draw:function(a, g, W, H, t){
+      var p = a.p, m = p.mode || 'ordres', fs = taille(W), y1 = H - fs * 1.7 - 5, y2 = H - 6, R = Math.PI / 180;
+      if(m === 'pas'){
+        var n; if(a.manuel) n = a.v; else { n = p.n || (t < 5 ? 100 : t < 10 ? 300 : 600); majCurseur(a, n); }
+        var am = 1000 / n, x0 = 16, x1 = W - 16, ech = (x1 - x0) / 20, yt = Math.round(H * .2), yb = Math.round(H * .58);
+        g.fillStyle = C.line; g.globalAlpha = .3; g.fillRect(x0, yt, x1 - x0, yb - yt); g.globalAlpha = 1; g.strokeStyle = C.mut; g.lineWidth = 1; g.strokeRect(x0, yt, x1 - x0, yb - yt);
+        for(var k = 0; x0 + (k + .5) * am * ech < x1 - 1; k++) seg(g, x0 + (k + .5) * am * ech, yt + 3, x0 + (k + .5) * am * ech, yb - 3, C.ink, 2.2);
+        var xa = x0 + .5 * am * ech, xb = xa + am * ech;
+        if(xb < x1){ dbl(g, xa, yb + 10, xb, yb + 10, C.repere, 1.4); txt(a, 'a', (xa + xb) / 2, yb + fs + 13, C.repere, fs + 1, 'center', true); }
+        seg(g, x1 - 5 * ech, yt - 8, x1, yt - 8, C.ink, 2); txt(a, '5 µm', x1 - 2.5 * ech, yt - 12, C.ink, fs - 1, 'center', true);
+        txt(a, 'vue de face, très agrandie', x0, yt - 8, C.mut, fs - 1, 'left');
+        txt(a, 'n = ' + Math.round(n) + ' traits/mm : a = 1/n = ' + nb(am, 1) + ' µm', 8, y1, C.ink, fs, 'left', true, false, W - 14);
+        txt(a, 'chaque trait est une fente fine qui diffracte', 8, y2, C.mut, fs, 'left', false, false, W - 14);
+        return;
+      }
+      if(m === 'delta'){
+        var ii = (p.i == null ? 20 : p.i) * R, th;
+        if(a.manuel) th = a.v * R; else { th = (30 + 14 * Math.sin(TAU * t / 9)) * R; majCurseur(a, th / R); }
+        var xg = Math.round(W * .42), ap = Math.round(H * .28), yc = Math.round(H * .43), S1 = [xg, yc - ap / 2], S2 = [xg, yc + ap / 2];
+        var ui = [Math.cos(ii), -Math.sin(ii)], ut = [Math.cos(th), -Math.sin(th)], Li = (xg - 6) / ui[0], Lt = Math.min((W - xg - 8) / ut[0], th > 0 ? (S1[1] - 8) / Math.sin(th) : 1e4);
+        seg(g, xg, yc - ap, xg, yc + ap, C.mut, 1.6, [5, 4]);
+        [S1, S2].forEach(function(S){
+          seg(g, S[0] - 40, S[1], S[0] + 46, S[1], C.line, 1, [3, 3]);
+          fleche(g, S[0] - Li * ui[0], S[1] - Li * ui[1], S[0] - Li * .45 * ui[0], S[1] - Li * .45 * ui[1], C.ink, 1.3, 6); seg(g, S[0] - Li * .45 * ui[0], S[1] - Li * .45 * ui[1], S[0], S[1], C.ink, 1.3);
+          fleche(g, S[0], S[1], S[0] + Lt * .6 * ut[0], S[1] + Lt * .6 * ut[1], C.mesure, 1.5, 6); seg(g, S[0] + Lt * .6 * ut[0], S[1] + Lt * .6 * ut[1], S[0] + Lt * ut[0], S[1] + Lt * ut[1], C.mesure, 1.5);
+        });
+        var di = ap * Math.sin(ii), dt = ap * Math.sin(th), H1 = [S1[0] - di * ui[0], S1[1] - di * ui[1]], H2 = [S2[0] + dt * ut[0], S2[1] + dt * ut[1]];
+        seg(g, S2[0], S2[1], H1[0], H1[1], C.onde, 1.2, [3, 3]); seg(g, S1[0], S1[1], H2[0], H2[1], C.repere, 1.2, [3, 3]);
+        seg(g, H1[0], H1[1], S1[0], S1[1], C.onde, 4); seg(g, S2[0], S2[1], H2[0], H2[1], C.repere, 4);
+        g.beginPath(); g.arc(S2[0], S2[1], 32, Math.PI - ii, Math.PI); g.strokeStyle = C.ink; g.lineWidth = 1.2; g.stroke(); txt(a, 'i', S2[0] - 44 * Math.cos(ii / 2), S2[1] + 44 * Math.sin(ii / 2) + 4, C.ink, fs, 'center', true, true);
+        g.beginPath(); g.arc(S1[0], S1[1], 30, Math.min(-th, 0), Math.max(-th, 0)); g.strokeStyle = C.mesure; g.lineWidth = 1.2; g.stroke(); txt(a, 'θ', S1[0] + 34, S1[1] - (th > 0 ? 5 : -12), C.mesure, fs, 'left', true, true);
+        seg(g, S1[0], S1[1], S2[0], S2[1], C.ink, 2.2);   // le pas a = S1S2, hypoténuse des deux triangles rectangles
+        point(a, S1[0], S1[1], C.ink); point(a, S2[0], S2[1], C.ink); point(a, H1[0], H1[1], C.onde); point(a, H2[0], H2[1], C.repere);
+        txt(a, 'S_1', S1[0] + 5, S1[1] - 7, C.ink, fs, 'left', true, true); txt(a, 'S_2', S2[0] + 5, S2[1] + fs + 4, C.ink, fs, 'left', true, true);
+        txt(a, 'H_1', H1[0] - 6, H1[1] - 6, C.onde, fs, 'right', true, true); txt(a, 'H_2', H2[0] + 6, H2[1] + fs + 2, C.repere, fs, 'left', true, true);
+        txt(a, 'a', xg + 7, yc + 4, C.ink, fs, 'left', true, true);
+        txt(a, 'réseau', xg, yc + ap + fs + 2, C.mut, fs - 1, 'center', false, true);
+        txt(a, 'δ = S_2H_2 − H_1S_1 = a(sin θ − sin i)', 8, y1, C.ink, fs, 'left', true, false, W - 14);
+        var dv = Math.sin(th) - Math.sin(ii);
+        txt(a, 'i = ' + Math.round(ii / R) + '°, θ = ' + Math.round(th / R) + '° : δ = ' + (dv < 0 ? '−' : '') + nb(Math.abs(dv), 2) + ' a', 8, y2, C.mut, fs, 'left', false, false, W - 14);
+        return;
+      }
+      if(m === 'N'){
+        var N; if(a.manuel) N = Math.round(a.v); else { N = t < 5 ? 2 : t < 10 ? 5 : 20; majCurseur(a, N); }
+        var rap = 10 / 3, xl = 14, xr = W - 14, yb2 = Math.round(H * .56), yt2 = Math.round(H * .1), cf = 'rgb(' + spectre(600).join(',') + ')';
+        var X = function(sv){ return (xl + xr) / 2 + sv * (xr - xl) / 2; }, Y = function(v){ return yb2 - v * (yb2 - yt2); };
+        var In = function(sv){ var ph = TAU * rap * sv, q = Math.sin(ph / 2); if(Math.abs(q) < 1e-5) return 1; var v = Math.sin(N * ph / 2) / (N * q); return v * v; };
+        seg(g, xl, yb2, xr, yb2, C.line, 1);
+        courbe(g, xl, xr, function(x){ return Y(In((x - (xl + xr) / 2) / ((xr - xl) / 2))); }, C.onde, 1.9, .5);
+        for(var pp = -3; pp <= 3; pp++){ seg(g, X(pp * .3), yb2, X(pp * .3), yb2 + 3, C.mut, 1); txt(a, pp === 0 ? 'p = 0' : String(pp).replace('-', '−'), X(pp * .3), yb2 + fs + 3, C.mut, fs - 1.5, 'center'); }
+        txt(a, 'I', xl, yt2 + 2, C.mut, fs, 'left', true); txt(a, 'sin θ', xr, yb2 - 5, C.mut, fs - 1, 'right', false, true);
+        var ye = yb2 + fs + 12, he = Math.round(H * .11);
+        g.fillStyle = '#000'; g.fillRect(xl, ye, xr - xl, he);
+        for(var px = xl; px < xr; px += 1){ g.fillStyle = cf; g.globalAlpha = Math.min(1, In((px + .5 - (xl + xr) / 2) / ((xr - xl) / 2)) * 1.6); g.fillRect(px, ye, 1.1, he); }
+        g.globalAlpha = 1;
+        txt(a, N <= 2 ? 'N = 2 : franges larges, comme Young' : N < 10 ? 'N = ' + N + ' : les maxima s\'affinent' : 'N = ' + N + ' : pics fins, aux mêmes endroits', 8, y1, C.ink, fs, 'left', true, false, W - 14);
+        txt(a, 'maxima en sin θ_p = pλ/a (ici λ/a = 0,30)', 8, y2, C.mut, fs, 'left', false, false, W - 14);
+        return;
+      }
+      // ordres : directions des maxima
+      var sp = p.montre === 'spectre', nn; if(a.manuel) nn = a.v; else { nn = p.n || (sp ? 750 : t < 5.5 ? 300 : t < 11 ? 500 : 800); majCurseur(a, nn); }
+      var pas = 1e6 / nn, inc = (p.i || 0) * R, lams = sp ? [450, 550, 650] : [p.lam || 600], cpt = p.montre === 'compte', omax = 6;
+      if(!a.manuel){ if(cpt) omax = Math.floor(t / 2); else if(sp || p.n) omax = t < 2.5 ? 0 : t < 5.5 ? 1 : 6; }   // les ordres apparaissent l'un après l'autre
+      var gx = Math.round(W * .3), cy2 = Math.round(H * .44), hh = Math.round(H * .34), ybas = y1 - fs * 2 - 6;
+      seg(g, 6, cy2, W - 6, cy2, C.line, 1, [4, 4]);
+      seg(g, gx, cy2 - hh, gx, cy2 + hh, C.ink, 2); for(var yy = cy2 - hh; yy <= cy2 + hh; yy += 6) seg(g, gx - 3, yy, gx + 3, yy, C.ink, 1);
+      [-.5, 0, .5].forEach(function(q){ var P = [gx, cy2 + q * hh], L = (gx - 6) / Math.cos(inc); fleche(g, P[0] - L * Math.cos(inc), P[1] + L * Math.sin(inc), P[0] - 6 * Math.cos(inc), P[1] + 6 * Math.sin(inc), C.ink, 1.3, 6); });
+      var th1 = null, K = 0, Kv = 0, omn = 0, omx = 0;
+      for(var oo = -9; oo <= 9; oo++) if(Math.abs(Math.sin(inc) + oo * lams[0] / pas) <= 1){ K++; if(Math.abs(oo) <= omax) Kv++; omn = Math.min(omn, oo); omx = Math.max(omx, oo); }
+      lams.forEach(function(lm, q){
+        var cl = 'rgb(' + spectre(lm).join(',') + ')';
+        for(var o = -6; o <= 6; o++){
+          var sv = Math.sin(inc) + o * lm / pas; if(Math.abs(sv) > 1 || Math.abs(o) > omax) continue;
+          var tp = Math.asin(sv), Rr = Math.min((W - gx - 12) / Math.cos(tp), Math.abs(sv) > 1e-3 ? (sv > 0 ? cy2 - fs - 5 : ybas - cy2) / Math.abs(sv) : 1e4);
+          if(o === 1 && q === (sp ? 1 : 0)) th1 = tp;
+          var ex = gx + Rr * Math.cos(tp), ey = cy2 - Rr * Math.sin(tp), blanc = sp && o === 0, dk = blanc ? (q - 1) * 2 : 0, ox = dk * Math.sin(tp), oy = dk * Math.cos(tp);   // ordre 0 en lumière blanche : les trois couleurs côte à côte
+          if(!C.sombre && !blanc) seg(g, gx, cy2, ex, ey, 'rgba(0,0,0,.28)', 3);
+          seg(g, gx + ox, cy2 + oy, ex + ox, ey + oy, cl, 2);
+          if(q === (sp ? 1 : 0)) txt(a, o === 0 ? 'p = 0' : String(o).replace('-', '−'), ex - 3, ey + (tp < -.05 ? fs + 1 : tp > .05 ? -3 : -5), C.ink, fs - 1, 'right', true, true);
+        }
+      });
+      txt(a, 'réseau', gx, cy2 - hh - 5, C.mut, fs - 1, 'center', false, true);
+      if(th1 != null && !sp && !cpt && !p.i){ g.beginPath(); g.arc(gx, cy2, 46, -th1, 0); g.strokeStyle = C.mesure; g.lineWidth = 1.4; g.stroke(); txt(a, 'θ_1', gx + 50, cy2 - 46 * Math.sin(th1 / 2) + 5, C.mesure, fs, 'left', true, true); }
+      if(sp){ txt(a, 'lumière', 6, cy2 + hh * .5 + fs + 8, C.mut, fs - 1, 'left', false, true); txt(a, 'blanche', 6, cy2 + hh * .5 + fs * 2 + 9, C.mut, fs - 1, 'left', false, true); txt(a, 'ordre 0 : blanc (couleurs superposées)', 8, y1, C.ink, fs, 'left', true, false, W - 14); txt(a, 'autres ordres : le rouge est le plus dévié', 8, y2, C.mut, fs, 'left', false, false, W - 14); }
+      else if(cpt){
+        txt(a, Kv < K ? Kv + (Kv > 1 ? ' maxima' : ' maximum') + ' pour l\'instant…' : 'ordres ' + String(omn).replace('-', '−') + ' à ' + omx + ' : ' + K + ' maxima en tout', 8, y1, C.ink, fs, 'left', true, false, W - 14);
+        txt(a, p.i ? 'il faut |sin θ_p| ≤ 1' : '|sin θ_p| ≤ 1 donc |p| ≤ a/λ = ' + nb(pas / lams[0], 1), 8, y2, C.mut, fs, 'left', false, false, W - 14);
+      }
+      else {
+        txt(a, p.i ? 'a(sin θ_p − sin i) = pλ, avec i = ' + p.i + '°' : 'sin θ_p = pλ/a' + (th1 == null ? '' : ' : θ_1 = ' + nb(th1 / R, 1) + '°'), 8, y1, C.ink, fs, 'left', true, false, W - 14);
+        txt(a, 'n = ' + Math.round(nn) + ' /mm : a = ' + nb(pas / 1000, 2) + ' µm ; λ = ' + lams[0] + ' nm', 8, y2, C.mut, fs, 'left', false, false, W - 14);
+      }
     }
   };
 
