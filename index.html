@@ -15844,7 +15844,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 516;
+const APP_BUILD = 517;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -27726,6 +27726,27 @@ const JURY_DATA = [
    text:"Synthèse : les erreurs sur les torseurs persistent d'une année sur l'autre : point d'écriture oublié, confusion entre torseur cinématique ($\\vec\\Omega$, $\\vec V$) et torseur cinétique ($m\\vec V_G$, moment cinétique), changement de point d'un moment mal maîtrisé. Rappel : $\\vec M(B)=\\vec M(A)+\\vec{BA}\\wedge\\vec R$."},
   {concours:'ccinp', year:2026, subject:'si', theme:'Méthode & rédaction', type:'citation',
    text:"Conclusion trop souvent absente, ou bien présente alors que le calcul n'a pas été effectué !"},
+  /* ——— CCINP TSI 2026 — TP oral de SII et oral de physique-chimie ; CCINP TSI 2024 — écrit de modélisation — source : https://www.concours-commun-inp.fr/_resource/annales%20oraux/TSI/2026/Rapport%20Epreuves%20Orales%20TSI%202026%20-%20Sciences%20Industrielles%20V04_VF.pdf?download=true ; https://www.concours-commun-inp.fr/_resource/annales%20oraux/TSI/2026/Rapport%20Epreuves%20Orales%20TSI%202026%20-%20Physique-Chimie%20V03_VF.pdf?download=true ; https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2024/TSI/Rapport%20Epreuves%20%C3%A9crites%20TSI%202024%20-%20Mod%C3%A9lisation%20-%20VF.pdf?download=true ——— */
+  {concours:'ccinp', year:2026, subject:'si', theme:'Chaîne de puissance', type:'citation',
+   text:"Les chaînes d’information et de puissance sont mal différenciées et les flux qui les traversent sont fréquemment confondus (par exemple : tension alternative confondue avec tension continue de batterie, ou mention de « batterie triphasée »)."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Informatique & numérique', type:'citation',
+   text:"Les connaissances théoriques fondamentales présentent des fragilités récurrentes : méconnaissance du fonctionnement du codeur absolu (contrairement au codeur incrémental, mieux assimilé), du potentiomètre, de la jauge de déformation, du pont de Wheatstone et de l’amplificateur d’instrumentation."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Chaîne de puissance', type:'citation',
+   text:"En génie électrique, les confusions sont nombreuses : hacheur/redresseur, modulateur de machine à courant continu/onduleur triphasé, et méconnaissance des quadrants de fonctionnement des machines électriques."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Liaisons & schéma cinématique', type:'citation',
+   text:"Le graphe des liaisons est régulièrement confondu avec le schéma cinématique. Si les candidats parviennent à nommer les liaisons, leur schématisation demeure mal maîtrisée (vocabulaire des axes, classes d’équivalence)."},
+  {concours:'ccinp', year:2026, subject:'si', theme:'Informatique & numérique', type:'citation',
+   text:"On relève toutefois une confusion récurrente entre l’itération sur les indices d’une liste (for i in range(len(L))) et l’itération directe sur ses éléments (for i in L)."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Mécanique', type:'citation',
+   text:"L'énoncé du TMC (Théorème du Moment Cinétique) pour un solide en rotation autour d'un axe fixe n'est pas toujours connu des candidats."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Ondes', type:'citation',
+   text:"Il est choquant que les candidats associent rarement objet au foyer / image à l'infini ou objet à l'infini / image au foyer."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Ondes', type:'citation',
+   text:"La réflexion totale est souvent correctement expliquée qualitativement, mais son utilisation quantitative est malheureusement trop souvent erronée."},
+  {concours:'ccinp', year:2026, subject:'physique', theme:'Chimie', type:'citation',
+   text:"En thermochimie, un bilan d’énergie est associé à un tableau d’avancement : il est nécessaire de relier rigoureusement la quantité de matière de l’un des réactifs à l’avancement de la réaction."},
+  {concours:'ccinp', year:2024, subject:'maths', theme:'Algèbre linéaire', type:'citation',
+   text:"Les hypothèses du théorème spectral ne sont pas connues correctement pour une proportion encore trop importante des candidats, notamment le caractère réel de la matrice."},
 ];
 
 const JURY_THEMES_BY_SUBJECT = {
