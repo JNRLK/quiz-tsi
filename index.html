@@ -1077,6 +1077,14 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
      latéralement. Elle défile désormais dans son propre cadre. */
   mjx-container[jax="CHTML"][display="true"]{overflow-x:auto; overflow-y:hidden; max-width:100%}
   mjx-container{max-width:100%}
+  /* Délimiteurs et flèches extensibles (\big|, \left|…\right|, cases, \overline, \overrightarrow…) : MathJax étire
+     la glyphe de raccord 500 fois (transform:scaleY/scaleX(500)) et la rogne par overflow:clip. Pendant le retournement
+     3D d'une flashcard, WebKit (Safari, et tout navigateur sur iPad/iPhone) ignore ce rognage : la page avale plusieurs
+     Go en quelques secondes et l'onglet est tué (« Can't open this page », iPad, 15/12/2026). Même rognage, par des
+     moyens que WebKit respecte : overflow:hidden en vertical (rendu identique au pixel), clip-path en horizontal
+     (overflow:hidden y amincissait le trait de \overline). */
+  mjx-container mjx-stretchy-v > mjx-ext{overflow:hidden !important}
+  mjx-container mjx-stretchy-h > mjx-ext{overflow:visible !important; clip-path:inset(-1em 0)}
 
   /* Encoche et coins arrondis : viewport-fit=cover rend la page responsable de ses marges
      latérales, or seuls le haut et le bas étaient traités. */
@@ -15863,7 +15871,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 519;
+const APP_BUILD = 520;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
