@@ -8788,6 +8788,10 @@ const TIKZ_IMG = {
   si_ener_trans:[166,73,'1d001e98'],
   si_ener_vis:[291,212,'9c833c9f'],
   si_entraxe_exterieur:[230,249,'41f6b8cb'],
+  si_epi_c_3sat:[189,192,'ef76e0c2'],
+  si_epi_c_deux_entrees:[231,269,'68fd50ce'],
+  si_epi_c_p1_fixe:[234,269,'1a3aab97'],
+  si_epi_c_ps_fixe:[231,269,'e2d39469'],
   si_epi_reducteur:[277,273,'f3b5f64f'],
   si_mas_bilan:[397,313,'1d96ef88'],
   si_mas_c_bilan:[272,213,'1e00a03f'],
@@ -12318,22 +12322,37 @@ const QUESTIONS = [
 {topic:"si_transmission",mode:"flash",q:"Système pignon-crémaillère : donne la loi entrée-sortie cinématique.",answer:"<b>$V_{\\text{crémaillère}}=R\\,\\omega_{\\text{pignon}}$</b>, où $R$ est le rayon primitif du pignon.",exp:"C'est un engrenage cylindrique dont l'une des roues aurait un rayon infini ; la relation vient du roulement sans glissement au contact. Exemple : direction automobile.",qfig:{tikz:'si_pignon_cremaillere',window:[0,10,0,3],size:220,items:[{label:"\\text{pignon et crémaillère}",at:[5,1.5],place:"center"}]}},
 {topic:"si_transmission",mode:"flash",q:"Poulies-courroie sans glissement : que vaut $\\dfrac{\\omega_{2/0}}{\\omega_{1/0}}$ ?",qfig:{window:[-1.3,4.9,-1.8,1.9],size:340,items:[{circle:{c:[0,0],r:0.8}},{circle:{c:[3.2,0],r:1.4}},{segment:[[-0.15,0.786],[2.937,1.375]]},{label:'\\text{courroie}',at:[1.4,1.55],place:'center'},{segment:[[2.937,-1.375],[-0.15,-0.786]]},{point:[0,0],label:'O_1',at:'aboveleft'},{point:[3.2,0],label:'O_2',at:'aboveright'},{segment:[[0,0],[-0.8,0]],dash:true,label:'R_1',at:'below'},{segment:[[3.2,0],[4.6,0]],dash:true,label:'R_2',at:'below'}]},answer:"<b>$\\dfrac{\\omega_{2/0}}{\\omega_{1/0}}=+\\dfrac{R_1}{R_2}$</b> : les deux poulies tournent dans le même sens.",exp:"La courroie est inextensible, donc sa vitesse est la même sur les deux poulies : $R_1\\,\\omega_{1/0}=R_2\\,\\omega_{2/0}$. Le non-glissement exige une tension suffisante, d'où le galet tendeur.",fig:{window:[-1.3,4.9,-1.8,1.9],size:340,items:[{circle:{c:[0,0],r:0.8}},{circle:{c:[3.2,0],r:1.4}},{vector:[[-0.15,0.786],[2.937,1.375]]},{label:'\\text{courroie}',at:[1.4,1.55],place:'center'},{vector:[[2.937,-1.375],[-0.15,-0.786]]},{point:[0,0],label:'O_1',at:'aboveleft'},{point:[3.2,0],label:'O_2',at:'aboveright'},{segment:[[0,0],[-0.8,0]],dash:true,label:'R_1',at:'below'},{segment:[[3.2,0],[4.6,0]],dash:true,label:'R_2',at:'below'}]}},
 {topic:"si_transmission",mode:"flash",q:"Roues de friction : à quelle condition la transmission par adhérence est-elle assurée ?",answer:"Il faut <b>l'absence de glissement</b> au contact, soit <b>$T\\le f\\,N$</b> avec $N$ l'effort presseur et $f$ le facteur d'adhérence.",exp:"Au-delà, les roues patinent et le rapport des vitesses n'est plus assuré. On passe aux engrenages, qui transmettent par obstacle, dès que l'effort devient important.",fig:{tikz:'si_roues_friction',window:[0,10,0,3],size:220,items:[{label:"\\text{roues de friction}",at:[5,1.5],place:"center"}]}},
-{topic:"si_transmission",mode:"flash",q:"Qu'est-ce qu'un train épicycloïdal et quels sont ses trois arbres coaxiaux ?",answer:"C'est un train dont <b>l'axe du satellite est mobile</b> ; ses trois arbres coaxiaux sont <b>les deux planétaires et le porte-satellite</b>.",exp:"Le satellite engrène avec les deux planétaires tout en tournant autour d'un axe porté par le porte-satellite. Intérêt : forte réduction sous un faible encombrement.<br>Sur le schéma : <b>1</b> planétaire intérieur, <b>2</b> satellite, <b>3</b> couronne (le second planétaire), <b>PS</b> porte-satellite (l'arbre qui porte l'axe mobile du satellite).",fig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
-{topic:"si_transmission",mode:"flash",q:"Énonce la relation de Willis pour un train épicycloïdal de planétaires $A$ et $B$.",answer:"<b>$\\lambda_0=\\dfrac{\\omega_{A/0}-\\omega_{\\text{ps}/0}}{\\omega_{B/0}-\\omega_{\\text{ps}/0}}$</b>, où $\\lambda_0$ est la raison basique et ps le porte-satellite.",exp:"On l'obtient en se plaçant dans le repère du porte-satellite, où le train devient simple : $\\lambda_0$ se calcule alors comme un rapport de train simple, signe compris.",fig:{"window": [-2.72, 2.72, -3, 2.72], "size": 300, "items": [{"circle": {"c": [0, 0], "r": 2.1}}, {"circle": {"c": [0, 0], "r": 2.32}}, {"circle": {"c": [0, 0], "r": 0.85}}, {"segment": [[-0.16, 0], [0.16, 0]]}, {"segment": [[0, -0.16], [0, 0.16]]}, {"label": "1", "at": [0, 0], "place": "center"}, {"circle": {"c": [0, 1.5], "r": 0.62}}, {"segment": [[-0.16, 1.5], [0.16, 1.5]]}, {"segment": [[0, 1.34], [0, 1.66]]}, {"label": "2", "at": [0, 1.5], "place": "center"}, {"segment": [[0, 0], [0, 1.5]]}, {"point": [0, 0]}, {"label": "3", "at": [0, 2.32], "place": "above"}, {"label": "PS", "at": [0.14, 0.6], "place": "right"}, {"label": "\\text{planétaires 1 et 3, } PS \\text{ : coaxiaux}", "at": [0, -2.6], "place": "below"}]}},
-{topic:"si_transmission",mode:"flash",q:"Train épicycloïdal : comment l'utilise-t-on comme simple réducteur ?",answer:"On <b>bloque un des trois arbres</b>, le plus souvent un planétaire sur le bâti : la relation de Willis donne alors la sortie.",exp:"Le train a deux mobilités : bloquer un arbre n'en laisse qu'une, et $\\omega=0$ pour cet arbre réduit la relation de Willis à un rapport direct.",fig:{tikz:'si_epi_reducteur',window:[0,10,0,3],size:220,items:[{label:"\\text{train épicycloïdal, couronne bloquée}",at:[5,1.5],place:"center"}]},qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
-{topic:"si_transmission",mode:"flash",q:"Train épicycloïdal : quelle méthode ramène son calcul à celui d'un train simple ?",answer:"On se place dans le <b>repère lié au porte-satellite</b> : les axes de toutes les roues y sont fixes, on calcule alors la raison comme pour un train simple.",exp:"Toutes les vitesses doivent alors s'écrire par rapport au porte-satellite, jamais par rapport au bâti ; on revient au bâti par composition des mouvements. Méthode imposée aux questions 5 et 8 du DS.",fig:{"window": [-2.72, 2.72, -3, 2.72], "size": 300, "items": [{"circle": {"c": [0, 0], "r": 2.1}}, {"circle": {"c": [0, 0], "r": 2.32}}, {"circle": {"c": [0, 0], "r": 0.85}}, {"segment": [[-0.16, 0], [0.16, 0]]}, {"segment": [[0, -0.16], [0, 0.16]]}, {"label": "1", "at": [0, 0], "place": "center"}, {"circle": {"c": [0, 1.5], "r": 0.62}}, {"segment": [[-0.16, 1.5], [0.16, 1.5]]}, {"segment": [[0, 1.34], [0, 1.66]]}, {"label": "2", "at": [0, 1.5], "place": "center"}, {"segment": [[0, 0], [0, 1.5]]}, {"point": [0, 0]}, {"label": "3", "at": [0, 2.32], "place": "above"}, {"label": "PS", "at": [0.14, 0.6], "place": "right"}, {"label": "\\text{planétaires 1 et 3, } PS \\text{ : coaxiaux}", "at": [0, -2.6], "place": "below"}]}},
-{topic:"si_transmission",mode:"flash",q:"La raison $\\lambda_0$ d'un train épicycloïdal est-elle son rapport de transmission ?",answer:"Non : $\\lambda_0$ se calcule <b>dans le repère du porte-satellite</b> ; le rapport entrée-sortie par rapport au bâti s'en déduit par la relation de Willis.",exp:"Confondre les deux est l'erreur classique. Sur la poulie Redex du DS, $\\lambda_0\\simeq 1{,}195$ alors que le rapport entrée-sortie vaut $\\omega_{3/0}/\\omega_{1/0}\\simeq 0{,}163$.",fig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
-{topic:"si_transmission",mode:"flash",q:"Écris la relation de Willis sous sa forme développée (dite de Ravigneaux).",answer:"<b>$\\omega_{A/0}-\\lambda_0\\,\\omega_{B/0}+(\\lambda_0-1)\\,\\omega_{\\text{ps}/0}=0$</b>, où $\\lambda_0$ est la raison basique et ps le porte-satellite.",exp:"Elle s'obtient en multipliant en croix la relation de Willis. Son intérêt : sans dénominateur, elle reste valable même quand $\\omega_{B/0}=\\omega_{\\text{ps}/0}$. Voir la question 8 du DS.",fig:{"window": [-2.72, 2.72, -3, 2.72], "size": 300, "items": [{"circle": {"c": [0, 0], "r": 2.1}}, {"circle": {"c": [0, 0], "r": 2.32}}, {"circle": {"c": [0, 0], "r": 0.85}}, {"segment": [[-0.16, 0], [0.16, 0]]}, {"segment": [[0, -0.16], [0, 0.16]]}, {"label": "1", "at": [0, 0], "place": "center"}, {"circle": {"c": [0, 1.5], "r": 0.62}}, {"segment": [[-0.16, 1.5], [0.16, 1.5]]}, {"segment": [[0, 1.34], [0, 1.66]]}, {"label": "2", "at": [0, 1.5], "place": "center"}, {"segment": [[0, 0], [0, 1.5]]}, {"point": [0, 0]}, {"label": "3", "at": [0, 2.32], "place": "above"}, {"label": "PS", "at": [0.14, 0.6], "place": "right"}, {"label": "\\text{planétaires 1 et 3, } PS \\text{ : coaxiaux}", "at": [0, -2.6], "place": "below"}]}},
-{topic:"si_transmission",mode:"flash",q:"Comment vérifier une relation de Willis écrite sous forme développée ?",answer:"La <b>somme de ses trois coefficients doit être nulle</b> : si les trois arbres tournent à la même vitesse, l'ensemble se comporte comme un bloc rigide.",exp:"Sur $\\omega_{A/0}-\\lambda_0\\,\\omega_{B/0}+(\\lambda_0-1)\\,\\omega_{\\text{ps}/0}=0$ : $1-\\lambda_0+\\lambda_0-1=0$. Vérification menée à la question 8 du DS."},
-{topic:"si_transmission",mode:"flash",q:"Train épicycloïdal planétaire-satellite-couronne de même module : quelle relation lie les $Z$ ?",answer:"<b>$Z_{\\text{couronne}}=Z_{\\text{planétaire}}+2\\,Z_{\\text{satellite}}$</b> : c'est la condition d'entraxe du train.",exp:"Elle traduit que l'axe du satellite est à la même distance de l'axe principal pour les deux engrènements. Avec un satellite double, elle devient $Z_3=Z_1+Z_{2'}+Z_{2''}$ (question 7 du DS).",fig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
-{topic:"si_transmission",mode:"flash",q:"Engrènement intérieur d'un pignon 1 dans une couronne 2 : que vaut l'entraxe $a$ ?",answer:"<b>$a=R_2-R_1=\\dfrac{m\\,(Z_2-Z_1)}{2}$</b> : pour un contact intérieur, l'entraxe est une différence de rayons, pas une somme.",exp:"Les deux centres sont du même côté du point primitif. Formule indispensable pour placer l'axe d'un satellite roulant dans une couronne, comme à la question 7 du DS.",qfig:{window:[-3.3,3.4,-3.1,3.1],size:320,items:[{circle:{c:[0,0],r:2.2}},{circle:{c:[1.3,0],r:0.9}},{point:[0,0],label:'O_2',at:'belowleft'},{point:[1.3,0],label:'O_1',at:'belowright'},{segment:[[0,0],[1.3,0]]},{label:'a',at:[0.65,0],place:'above'},{segment:[[1.3,0],[1.816,0.737]],dash:true},{label:'R_1',at:[1.558,0.369],place:'right'},{segment:[[0,0],[-1.414,1.685]],dash:true},{label:'R_2',at:[-0.707,0.842],place:'aboveright'},{point:[2.2,0],label:'I',at:'right'},{label:'1',at:[1.3,0.45],place:'center'},{label:'2',at:[-0.35,-1.85],place:'center'}]}},
-{topic:"si_transmission",mode:"flash",q:"Qu'est-ce qu'un satellite double et quelle égalité impose-t-il ?",answer:"C'est un satellite formé de <b>deux roues dentées solidaires</b> montées sur le même axe : un seul solide, donc $\\omega_{2'/\\text{ps}}=\\omega_{2''/\\text{ps}}$.",exp:"Ne jamais leur attribuer deux vitesses différentes. Il permet deux engrènements de rapports distincts : c'est ce qui fait la poulie Redex de la partie B du DS.",fig:{tikz:'si_satellite_double',window:[0,10,0,3],size:220,items:[{label:"\\text{train à satellite double}",at:[5,1.5],place:"center"}]}},
-{topic:"si_transmission",mode:"flash",q:"Pourquoi un satellite double permet-il d'obtenir de très grandes réductions ?",answer:"Ses deux engrènements rendent la raison $\\lambda_0$ <b>très proche de 1</b> ; or la réduction fait apparaître <b>$\\lambda_0-1$ au dénominateur</b> et explose alors.",exp:"Poulie Redex du DS : $\\lambda_0=962/805$ donne une réduction de $1/6{,}1$ ; avec $Z_{4b}=27$ au lieu de 23 elle atteindrait $1/57$, avec des roues de tailles comparables.",qfig:{tikz:'si_satellite_double',window:[0,10,0,3],size:220,items:[{label:"\\text{train à satellite double}",at:[5,1.5],place:"center"}]}},
 {topic:"si_transmission",mode:"flash",q:"Comment justifier proprement le signe du rapport d'un engrènement ?",answer:"On écrit le <b>roulement sans glissement au point primitif</b> $I$ : $\\vec{V}(I\\in i/0)=\\vec{V}(I\\in j/0)$, après avoir orienté $\\vec{O_iI}$ et $\\vec{O_jI}$. La projection donne $R_i\\,\\omega_i = -R_j\\,\\omega_j$ pour un contact <b>extérieur</b>, soit $\\dfrac{\\omega_j}{\\omega_i} = -\\dfrac{R_i}{R_j} = -\\dfrac{Z_i}{Z_j}$ ; le signe devient $+$ pour un contact <b>intérieur</b> (couronne).",exp:"Centres de part et d'autre de $I$ (contact extérieur) : signe moins. Centres du même côté (couronne) : signe plus. Justification exigée à la question 8 du DS.",fig:{window:[-1.4,4.6,-2.0,2.4],size:340,items:[{circle:{c:[0,0],r:1}},{circle:{c:[2.6,0],r:1.6}},{point:[0,0],label:'O_1',at:'aboveleft'},{point:[2.6,0],label:'O_2',at:'aboveright'},{segment:[[0,0],[0,-1]],dash:true,label:'R_1',at:'left'},{segment:[[2.6,0],[2.6,-1.6]],dash:true,label:'R_2',at:'right'},{vector:[[-0.7,1],[0.7,1]],label:'\\omega_1',at:'above'},{vector:[[3.4,1.6],[1.8,1.6]],label:'\\omega_2',at:'above'}]}},
 {topic:"si_transmission",mode:"flash",q:"Dans un train d'engrenages, qu'appelle-t-on roue menante et roue menée ?",qfig:{window:[-1.6,3.7,-1.75,1.0],size:300,items:[{circle:{c:[0,0],r:0.55}},{circle:{c:[1.5,0],r:0.95}},{point:[0,0]},{point:[1.5,0]},{label:"1",at:[0,-0.72],place:"below"},{label:"2",at:[1.5,-1.12],place:"below"},{vector:[[-1.35,0],[-0.62,0]],label:"\\text{entrée}",at:"above"},{vector:[[2.52,0],[3.25,0]],label:"\\text{sortie}",at:"above"}]},answer:"La <b>menante</b> entraîne, la <b>menée</b> est entraînée : on les repère en suivant le flux de puissance, de l'entrée vers la sortie.",exp:"Sur un arbre intermédiaire, la roue qui reçoit le mouvement est menée et le pignon qui le transmet est menant. Ce sont eux qui remplissent $\\prod Z_{\\text{menantes}}$ et $\\prod Z_{\\text{menées}}$.",fig:{window:[-1.6,3.7,-1.75,1.0],size:300,items:[{circle:{c:[0,0],r:0.55}},{circle:{c:[1.5,0],r:0.95}},{point:[0,0]},{point:[1.5,0]},{label:"\\text{menante}",at:[0,-0.72],place:"below"},{label:"\\text{menée}",at:[1.5,-1.12],place:"below"},{vector:[[-1.35,0],[-0.62,0]],label:"\\text{entrée}",at:"above"},{vector:[[2.52,0],[3.25,0]],label:"\\text{sortie}",at:"above"}]}},
 {topic:"si_transmission",mode:"flash",q:"Quelle différence entre loi entrée-sortie géométrique et loi entrée-sortie cinématique ?",answer:"La <b>géométrique relie les positions</b>, la <b>cinématique relie les vitesses</b> ; on passe de la première à la seconde en <b>dérivant par rapport au temps</b>.",exp:"Les deux sont exigibles. La géométrique s'obtient par une fermeture géométrique, la cinématique par une fermeture cinématique ou par les rapports d'engrènement."},
-{topic:"si_transmission",mode:"flash",q:"Combien de mobilités possède un train épicycloïdal dont aucun arbre n'est bloqué ?",answer:"<b>Deux</b> : la relation de Willis est une seule équation reliant les <b>trois</b> vitesses des deux planétaires et du porte-satellite.",exp:"Il faut donc imposer deux des trois vitesses : d'où l'emploi en différentiel ou en organe débrayable. Résultat retrouvé par $m=4-2=2$ à la question 7 du DS.",qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
+{topic:"si_transmission",mode:"flash",q:"Qu'est-ce qu'un train épicycloïdal et quels sont ses trois arbres coaxiaux ?",answer:"C'est un train dont <b>l'axe du satellite est mobile</b> ; ses trois arbres coaxiaux sont <b>les deux planétaires et le porte-satellite</b>.",exp:"Le satellite engrène avec les deux planétaires tout en tournant autour d'un axe porté par le porte-satellite. Intérêt : forte réduction sous un faible encombrement.<br>Sur le schéma : <b>1</b> planétaire intérieur, <b>2</b> satellite, <b>3</b> couronne (le second planétaire), <b>PS</b> porte-satellite (l'arbre qui porte l'axe mobile du satellite).",fig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
+{topic:"si_transmission",mode:"flash",q:"Dans un train épicycloïdal, qu'appelle-t-on le satellite ?",answer:"La roue dentée dont <b>l'axe n'est pas fixe</b> : il est porté par le porte-satellite et tourne autour de l'axe principal.",exp:"Sur la figure, c'est la roue $2$ : son centre $O_2$ décrit un cercle autour de $O$, alors que $1$, $3$ et $\\mathrm{PS}$ tournent autour de l'axe fixe passant par $O$. Au programme de TSI1 (transmetteurs de puissance, S1).",qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]},anim:{s:"epi",mode:"satellite",alt:"Animation : le satellite 2 tourne sur lui-même et son axe O2 tourne autour de O.",cap:"Le satellite $2$ tourne sur lui-même pendant que son axe $O_2$, porté par $\\mathrm{PS}$, décrit un cercle autour de $O$."}},
+{topic:"si_transmission",mode:"flash",q:"Dans un train épicycloïdal, qu'appelle-t-on les planétaires ?",answer:"Les deux roues dentées qui tournent <b>autour de l'axe principal</b> et engrènent avec le satellite : le <b>planétaire intérieur</b> $1$ et la <b>couronne</b> $3$.",exp:"La couronne, à denture intérieure, est un planétaire au même titre que $1$. Le satellite roule entre les deux.",qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]},anim:{s:"epi",mode:"planetaires",alt:"Animation : le planétaire 1 et la couronne 3 tournent autour du même axe fixe O.",cap:"$1$ et $3$ tournent autour du même axe fixe, qui passe par $O$ : ce sont les planétaires. Le satellite $2$ roule entre les deux."}},
 {topic:"si_transmission",mode:"flash",q:"Sur un schéma, comment distinguer le porte-satellite des deux planétaires ?",answer:"Le <b>porte-satellite ne porte aucune denture</b> : c'est la pièce coaxiale qui supporte l'axe mobile du satellite, les deux autres sont les planétaires.",exp:"Le satellite, lui, est la roue dont l'axe décrit un cercle autour de l'axe principal. Identification demandée à la question 4 du DS sur la poulie Redex.<br><b>Figure</b> (train épicycloïdal simple vu de face) : 1 et 3 sont les planétaires, roues dentées qui tournent autour de l'axe fixe $O$ (3 est la couronne, à denture intérieure) ; 2 est le satellite, en prise avec les deux ; PS, le porte-satellite, est un simple bras sans denture qui tourne autour de $O$ et porte l'axe $O_2$ du satellite.",qfig:{window:[-2.9,2.9,-2.9,2.9],size:280,items:[{circle:{c:[0,0],r:2.4}},{circle:{c:[0,0],r:1}},{circle:{c:[0,1.7],r:0.7}},{polygon:[[-0.07,0],[0.07,0],[0.07,1.7],[-0.07,1.7]]},{point:[0,0],label:"O",at:"belowleft"},{point:[0,1.7],label:"O_2",at:"aboveright"},{label:"1",at:[0.5,-0.5],place:"center"},{label:"2",at:[-0.4,1.85],place:"center"},{label:"3",at:[1.85,-1.85],place:"center"},{label:"\\mathrm{PS}",at:[0.07,0.55],place:"right"}]}},
+{topic:"si_transmission",mode:"flash",q:"Quelles sont les deux rotations du satellite d'un train épicycloïdal ?",answer:"Il tourne <b>sur son propre axe</b> ($\\omega_{2/\\mathrm{PS}}$), et cet axe <b>tourne autour de l'axe principal</b> avec le porte-satellite ($\\omega_{\\mathrm{PS}/0}$).",exp:"Image : la Lune, qui tourne sur elle-même et autour de la Terre.",qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]},anim:{s:"epi",mode:"rotations",alt:"Animation en trois temps : rotation du satellite sur son axe, puis rotation de son axe avec le porte-satellite, puis les deux.",cap:"D'abord $\\omega_{2/\\mathrm{PS}}$ seule ($\\mathrm{PS}$ immobile), puis $\\omega_{\\mathrm{PS}/0}$ seule ($2$ figé sur $\\mathrm{PS}$), enfin les deux ensemble : c'est le vrai mouvement du satellite."}},
+{topic:"si_transmission",mode:"flash",q:"Pourquoi un train épicycloïdal a-t-il souvent plusieurs satellites ?",answer:"Pour <b>équilibrer</b> le train et <b>répartir l'effort</b> sur plusieurs dentures. Cela <b>ne change rien</b> aux vitesses.",exp:"Répartis régulièrement (à $120^\\circ$ pour trois), ils annulent les efforts radiaux sur les arbres. Dans un calcul de vitesses, on n'en dessine qu'un.",qfig:{tikz:'si_epi_c_3sat',window:[0,10,0,3],size:220,items:[{label:"\\text{train à trois satellites}",at:[5,1.5],place:"center"}]},anim:{s:"epi",mode:"trois",alt:"Animation : un satellite, puis trois satellites à 120°, avec les efforts exercés sur le planétaire 1.",cap:"Un seul satellite : tout l'effort $F$ passe par un contact et pousse l'arbre de $1$. Trois satellites à $120^\\circ$ : $F/3$ chacun, résultante nulle. La vitesse de $\\mathrm{PS}$ ne change pas. Image ralentie."}},
+{topic:"si_transmission",mode:"flash",q:"Quel est l'intérêt d'un train épicycloïdal par rapport à un train simple ?",answer:"Un <b>grand rapport de réduction</b> sous un <b>faible encombrement</b>, avec l'entrée et la sortie <b>sur le même axe</b>.",exp:"Contrepartie : il est plus cher et plus délicat à réaliser. Exemples du cours : galet freineur, différentiel automobile, portail.",anim:{s:"epi",mode:"reducteur",alt:"Animation : couronne bloquée, le planétaire 1 fait 3 tours quand le porte-satellite en fait 1.",cap:"Couronne bloquée : $1$ (entrée) fait $3$ tours quand $\\mathrm{PS}$ (sortie) en fait $1$. Entrée et sortie tournent autour du même axe $O$, à l'intérieur de la couronne."}},
+{topic:"si_transmission",mode:"flash",q:"Train épicycloïdal planétaire-satellite-couronne de même module : quelle relation lie les $Z$ ?",answer:"<b>$Z_{\\text{couronne}}=Z_{\\text{planétaire}}$ $+2\\,Z_{\\text{satellite}}$</b> : c'est la condition d'entraxe du train.",exp:"Elle traduit que l'axe du satellite est à la même distance de l'axe principal pour les deux engrènements. Avec un satellite double, elle devient $Z_3=Z_1+Z_{2'}+Z_{2''}$ (question 7 du DS).",fig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
+{topic:"si_transmission",mode:"flash",q:"Engrènement intérieur d'un pignon 1 dans une couronne 2 : que vaut l'entraxe $a$ ?",answer:"<b>$a=R_2-R_1$ $=\\dfrac{m\\,(Z_2-Z_1)}{2}$</b> : pour un contact intérieur, l'entraxe est une différence de rayons, pas une somme.",exp:"Les deux centres sont du même côté du point primitif. Formule indispensable pour placer l'axe d'un satellite roulant dans une couronne, comme à la question 7 du DS.",qfig:{window:[-3.3,3.4,-3.1,3.1],size:320,items:[{circle:{c:[0,0],r:2.2}},{circle:{c:[1.3,0],r:0.9}},{point:[0,0],label:'O_2',at:'belowleft'},{point:[1.3,0],label:'O_1',at:'belowright'},{segment:[[0,0],[1.3,0]]},{label:'a',at:[0.65,0],place:'above'},{segment:[[1.3,0],[1.816,0.737]],dash:true},{label:'R_1',at:[1.558,0.369],place:'right'},{segment:[[0,0],[-1.414,1.685]],dash:true},{label:'R_2',at:[-0.707,0.842],place:'aboveright'},{point:[2.2,0],label:'I',at:'right'},{label:'1',at:[1.3,0.45],place:'center'},{label:'2',at:[-0.35,-1.85],place:'center'}]}},
+{topic:"si_transmission",mode:"flash",q:"Pourquoi la formule du train simple ne s'applique-t-elle pas directement à un train épicycloïdal ?",answer:"Parce que <b>l'axe du satellite bouge</b> par rapport au bâti, alors que cette formule suppose <b>tous les axes fixes</b>.",exp:"Le rapport $-Z_1/Z_2$ d'un engrènement relie des vitesses mesurées par rapport au solide qui porte les deux axes : ici le porte-satellite, pas le bâti.",anim:{s:"epi",mode:"axe",alt:"Animation : le train vu du bâti, puis vu depuis le porte-satellite.",cap:"Vu du bâti, l'axe $O_2$ se déplace : $N_{2/0}/N_{1/0}=-1$, et non $-Z_1/Z_2=-2$. Vu depuis $\\mathrm{PS}$, tous les axes sont fixes et la formule du train simple redevient vraie. Image ralentie."}},
+{topic:"si_transmission",mode:"flash",q:"Train épicycloïdal : quelle méthode ramène son calcul à celui d'un train simple ?",answer:"On se place dans le <b>repère lié au porte-satellite</b> : les axes de toutes les roues y sont fixes, on calcule alors la raison comme pour un train simple.",exp:"Toutes les vitesses doivent alors s'écrire par rapport au porte-satellite, jamais par rapport au bâti ; on revient au bâti par composition des mouvements. Méthode imposée aux questions 5 et 8 du DS.",fig:{"window": [-2.72, 2.72, -3, 2.72], "size": 300, "items": [{"circle": {"c": [0, 0], "r": 2.1}}, {"circle": {"c": [0, 0], "r": 2.32}}, {"circle": {"c": [0, 0], "r": 0.85}}, {"segment": [[-0.16, 0], [0.16, 0]]}, {"segment": [[0, -0.16], [0, 0.16]]}, {"label": "1", "at": [0, 0], "place": "center"}, {"circle": {"c": [0, 1.5], "r": 0.62}}, {"segment": [[-0.16, 1.5], [0.16, 1.5]]}, {"segment": [[0, 1.34], [0, 1.66]]}, {"label": "2", "at": [0, 1.5], "place": "center"}, {"segment": [[0, 0], [0, 1.5]]}, {"point": [0, 0]}, {"label": "3", "at": [0, 2.32], "place": "above"}, {"label": "PS", "at": [0.14, 0.6], "place": "right"}, {"label": "\\text{planétaires 1 et 3, } PS \\text{ : coaxiaux}", "at": [0, -2.6], "place": "below"}]}},
+{topic:"si_transmission",mode:"flash",q:"Comment définit-on la raison $\\lambda_0$ d'un train épicycloïdal ?",answer:"C'est le rapport des vitesses des deux planétaires <b>par rapport au porte-satellite</b> : $\\lambda_0=\\dfrac{\\omega_{3/\\mathrm{PS}}}{\\omega_{1/\\mathrm{PS}}}$.",exp:"C'est le rapport du train simple qu'on obtiendrait en <b>bloquant le porte-satellite</b>. Le cours de la séquence 09 la note $k$.",vig:"Le planétaire mis au numérateur est un choix : garde-le jusqu'au bout, sinon tu obtiens $1/\\lambda_0$.",anim:{s:"epi",mode:"repere",alt:"Animation : passage du repère du bâti à celui du porte-satellite, avec les vitesses des planétaires.",cap:"Glisse le curseur du bâti au porte-satellite : vu depuis $\\mathrm{PS}$, le train est simple, et $\\lambda_0=-300/600=-1/2$. Image ralentie."}},
+{topic:"si_transmission",mode:"trou",q:"Train planétaire $1$, satellite $2$, couronne $3$ : $\\lambda_0=\\dfrac{\\omega_{3/\\mathrm{PS}}}{\\omega_{1/\\mathrm{PS}}}=\\square$ (en fonction des $Z$).",answer:"$\\lambda_0=-\\dfrac{Z_1}{Z_3}$",accept:["-Z1/Z3","−Z1/Z3","-Z_1/Z_3","-(Z1/Z3)","λ0=-Z1/Z3","\\lambda_0=-\\dfrac{Z_1}{Z_3}","-\\dfrac{Z_1}{Z_3}","-Z1÷Z3"],exp:"Vu depuis $\\mathrm{PS}$, c'est un train simple : $1\\to2$ en contact extérieur ($-$), puis $2\\to3$ en contact intérieur ($+$). Le satellite se simplifie : $\\lambda_0=-\\dfrac{Z_1}{Z_2}\\cdot\\dfrac{Z_2}{Z_3}=-\\dfrac{Z_1}{Z_3}$.",vig:"$\\lambda_0\\lt 0$ : vus depuis le porte-satellite, le planétaire et la couronne tournent en sens contraires.",qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]},anim:{s:"epi",mode:"contacts",alt:"Animation vue depuis le porte-satellite : on compte les dents de 1 qui passent en I et celles de 3 qui passent en J.",cap:"Vu depuis $\\mathrm{PS}$, chaque dent de $1$ qui passe en $I$ fait passer une dent de $3$ en $J$. Quand $1$ fait un tour ($Z_1$ dents), $3$ fait $Z_1/Z_3$ de tour en sens inverse : $Z_2$ s'élimine."}},
+{topic:"si_transmission",mode:"flash",q:"Comment exprime-t-on $\\omega_{1/\\mathrm{PS}}$ à partir des vitesses par rapport au bâti $0$ ?",answer:"Par composition des mouvements : <b>$\\omega_{1/\\mathrm{PS}}=\\omega_{1/0}-\\omega_{\\mathrm{PS}/0}$</b>.",exp:"On part de $\\omega_{1/0}=\\omega_{1/\\mathrm{PS}}+\\omega_{\\mathrm{PS}/0}$ : les axes sont parallèles, les vitesses de rotation s'ajoutent. Image : ce que voit un passager assis sur le porte-satellite, comme sur un manège.",anim:{s:"epi",mode:"compo",alt:"Animation : angles du planétaire 1 et du porte-satellite mesurés depuis le bâti, et leur différence.",cap:"Les angles mesurés depuis le bâti se soustraient : $\\theta_{1/\\mathrm{PS}}=\\theta_{1/0}-\\theta_{\\mathrm{PS}/0}$. En dérivant, les vitesses aussi."}},
+{topic:"si_transmission",mode:"flash",q:"Énonce la relation de Willis pour un train épicycloïdal de planétaires $A$ et $B$.",answer:"<b>$\\lambda_0=\\dfrac{\\omega_{A/0}-\\omega_{\\text{ps}/0}}{\\omega_{B/0}-\\omega_{\\text{ps}/0}}$</b>, où $\\lambda_0$ est la raison basique et ps le porte-satellite.",exp:"On l'obtient en se plaçant dans le repère du porte-satellite, où le train devient simple : $\\lambda_0$ se calcule alors comme un rapport de train simple, signe compris.",fig:{"window": [-2.72, 2.72, -3, 2.72], "size": 300, "items": [{"circle": {"c": [0, 0], "r": 2.1}}, {"circle": {"c": [0, 0], "r": 2.32}}, {"circle": {"c": [0, 0], "r": 0.85}}, {"segment": [[-0.16, 0], [0.16, 0]]}, {"segment": [[0, -0.16], [0, 0.16]]}, {"label": "1", "at": [0, 0], "place": "center"}, {"circle": {"c": [0, 1.5], "r": 0.62}}, {"segment": [[-0.16, 1.5], [0.16, 1.5]]}, {"segment": [[0, 1.34], [0, 1.66]]}, {"label": "2", "at": [0, 1.5], "place": "center"}, {"segment": [[0, 0], [0, 1.5]]}, {"point": [0, 0]}, {"label": "3", "at": [0, 2.32], "place": "above"}, {"label": "PS", "at": [0.14, 0.6], "place": "right"}, {"label": "\\text{planétaires 1 et 3, } PS \\text{ : coaxiaux}", "at": [0, -2.6], "place": "below"}]}},
+{topic:"si_transmission",mode:"flash",q:"La raison $\\lambda_0$ d'un train épicycloïdal est-elle son rapport de transmission ?",answer:"Non : $\\lambda_0$ se calcule <b>dans le repère du porte-satellite</b> ; le rapport entrée-sortie par rapport au bâti s'en déduit par la relation de Willis.",exp:"Confondre les deux est l'erreur classique. Sur la poulie Redex du DS, $\\lambda_0\\simeq 1{,}195$ alors que le rapport entrée-sortie vaut $\\omega_{3/0}/\\omega_{1/0}\\simeq 0{,}163$.",fig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
+{topic:"si_transmission",mode:"flash",q:"Train épicycloïdal : comment l'utilise-t-on comme simple réducteur ?",answer:"On <b>bloque un des trois arbres</b>, le plus souvent un planétaire sur le bâti : la relation de Willis donne alors la sortie.",exp:"Le train a deux mobilités : bloquer un arbre n'en laisse qu'une, et $\\omega=0$ pour cet arbre réduit la relation de Willis à un rapport direct.",fig:{tikz:'si_epi_reducteur',window:[0,10,0,3],size:220,items:[{label:"\\text{train épicycloïdal, couronne bloquée}",at:[5,1.5],place:"center"}]},qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
+{topic:"si_transmission",mode:"flash",q:"Combien de mobilités possède un train épicycloïdal dont aucun arbre n'est bloqué ?",answer:"<b>Deux</b> : la relation de Willis est une seule équation reliant les <b>trois</b> vitesses des deux planétaires et du porte-satellite.",exp:"Il faut donc imposer deux des trois vitesses : d'où l'emploi en différentiel ou en organe débrayable. Résultat retrouvé par $m=4-2=2$ à la question 7 du DS.",qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]}},
+{topic:"si_transmission",mode:"saisie",q:"Que vaut la raison $\\lambda_0=\\dfrac{\\omega_{3/\\mathrm{PS}}}{\\omega_{1/\\mathrm{PS}}}$ de ce train ?",qctx:"Train épicycloïdal plan : planétaire <b>1</b> ($Z_1=30$), satellite <b>2</b> ($Z_2=15$), couronne <b>3</b> ($Z_3=60$, denture intérieure), porte-satellite <b>PS</b>.",answer:"$\\lambda_0=-\\dfrac{1}{2}$",accept:["-1/2","−1/2","-.5","-,5","-1÷2","λ0=-1/2","\\lambda_0=-\\dfrac{1}{2}","-30/60"],exp:"$\\lambda_0=\\left(-\\dfrac{Z_1}{Z_2}\\right)\\left(+\\dfrac{Z_2}{Z_3}\\right)$, soit $\\lambda_0=-\\dfrac{Z_1}{Z_3}=-\\dfrac{30}{60}=-\\dfrac12$.",vig:"Le signe fait partie du résultat : vus depuis $\\mathrm{PS}$, $1$ et $3$ tournent en sens contraires.",qfig:{window:[-3.4,3.5,-3.2,3.2],size:320,items:[{circle:{c:[0,0],r:2.3}},{circle:{c:[0,0],r:0.9}},{circle:{c:[1.6,0],r:0.7}},{point:[0,0],label:'O',at:'belowleft'},{point:[1.6,0]},{segment:[[0,0],[1.6,0]]},{label:'\\mathrm{PS}',at:[0.8,0],place:'below'},{label:'1',at:[0,0.45],place:'center'},{label:'2',at:[1.6,0.35],place:'center'},{label:'3',at:[-0.35,-2.0],place:'center'}]},anim:{s:"epi",mode:"contacts",chiffres:1,alt:"Animation vue depuis le porte-satellite : un tour de 1 fait passer 30 dents, soit un demi-tour de la couronne 3.",cap:"Vu depuis $\\mathrm{PS}$ : un tour de $1$ fait passer $30$ dents en $I$, donc $30$ dents de la couronne en $J$, soit un demi-tour de $3$ en sens inverse."}},
+{topic:"si_transmission",mode:"saisie",q:"Porte-satellite bloqué, le planétaire $1$ tourne à $1500$ tr/min : à quelle vitesse tourne la couronne $3$ ?",qctx:"Train épicycloïdal plan : planétaire <b>1</b> ($Z_1=30$), satellite <b>2</b> ($Z_2=15$), couronne <b>3</b> ($Z_3=60$, denture intérieure), porte-satellite <b>PS</b>.<br>Raison : $\\lambda_0=\\dfrac{\\omega_{3/\\mathrm{PS}}}{\\omega_{1/\\mathrm{PS}}}=-\\dfrac12$.",answer:"$N_{3/0}=-750$ tr/min",accept:["-750","−750","N3=-750","N_{3/0}=-750 tr/min","-750tr.min-1"],exp:"$\\mathrm{PS}$ immobile : son repère est celui du bâti, et le train devient un train simple de rapport $\\lambda_0$. $N_{3/0}=\\lambda_0\\,N_{1/0}$, soit $N_{3/0}=-\\dfrac12\\times1500=-750$ tr/min.",vig:"Porte-satellite bloqué, la couronne tourne toujours en sens inverse du planétaire : n'oublie pas le signe moins.",qfig:{tikz:'si_epi_c_ps_fixe',window:[0,10,0,3],size:220,items:[{label:"\\text{porte-satellite bloqué}",at:[5,1.5],place:"center"}]},anim:{s:"epi",mode:"bloque",bloque:"PS",N:1500,alt:"Animation : porte-satellite bloqué, la couronne tourne en sens inverse du planétaire, deux fois moins vite.",cap:"$\\mathrm{PS}$ bloqué : quand $1$ fait $2$ tours, $3$ fait $1$ tour en sens inverse, donc $N_{3/0}=-750$ tr/min. Image ralentie."}},
+{topic:"si_transmission",mode:"saisie",q:"Couronne $3$ bloquée, le planétaire $1$ tourne à $1500$ tr/min : à quelle vitesse tourne le porte-satellite ?",qctx:"Train épicycloïdal plan : planétaire <b>1</b> ($Z_1=30$), satellite <b>2</b> ($Z_2=15$), couronne <b>3</b> ($Z_3=60$, denture intérieure), porte-satellite <b>PS</b>.<br>Raison : $\\lambda_0=\\dfrac{\\omega_{3/\\mathrm{PS}}}{\\omega_{1/\\mathrm{PS}}}=-\\dfrac12$.",answer:"$N_{\\mathrm{PS}/0}=500$ tr/min",accept:["500","+500","NPS=500","N_PS=500","N_{\\mathrm{PS}/0}=500 tr/min"],exp:"Willis avec $N_{3/0}=0$ : $-\\dfrac12=\\dfrac{0-N_{\\mathrm{PS}}}{1500-N_{\\mathrm{PS}}}$, donc $1500-N_{\\mathrm{PS}}=2N_{\\mathrm{PS}}$ et $N_{\\mathrm{PS}}=500$ tr/min : même sens que $1$, réduction de $1/3$.",vig:"Bloquer la couronne annule $\\omega_{3/0}$, pas $\\omega_{3/\\mathrm{PS}}$ : par rapport au porte-satellite, la couronne tourne.",qfig:{tikz:'si_epi_reducteur',window:[0,10,0,3],size:220,items:[{label:"\\text{train épicycloïdal, couronne bloquée}",at:[5,1.5],place:"center"}]},anim:{s:"epi",mode:"bloque",bloque:"3",N:1500,vuePS:1,alt:"Animation : couronne bloquée, puis le même train vu depuis le porte-satellite.",cap:"$1$ fait $3$ tours quand $\\mathrm{PS}$ en fait $1$. Ensuite, vue depuis $\\mathrm{PS}$, la couronne bloquée tourne : $N_{3/\\mathrm{PS}}=-500$ tr/min. Image ralentie."}},
+{topic:"si_transmission",mode:"saisie",q:"Planétaire $1$ bloqué, la couronne $3$ tourne à $1500$ tr/min : à quelle vitesse tourne le porte-satellite ?",qctx:"Train épicycloïdal plan : planétaire <b>1</b> ($Z_1=30$), satellite <b>2</b> ($Z_2=15$), couronne <b>3</b> ($Z_3=60$, denture intérieure), porte-satellite <b>PS</b>.<br>Raison : $\\lambda_0=\\dfrac{\\omega_{3/\\mathrm{PS}}}{\\omega_{1/\\mathrm{PS}}}=-\\dfrac12$.",answer:"$N_{\\mathrm{PS}/0}=1000$ tr/min",accept:["1000","+1000","NPS=1000","N_PS=1000","N_{\\mathrm{PS}/0}=1000 tr/min"],exp:"Willis avec $N_{1/0}=0$ : $-\\dfrac12=\\dfrac{1500-N_{\\mathrm{PS}}}{0-N_{\\mathrm{PS}}}$, donc $\\dfrac{N_{\\mathrm{PS}}}{2}=1500-N_{\\mathrm{PS}}$ et $N_{\\mathrm{PS}}=1000$ tr/min, dans le même sens que $3$.",qfig:{tikz:'si_epi_c_p1_fixe',window:[0,10,0,3],size:220,items:[{label:"\\text{planétaire 1 bloqué}",at:[5,1.5],place:"center"}]},anim:{s:"epi",mode:"bloque",bloque:"1",N:1500,alt:"Animation : planétaire 1 bloqué, la couronne 3 entraîne le porte-satellite.",cap:"$3$ fait $3$ tours quand $\\mathrm{PS}$ en fait $2$, dans le même sens : $N_{\\mathrm{PS}/0}=\\frac23\\times1500=1000$ tr/min. Image ralentie."}},
+{topic:"si_transmission",mode:"saisie",q:"Aucun arbre bloqué : $1$ tourne à $1200$ tr/min et $3$ à $300$ tr/min, dans le même sens. Vitesse du porte-satellite ?",qctx:"Train épicycloïdal plan : planétaire <b>1</b> ($Z_1=30$), satellite <b>2</b> ($Z_2=15$), couronne <b>3</b> ($Z_3=60$, denture intérieure), porte-satellite <b>PS</b>.<br>Raison : $\\lambda_0=\\dfrac{\\omega_{3/\\mathrm{PS}}}{\\omega_{1/\\mathrm{PS}}}=-\\dfrac12$.",answer:"$N_{\\mathrm{PS}/0}=600$ tr/min",accept:["600","+600","NPS=600","N_PS=600","N_{\\mathrm{PS}/0}=600 tr/min"],exp:"Willis : $-\\dfrac12=\\dfrac{300-N_{\\mathrm{PS}}}{1200-N_{\\mathrm{PS}}}$, donc $-600+\\dfrac{N_{\\mathrm{PS}}}{2}=300-N_{\\mathrm{PS}}$, soit $\\dfrac32\\,N_{\\mathrm{PS}}=900$ et $N_{\\mathrm{PS}}=600$ tr/min.",vig:"Inutile de passer en rad/s : la relation de Willis ne relie que des rapports de vitesses.",qfig:{tikz:'si_epi_c_deux_entrees',window:[0,10,0,3],size:220,items:[{label:"\\text{deux entrées imposées}",at:[5,1.5],place:"center"}]},anim:{s:"epi",mode:"deux",duree:18,alt:"Animation à deux entrées : vitesse du porte-satellite selon la vitesse de la couronne 3.",cap:"Règle $N_{3/0}$ au curseur : à $-600$ tr/min, $\\mathrm{PS}$ s'arrête ; à $1200$ tr/min, les trois tournent ensemble. Image ralentie."}},
+{topic:"si_transmission",mode:"saisie",q:"Combien de dents faut-il à la couronne $3$ ?",qctx:"Réducteur à train épicycloïdal : couronne $3$ bloquée, entrée sur le planétaire $1$ ($Z_1=20$), sortie sur le porte-satellite. Cahier des charges : $\\dfrac{\\omega_{\\mathrm{PS}/0}}{\\omega_{1/0}}=\\dfrac15$.",answer:"$Z_3=80$ dents",accept:["80","Z3=80","Z_3=80 dents"],exp:"Willis avec $\\omega_{3/0}=0$ et $\\lambda_0=-\\dfrac{Z_1}{Z_3}$ donne $\\dfrac{\\omega_{\\mathrm{PS}/0}}{\\omega_{1/0}}=\\dfrac{Z_1}{Z_1+Z_3}$. Donc $Z_1+Z_3=5Z_1$, soit $Z_3=4Z_1=80$ ; puis $Z_2=\\dfrac{Z_3-Z_1}{2}=30$.",qfig:{tikz:'si_epi_reducteur',window:[0,10,0,3],size:220,items:[{label:"\\text{train épicycloïdal, couronne bloquée}",at:[5,1.5],place:"center"}]},anim:{s:"epi",mode:"bloque",bloque:"3",Z:[20,30,80],tours:5,alt:"Animation : train Z1 = 20, Z2 = 30, Z3 = 80, couronne bloquée, rapport 1/5.",cap:"Avec $Z_3=80$ (et $Z_2=30$), $1$ fait $5$ tours quand $\\mathrm{PS}$ en fait $1$ : le rapport $1/5$ est bien obtenu."}},
+{topic:"si_transmission",mode:"flash",q:"Écris la relation de Willis sous sa forme développée (dite de Ravigneaux).",answer:"<b>$\\omega_{A/0}-\\lambda_0\\,\\omega_{B/0}$ $+(\\lambda_0-1)\\,\\omega_{\\text{ps}/0}=0$</b>, où $\\lambda_0$ est la raison basique et ps le porte-satellite.",exp:"Elle s'obtient en multipliant en croix la relation de Willis. Son intérêt : sans dénominateur, elle reste valable même quand $\\omega_{B/0}=\\omega_{\\text{ps}/0}$. Voir la question 8 du DS.",fig:{"window": [-2.72, 2.72, -3, 2.72], "size": 300, "items": [{"circle": {"c": [0, 0], "r": 2.1}}, {"circle": {"c": [0, 0], "r": 2.32}}, {"circle": {"c": [0, 0], "r": 0.85}}, {"segment": [[-0.16, 0], [0.16, 0]]}, {"segment": [[0, -0.16], [0, 0.16]]}, {"label": "1", "at": [0, 0], "place": "center"}, {"circle": {"c": [0, 1.5], "r": 0.62}}, {"segment": [[-0.16, 1.5], [0.16, 1.5]]}, {"segment": [[0, 1.34], [0, 1.66]]}, {"label": "2", "at": [0, 1.5], "place": "center"}, {"segment": [[0, 0], [0, 1.5]]}, {"point": [0, 0]}, {"label": "3", "at": [0, 2.32], "place": "above"}, {"label": "PS", "at": [0.14, 0.6], "place": "right"}, {"label": "\\text{planétaires 1 et 3, } PS \\text{ : coaxiaux}", "at": [0, -2.6], "place": "below"}]}},
+{topic:"si_transmission",mode:"flash",q:"Comment vérifier une relation de Willis écrite sous forme développée ?",answer:"La <b>somme de ses trois coefficients doit être nulle</b> : si les trois arbres tournent à la même vitesse, l'ensemble se comporte comme un bloc rigide.",exp:"Sur $\\omega_{A/0}-\\lambda_0\\,\\omega_{B/0}$ $+(\\lambda_0-1)\\,\\omega_{\\text{ps}/0}=0$ : $1-\\lambda_0+\\lambda_0-1=0$. Vérification menée à la question 8 du DS."},
+{topic:"si_transmission",mode:"flash",q:"Qu'est-ce qu'un satellite double et quelle égalité impose-t-il ?",answer:"C'est un satellite formé de <b>deux roues dentées solidaires</b> montées sur le même axe : un seul solide, donc $\\omega_{2'/\\text{ps}}=\\omega_{2''/\\text{ps}}$.",exp:"Ne jamais leur attribuer deux vitesses différentes. Il permet deux engrènements de rapports distincts : c'est ce qui fait la poulie Redex de la partie B du DS.",fig:{tikz:'si_satellite_double',window:[0,10,0,3],size:220,items:[{label:"\\text{train à satellite double}",at:[5,1.5],place:"center"}]}},
+{topic:"si_transmission",mode:"flash",q:"Pourquoi un satellite double permet-il d'obtenir de très grandes réductions ?",answer:"Ses deux engrènements rendent la raison $\\lambda_0$ <b>très proche de 1</b> ; or la réduction fait apparaître <b>$\\lambda_0-1$ au dénominateur</b> et explose alors.",exp:"Poulie Redex du DS : $\\lambda_0=962/805$ donne une réduction de $1/6{,}1$ ; avec $Z_{4b}=27$ au lieu de 23 elle atteindrait $1/57$, avec des roues de tailles comparables.",qfig:{tikz:'si_satellite_double',window:[0,10,0,3],size:220,items:[{label:"\\text{train à satellite double}",at:[5,1.5],place:"center"}]}},
 {topic:"si_cinematique",mode:"flash",q:"Sur le graphe des liaisons, comment reconnaît-on des liaisons en série et des liaisons en parallèle ?",qctx:"Dans chacun des deux graphes ci-dessous, $L_1$ et $L_2$ sont-elles en série ou en parallèle ?",qfig:[{window:[-0.6,4.6,-0.7,0.9],size:200,items:[{label:"(a)",at:[-0.55,0.75],place:"right"},{circle:{c:[0,0],r:0.38}},{label:"0",at:[0,0],place:"center"},{circle:{c:[2,0],r:0.38}},{label:"1",at:[2,0],place:"center"},{circle:{c:[4,0],r:0.38}},{label:"2",at:[4,0],place:"center"},{segment:[[0.38,0],[1.62,0]],label:"L_1",at:"above"},{segment:[[2.38,0],[3.62,0]],label:"L_2",at:"above"}]},{window:[-0.6,3.2,-1.3,1.3],size:145,items:[{label:"(b)",at:[-0.55,1.15],place:"right"},{circle:{c:[0,0],r:0.38}},{label:"0",at:[0,0],place:"center"},{circle:{c:[2.6,0],r:0.38}},{label:"1",at:[2.6,0],place:"center"},{segment:[[0.36,0.12],[0.8,0.72],[1.3,0.88],[1.8,0.72],[2.24,0.12]],label:"L_1",at:"above"},{segment:[[0.36,-0.12],[0.8,-0.72],[1.3,-0.88],[1.8,-0.72],[2.24,-0.12]],label:"L_2",at:"below"}]}],answer:"En <b>série</b> si elles se succèdent par un solide intermédiaire ; en <b>parallèle</b> si elles relient les deux <b>mêmes</b> classes d'équivalence.",exp:"Dans un graphe mixte, on réduit d'abord chaque branche en série, puis on associe en parallèle les branches obtenues : c'est la méthode suivie sur le tendeur de courroie. Sur la figure : en (a), $L_1$ et $L_2$ sont en <b>série</b> (elles passent par le solide intermédiaire $1$) ; en (b), elles sont en <b>parallèle</b> (deux arcs entre les mêmes sommets $0$ et $1$)."},
 {topic:"si_cinematique",mode:"flash",q:"Approche statique : que transmet une chaîne de liaisons en série ?",answer:"Le <b>même torseur</b> traverse toute la chaîne : il ne garde que les composantes transmissibles par <b>toutes</b> les liaisons.",exp:"On l'obtient en isolant chaque solide intermédiaire non chargé : le principe fondamental de la statique impose l'égalité des deux torseurs qu'il reçoit (biellettes du mât réacteur A320)."},
 {topic:"si_cinematique",mode:"flash",q:"Contrôle rapide : comment varient les degrés de liberté en série et en parallèle ?",answer:"En <b>série</b> les mouvements se cumulent : l'équivalente est <b>au moins aussi libre</b> que chacune ; en <b>parallèle</b> elle est <b>au moins aussi contrainte</b>.",exp:"Plus précisément, en série le nombre de degrés de liberté est compris entre celui de la liaison la plus libre et la somme des deux, sans jamais dépasser 6."},
@@ -15844,7 +15863,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 518;
+const APP_BUILD = 519;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -17553,7 +17572,7 @@ document.addEventListener('click', function(ev){
    carte » de #quizScreen (setupGradeSwipe) : régler le curseur ne note pas la carte.
    Découverte : le HTML produit par ANIM.html porte la classe anim-neuf ; un MutationObserver la repère quand la
    carte est affichée (révélation, correction, aperçu), où qu'elle le soit.
-   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard, chemin, surf, incline ; chapitre 11 : fres, young, reseau. Elles
+   Scènes (optique ondulatoire, chapitre 10) : ouverture, champ, onde, echelles, det, cos2, retard, chemin, surf, incline ; chapitre 11 : fres, young, reseau ; SI, transmission de puissance : epi (train épicycloïdal). Elles
    reprennent animations_ondes_TSI2.html (conversation du 29-30/11/2026), redessinées pour un téléphone. */
 var ANIM = (function(){
   var TAU = Math.PI * 2;
@@ -18607,6 +18626,357 @@ var ANIM = (function(){
         txt(a, p.i ? 'a(sin θ_p − sin i) = pλ, avec i = ' + p.i + '°' : 'sin θ_p = pλ/a' + (th1 == null ? '' : ' : θ_1 = ' + nb(th1 / R, 1) + '°'), 8, y1, C.ink, fs, 'left', true, false, W - 14);
         txt(a, 'n = ' + Math.round(nn) + ' /mm : a = ' + nb(pas / 1000, 2) + ' µm ; λ = ' + lams[0] + ' nm', 8, y2, C.mut, fs, 'left', false, false, W - 14);
       }
+    }
+  };
+
+  /* 14. epi : train épicycloïdal plan (SI, chapitre « 8. Transmission de puissance »), vu de face. Planétaire 1 (rouge),
+        satellite 2 (bleu), couronne 3 à denture intérieure (vert), porte-satellite PS (orange), bâti 0 (noir, hachuré) :
+        les couleurs de classe du cours. Vraies dentures, Z = 30, 15, 60 par défaut (Z3 = Z1 + 2 Z2) ; engrènement exact :
+        dans le repère de PS, θ2 = −(Z1/Z2) θ1 et θ3 = −(Z1/Z3) θ1 (Willis). Les vitesses écrites (tr/min) sont celles des
+        cartes, l'image est ralentie. Les angles sont intégrés pas à pas (a.st) : le curseur peut changer les vitesses.
+        mode : 'satellite', 'planetaires', 'rotations', 'trois', 'reducteur', 'axe', 'repere' (curseur : d'où l'on regarde),
+        'contacts' (chiffres:1 : valeurs numériques), 'compo', 'bloque' (bloque:'PS'|'3'|'1', N : vitesse d'entrée en tr/min,
+        tours : tours de l'entrée, vuePS:1, Z:[Z1,Z2,Z3]), 'deux' (curseur : N3/0). */
+  var EPIC = {
+    papier:    {r:'#b3261e', b:'#4f46e5', v:'#157f3c', o:'#9a4708'},
+    nuit:      {r:'#f87171', b:'#60a5fa', v:'#4ade80', o:'#fbbf24'},
+    contraste: {r:'#a50e0e', b:'#1e3a8a', v:'#0b6b2e', o:'#8a3d00'}
+  };
+  var EPI_MODES = {satellite:1, planetaires:1, rotations:1, trois:1, reducteur:1, axe:1, repere:1, contacts:1, compo:1, bloque:1, deux:1};
+  function epiLisse(u){ u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }
+  function epiEnv(t, t0, t1, r){ return epiLisse((t - t0) / r) * (t1 == null ? 1 : epiLisse((t1 - t) / r)); }   // intégrale sur [t0, t1] : t1 − t0 − r
+  function epiPol(cx, cy, r, f){ return [cx + r * Math.cos(f), cy - r * Math.sin(f)]; }   // f : angle trigonométrique (l'écran a y vers le bas)
+  function epiN(v){ v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v); }
+  function epiTours(x){ var v = Math.abs(x) < .05 ? 0 : x; return (v < 0 ? '−' : '') + nb(Math.abs(v), 1) + (Math.abs(v) >= 1.95 ? ' tours' : ' tour'); }
+  function epiFrac(a, b){ var x = Math.abs(a), y = Math.abs(b), r; while(y){ r = x % y; x = y; y = r; } return (a / x) + '/' + (b / x); }
+  function epiLarg(a, s, t, gras){ var m = morceaux(String(s)), L = 0, ts = Math.round(t * .74); for(var i = 0; i < m.length; i++){ a.g.font = police(m[i].n ? ts : t, gras); L += a.g.measureText(m[i].t).width; } return L; }
+  function epiLigne(a, parts, x, y, t, maxw){   // ligne centrée en plusieurs couleurs : [[texte, couleur, gras], …] ; rétrécit pour tenir dans maxw
+    var L = 0, i, t2;
+    for(i = 0; i < parts.length; i++) L += epiLarg(a, parts[i][0], t, parts[i][2]);
+    if(L > maxw){ t2 = Math.max(8, Math.floor(t * maxw / L * 2) / 2); if(t2 < t){ t = t2; L = 0; for(i = 0; i < parts.length; i++) L += epiLarg(a, parts[i][0], t, parts[i][2]); } }
+    var x0 = x - L / 2;
+    for(i = 0; i < parts.length; i++) x0 += txt(a, parts[i][0], x0, y, parts[i][1], t, 'left', parts[i][2], true);
+  }
+  function epiDents(g, cx, cy, R, Z, m, ph, ext){   // contour d'une denture, sens trigonométrique : extérieure (pignon) ou intérieure (couronne)
+    var p = TAU / Z, rp = ext ? R - 1.25 * m : R + 1.25 * m, rt = ext ? R + m : R - m, k, i, P, f, q;
+    for(k = 0; k < Z; k++){
+      f = ph + k * p; q = [[rp, f - .3 * p], [rt, f - .14 * p], [rt, f + .14 * p], [rp, f + .3 * p]];
+      for(i = 0; i < 4; i++){ P = epiPol(cx, cy, q[i][0], q[i][1]); if(!k && !i) g.moveTo(P[0], P[1]); else g.lineTo(P[0], P[1]); }
+    }
+    g.closePath();
+  }
+  function epiDent(g, cx, cy, R, Z, m, f, ext){   // une seule dent (dents comptées du mode contacts)
+    var p = TAU / Z, rp = ext ? R - 1.25 * m : R + 1.25 * m, rt = ext ? R + m : R - m, q = [[rp, f - .3 * p], [rt, f - .14 * p], [rt, f + .14 * p], [rp, f + .3 * p]];
+    g.beginPath(); for(var i = 0; i < 4; i++){ var P = epiPol(cx, cy, q[i][0], q[i][1]); if(!i) g.moveTo(P[0], P[1]); else g.lineTo(P[0], P[1]); } g.closePath();
+  }
+  function epiRoue(g, o){   // o : {cx, cy, R, Z, m, ph, ext, Ro (jante de la couronne), col, al, fort, moyeu}
+    if(o.al <= .01) return;
+    g.save(); g.beginPath();
+    if(o.ext) epiDents(g, o.cx, o.cy, o.R, o.Z, o.m, o.ph, true);
+    else { g.moveTo(o.cx + o.Ro, o.cy); g.arc(o.cx, o.cy, o.Ro, 0, TAU); g.closePath(); epiDents(g, o.cx, o.cy, o.R, o.Z, o.m, o.ph, false); }
+    g.fillStyle = o.col; g.globalAlpha = o.al * (o.fort ? .3 : .15); g.fill('evenodd');
+    g.globalAlpha = o.al; g.strokeStyle = o.col; g.lineWidth = o.fort ? 1.6 : 1.1; g.lineJoin = 'round'; g.stroke();
+    if(o.moyeu){ g.beginPath(); g.arc(o.cx, o.cy, o.moyeu, 0, TAU); g.lineWidth = 1; g.stroke(); }
+    g.restore();
+  }
+  function epiHach(g, chemin, cx, cy, R, rot, col, al){   // hachures du bâti à 45° (elles tournent avec lui) dans le contour tracé par chemin()
+    g.save(); g.beginPath(); chemin(); g.clip('evenodd');
+    g.translate(cx, cy); g.rotate(-rot); g.beginPath();
+    for(var x = -3 * R; x <= R; x += 4.5){ g.moveTo(x, R); g.lineTo(x + 2 * R, -R); }
+    g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = 1; g.stroke(); g.restore();
+  }
+  function epiArc(g, cx, cy, r, f0, f1, col, w, sansFleche){   // arc de f0 vers f1 (angles trigonométriques), fléché en f1
+    var n = Math.max(8, Math.ceil(Math.abs(f1 - f0) * r / 3)), pts = [];
+    for(var i = 0; i <= n; i++) pts.push(epiPol(cx, cy, r, f0 + (f1 - f0) * i / n));
+    trace(g, pts, col, w || 1.6);
+    if(sansFleche) return;
+    var s = f1 > f0 ? 1 : -1, tx = -Math.sin(f1) * s, ty = -Math.cos(f1) * s, E = pts[n], hs = 6.5, an = Math.atan2(ty, tx);
+    g.beginPath(); g.moveTo(E[0] + tx * 2, E[1] + ty * 2);
+    g.lineTo(E[0] - hs * Math.cos(an - .45), E[1] - hs * Math.sin(an - .45)); g.lineTo(E[0] - hs * Math.cos(an + .45), E[1] - hs * Math.sin(an + .45));
+    g.closePath(); g.fillStyle = col; g.fill();
+  }
+  SC.epi = {
+    alt:"Train épicycloïdal vu de face : planétaire 1, satellite 2, couronne 3 et porte-satellite PS en mouvement",
+    ratio:1.1, hmin:268, hmax:430, duree:16, fixe:15,
+    regl:function(p){
+      if(p.mode === 'repere') return {lab:'vu de', min:0, max:1, pas:.01, val:0, aria:"D'où l'on regarde : le bâti 0 à gauche, le porte-satellite à droite", fmt:function(v){ return v < .03 ? 'bâti 0' : v > .97 ? 'PS' : '…'; }};
+      if(p.mode === 'deux') return {lab:'N<sub>3/0</sub>', min:-1500, max:1500, pas:50, val:300, aria:"Vitesse de la couronne 3, en tours par minute", fmt:function(v){ return epiN(v); }};
+      return null;
+    },
+    draw:function(a, g, W, H, t){
+      var p = a.p, md = EPI_MODES[p.mode] ? p.mode : 'satellite', fs = taille(W), K = EPIC[C.th] || EPIC.papier, PI = Math.PI;
+      var c1 = K.r, c2 = K.b, c3 = K.v, cP = K.o, ink = C.ink, mut = C.mut, B = true;
+      var Zs = p.Z || [30, 15, 60], Z1 = Zs[0], Z2 = Zs[1], Z3 = Zs[2], l0 = -Z1 / Z3, i, j;
+      var nS = md === 'trois' && !(Z1 % 3) && !(Z3 % 3) ? 3 : 1;
+      // mise en page : un titre en haut, deux lignes en bas, le train au milieu
+      var top = fs + 9, bas = 2 * fs + 15, cx = W / 2, cy = top + (H - top - bas) / 2;
+      var Rm = Math.min(W / 2 - 3, (H - top - bas) / 2 - 1), m = Rm / (Z3 / 2 + 3.4);
+      var R1 = m * Z1 / 2, R2 = m * Z2 / 2, R3 = m * Z3 / 2, Ro = R3 + 3.4 * m, ax = R1 + R2, Rj = R3 + 1.25 * m, Rr1 = R1 - 1.25 * m;
+      var p1 = TAU / Z1, p2 = TAU / Z2, p3 = TAU / Z3, d3 = Z2 % 2 ? p3 / 2 : 0;
+      var yT = fs + 3, y1 = H - fs - 8, y2 = H - 4, lw = W - 10;
+      var wil = function(n1, n3){ return (n3 - l0 * n1) / (1 - l0); };   // N_PS/0 par la relation de Willis
+      /* ----- scénario : vitesses (rad/s de l'image), repère d'observation, pièces mises en avant ----- */
+      var vit, kap = function(){ return 0; }, rot = 0, bq = null, niv = {1:1, 2:1, 3:1, P:1}, traj = false, N = null, k, tr = 0, t1f = 0, Ne = 1, N3t = null;
+      var Emont = function(tt){ return epiEnv(tt, .8, null, 1); };
+      if(md === 'satellite' || md === 'planetaires'){
+        N = [1200, 300, wil(1200, 300)]; k = TAU / (5 * 1200);
+        vit = function(tt){ var e = Emont(tt) * k; return [N[0] * e, N[1] * e, N[2] * e]; };
+        niv = md === 'satellite' ? {1:.3, 2:2, 3:.3, P:1} : {1:2, 2:.3, 3:2, P:.3}; traj = md === 'satellite';
+      }
+      else if(md === 'rotations'){
+        var wA = (Z2 / Z1) * TAU / 3, wB = TAU / 8, wC = TAU / 4.4;
+        vit = function(tt){
+          var eA = epiEnv(tt, .6, 5, .5), eB = epiEnv(tt, 5.3, 9.9, .5), eC = epiEnv(tt, 10.2, null, .5);
+          var w1 = eA * wA + eB * wB + eC * wC, wP = eB * wB + eC * wC * Z1 / (Z1 + Z3);
+          return [w1, wP + l0 * (w1 - wP), wP];
+        };
+        niv = {1:.3, 2:2, 3:.3, P:1}; traj = t > 5.2;
+      }
+      else if(md === 'trois' || md === 'axe'){
+        N = [1500, 0, wil(1500, 0)]; k = TAU / ((md === 'trois' ? 6 : 5) * 1500);
+        vit = function(tt){ var e = Emont(tt) * k; return [N[0] * e, 0, N[2] * e]; };
+        if(md === 'axe'){ kap = function(tt){ return epiLisse((tt - 7) / 1.6); }; niv = {1:2, 2:2, 3:.35, P:1}; traj = true; }
+        else niv = {1:1, 2:2, 3:.4, P:1};
+      }
+      else if(md === 'reducteur'){
+        bq = '3'; N = [1500, 0, wil(1500, 0)]; tr = 3; t1f = 12.5; k = tr * TAU / (1500 * (t1f - .8 - 1));
+        vit = function(tt){ var e = epiEnv(tt, .8, t1f, 1) * k; return [N[0] * e, 0, N[2] * e]; };
+        niv = {1:2, 2:1, 3:1, P:2};
+      }
+      else if(md === 'repere'){
+        N = [1200, 300, wil(1200, 300)]; k = TAU / (6 * 1200);
+        vit = function(tt){ var e = Emont(tt) * k; return [N[0] * e, N[1] * e, N[2] * e]; };
+        kap = function(tt){ return a.manuel ? a.v : epiLisse((tt - 5) / 2); };
+        niv = {1:2, 2:1, 3:2, P:1};
+      }
+      else if(md === 'contacts'){
+        rot = PI / 2; k = TAU / (13 - 1 - 1);
+        vit = function(tt){ var w1 = epiEnv(tt, 1, 13, 1) * k; return [w1, l0 * w1, 0]; };
+        niv = {1:1, 2:1, 3:1, P:1};
+      }
+      else if(md === 'compo'){
+        k = (300 / 180 * PI) / (11 - 1 - 1.5);
+        vit = function(tt){ var w1 = epiEnv(tt, 1, 11, 1.5) * k; return [w1, 0, w1 * Z1 / (Z1 + Z3)]; };
+        niv = {1:2, 2:.3, 3:.3, P:2};
+      }
+      else if(md === 'bloque'){
+        bq = p.bloque === 'PS' || p.bloque === '1' ? p.bloque : '3'; Ne = p.N || 1; tr = p.tours || (bq === 'PS' ? 2 : 3);
+        N = bq === 'PS' ? [Ne, l0 * Ne, 0] : bq === '1' ? [0, Ne, wil(0, Ne)] : [Ne, 0, wil(Ne, 0)];
+        t1f = p.vuePS ? 10.6 : 12.5; k = tr * TAU / (Ne * (t1f - .8 - 1));
+        vit = function(tt){ var e = (epiEnv(tt, .8, t1f, 1) + (p.vuePS ? epiEnv(tt, 11, null, 1) : 0)) * k; return [N[0] * e, N[1] * e, N[2] * e]; };
+        if(p.vuePS) kap = function(tt){ return epiLisse((tt - 11.2) / 1.6); };
+        niv = bq === 'PS' ? {1:2, 2:1, 3:2, P:1} : bq === '1' ? {1:1, 2:1, 3:2, P:2} : {1:2, 2:1, 3:1, P:2};
+      }
+      else {   // deux entrées : 1 à 1200 tr/min, 3 réglée par le curseur (ou par le scénario)
+        k = TAU / (6 * 1200);
+        N3t = function(tt){ return a.manuel ? a.v : palier(tt, [[0, 300], [4, -600], [8.5, 1200], [13, 300]], 2); };
+        vit = function(tt){ var e = Emont(tt) * k, n3 = N3t(tt); return [1200 * e, n3 * e, wil(1200, n3) * e]; };
+        niv = {1:2, 2:1, 3:2, P:2};
+      }
+      /* ----- intégration des angles (repère du bâti) ----- */
+      var st = a.st, cle = md + Zs.join(',') + (p.bloque || '');
+      if(st.cle !== cle || st.t == null || t < st.t - 1e-6){ st.cle = cle; st.t = 0; st.a1 = 0; st.a3 = 0; st.aP = 0; }
+      while(st.t < t - 1e-9){ var h = Math.min(1 / 120, t - st.t), w = vit(st.t + h / 2); st.a1 += w[0] * h; st.a3 += w[1] * h; st.aP += w[2] * h; st.t += h; }
+      var kp = clamp(kap(t), 0, 1), cam = kp * st.aP;
+      if(md === 'repere' && !a.manuel) majCurseur(a, kp);
+      if(md === 'deux' && !a.manuel) majCurseur(a, N3t(t));
+      var A1 = st.a1 - cam + rot, A3 = st.a3 - cam + rot, AP = st.aP - cam + rot, A0 = rot - cam;
+      var A2 = st.aP - (Z1 / Z2) * (st.a1 - st.aP) - cam + rot;
+      var wN = vit(t), wV = [wN[0] - kp * wN[2], wN[1] - kp * wN[2], wN[2] * (1 - kp)];   // vitesses vues (sens des flèches)
+      var col = {1:bq === '1' ? ink : c1, 2:c2, 3:bq === '3' ? ink : c3, P:bq === 'PS' ? ink : cP};
+      var alv = function(n){ return n < 1 ? n : 1; }, sg = function(v){ return Math.abs(v) < 1e-4 ? 0 : v > 0 ? 1 : -1; };
+      var visS = md === 'trois' ? epiLisse((t - 6) / 1.5) : 1, Pt, Pu;
+      /* ----- couronne 3 ----- */
+      epiRoue(g, {cx:cx, cy:cy, R:R3, Z:Z3, m:m, ph:A3 + d3, ext:false, Ro:Ro, col:col[3], al:alv(niv[3]), fort:niv[3] >= 2});
+      if(bq === '3') epiHach(g, function(){ g.moveTo(cx + Ro, cy); g.arc(cx, cy, Ro, 0, TAU); g.moveTo(cx + Rj, cy); g.arc(cx, cy, Rj, 0, TAU); }, cx, cy, Ro, A0, ink, .5);
+      else { g.save(); g.globalAlpha = alv(niv[3]); Pt = epiPol(cx, cy, Rj + .35 * m, A3 + d3 + p3 / 2); Pu = epiPol(cx, cy, Ro - .35 * m, A3 + d3 + p3 / 2); seg(g, Pt[0], Pt[1], Pu[0], Pu[1], c3, 2.6); g.restore(); }
+      /* ----- planétaire 1 ----- */
+      epiRoue(g, {cx:cx, cy:cy, R:R1, Z:Z1, m:m, ph:A1, ext:true, col:col[1], al:alv(niv[1]), fort:niv[1] >= 2, moyeu:R1 * .34});
+      if(bq === '1') epiHach(g, function(){ g.moveTo(cx + Rr1, cy); g.arc(cx, cy, Rr1, 0, TAU); g.moveTo(cx + R1 * .34, cy); g.arc(cx, cy, R1 * .34, 0, TAU); }, cx, cy, R1, A0, ink, .5);
+      else { g.save(); g.globalAlpha = alv(niv[1]); Pt = epiPol(cx, cy, R1 * .34, A1); Pu = epiPol(cx, cy, Rr1 - 1, A1); seg(g, Pt[0], Pt[1], Pu[0], Pu[1], c1, md === 'compo' ? 2.8 : 2.2); g.restore(); }
+      /* ----- dents comptées (mode contacts) : celles de 1 passées en I, celles de 3 passées en J ----- */
+      var nI = 0, nJ = 0;
+      if(md === 'contacts'){
+        var off = d3 * Z3 / Z1;
+        g.save(); g.globalAlpha = .72;
+        for(i = 0; i < Z1; i++) if(st.a1 > 1e-6 && st.a1 >= (i ? TAU - i * p1 : 0) + off - 1e-9){ nI++; epiDent(g, cx, cy, R1, Z1, m, A1 + i * p1, true); g.fillStyle = c1; g.fill(); }
+        for(i = 0; i < Z3; i++) if(-st.a3 > 1e-6 && -st.a3 >= d3 + i * p3 - 1e-9){ nJ++; epiDent(g, cx, cy, R3, Z3, m, A3 + d3 + i * p3, false); g.fillStyle = c3; g.fill(); }
+        g.restore();
+      }
+      /* ----- satellites 2 ----- */
+      var O2 = [];
+      for(j = 0; j < nS; j++){
+        var vj = j ? visS : 1, psj = AP + TAU * j / nS, Q = epiPol(cx, cy, ax, psj), ph2 = TAU * j / nS + A2; O2.push(Q);
+        if(vj <= .01) continue;
+        epiRoue(g, {cx:Q[0], cy:Q[1], R:R2, Z:Z2, m:m, ph:ph2 + PI + p2 / 2, ext:true, col:c2, al:alv(niv[2]) * vj, fort:niv[2] >= 2, moyeu:R2 * .3});
+        g.save(); g.globalAlpha = alv(niv[2]) * vj; Pt = epiPol(Q[0], Q[1], R2 * .3, ph2); Pu = epiPol(Q[0], Q[1], R2 - 1.25 * m - 1, ph2); seg(g, Pt[0], Pt[1], Pu[0], Pu[1], c2, 2.2); g.restore();
+      }
+      /* ----- trajectoire du centre O2 (vue du bâti) ----- */
+      if(traj && kp < .98){
+        g.save(); g.globalAlpha = (1 - kp) * .6; g.beginPath(); g.arc(cx, cy, ax, 0, TAU); g.strokeStyle = cP; g.lineWidth = 1.1; g.setLineDash([3, 4]); g.stroke(); g.setLineDash([]);
+        if(md !== 'rotations' && st.aP > .02){ g.globalAlpha = (1 - kp) * .9; epiArc(g, cx, cy, ax, A0, A0 + Math.min(st.aP, TAU), cP, 2.2, true); }
+        g.restore();
+      }
+      /* ----- porte-satellite PS et pivots ----- */
+      var wA2 = Math.max(5, R2 * .42);
+      for(j = 0; j < nS; j++){
+        var vk = j ? visS : 1; if(vk <= .01) continue;
+        var Qk = O2[j], ux = (Qk[0] - cx) / ax, uy = (Qk[1] - cy) / ax, nx = -uy * wA2 / 2, ny = ux * wA2 / 2;
+        g.save(); g.globalAlpha = alv(niv.P) * vk;
+        if(bq === 'PS'){
+          var bras = function(){ g.moveTo(cx + nx, cy + ny); g.lineTo(Qk[0] + nx, Qk[1] + ny); g.lineTo(Qk[0] - nx, Qk[1] - ny); g.lineTo(cx - nx, cy - ny); g.closePath(); };
+          g.beginPath(); bras(); g.fillStyle = a.fond; g.fill(); g.strokeStyle = ink; g.lineWidth = 1.3; g.stroke();
+          epiHach(g, bras, cx, cy, ax + R2, A0, ink, .7);
+        }
+        else { g.globalAlpha *= .92; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(Qk[0], Qk[1]); g.strokeStyle = col.P; g.lineWidth = wA2; g.stroke(); }
+        g.globalAlpha = alv(niv.P) * vk;
+        g.beginPath(); g.arc(Qk[0], Qk[1], Math.max(2.4, R2 * .18), 0, TAU); g.fillStyle = a.fond; g.fill(); g.strokeStyle = col.P; g.lineWidth = 1.3; g.stroke();
+        g.restore();
+      }
+      g.beginPath(); g.arc(cx, cy, 3.6, 0, TAU); g.fillStyle = a.fond; g.fill(); g.strokeStyle = ink; g.lineWidth = 1.3; g.stroke();
+      /* ----- repère du bâti 0 (rayon fixe par rapport au bâti) ----- */
+      if(md === 'repere' || md === 'axe' || md === 'compo'){
+        Pt = epiPol(cx, cy, Ro - 1, A0); seg(g, cx, cy, Pt[0], Pt[1], ink, 1, [4, 3]);
+        Pu = epiPol(cx, cy, R3 - 2.6 * m, A0 + .11); txt(a, '0', Pu[0], Pu[1] + fs * .36, ink, fs, 'center', B, true);
+      }
+      /* ----- flèches de rotation (sens vu dans le repère courant) ----- */
+      var fl = md === 'repere' ? kp > .5 : (md === 'contacts' || md === 'bloque' || md === 'reducteur' || md === 'deux');
+      if(fl){
+        var s1 = sg(wV[0]), s3 = sg(wV[1]), sP = sg(wV[2]), b1 = AP + PI + .55, b3 = AP + PI - .75;
+        if(s1 && (bq !== '1' || kp > .5)) epiArc(g, cx, cy, R1 * .74, b1 - s1 * .5, b1 + s1 * .5, c1, 1.8);
+        if(s3 && (bq !== '3' || kp > .5)) epiArc(g, cx, cy, R3 - 2.3 * m, b3 - s3 * .42, b3 + s3 * .42, c3, 1.8);
+        if(sP && bq !== 'PS' && md !== 'contacts' && kp < .5){ var bp = AP - sP * .78; epiArc(g, cx, cy, ax, bp - sP * .32, bp + sP * .32, cP, 1.8); }
+      }
+      if(md === 'rotations'){
+        var w2r = -(Z1 / Z2) * (wN[0] - wN[2]), s2 = sg(w2r), sp2 = sg(wN[2]), Q0 = O2[0];
+        if(s2) epiArc(g, Q0[0], Q0[1], R2 + 2 * m, AP + PI / 2 - s2 * .5, AP + PI / 2 + s2 * .5, c2, 1.8);
+        if(sp2){ var bq2 = AP - sp2 * .78; epiArc(g, cx, cy, ax, bq2 - sp2 * .32, bq2 + sp2 * .32, cP, 2); }
+      }
+      /* ----- angles du mode compo, mesurés depuis le repère du bâti ----- */
+      if(md === 'compo'){
+        if(st.a1 > .05) epiArc(g, cx, cy, R1 * .74, A0, A1, c1, 1.7);
+        if(st.aP > .05) epiArc(g, cx, cy, ax, A0, AP, cP, 2.2);
+        if(st.a1 - st.aP > .05) epiArc(g, cx, cy, R1 * .52, AP, A1, ink, 1.7);
+      }
+      /* ----- efforts sur le planétaire 1 (mode trois) : F sur un contact, puis F/3 sur trois ----- */
+      if(md === 'trois'){
+        var Lf = R1 * 1.05, sx = 0, sy = 0;
+        for(j = 0; j < nS; j++){
+          var Fj = j ? Lf / 3 * visS : Lf * (1 - 2 / 3 * visS); if(Fj < 1) continue;
+          var pf = AP + TAU * j / nS, I0 = epiPol(cx, cy, R1, pf), dx = Math.sin(pf), dy = Math.cos(pf);   // effort de 2 sur 1 : opposé à la rotation de 1
+          fleche(g, I0[0], I0[1], I0[0] + dx * Fj, I0[1] + dy * Fj, ink, 2.2, 7);
+          sx += dx * Fj; sy += dy * Fj;
+          if(!j) txt(a, visS < .5 ? 'F' : 'F/3', I0[0] + dx * Fj + (dx > 0 ? 3 : -3), I0[1] + dy * Fj + (dy > 0 ? fs : -3), ink, fs, dx > 0 ? 'left' : 'right', B, true);
+        }
+        if(Math.hypot(sx, sy) > 4){ fleche(g, cx, cy, cx + sx, cy + sy, C.repere, 2.2, 7); txt(a, 'ΣF', cx + sx * .55 + 5, cy + sy * .55 - 4, C.repere, fs, 'left', B, true); }
+        else txt(a, 'ΣF = 0', cx, cy - 9, C.repere, fs, 'center', B, true);
+      }
+      /* ----- étiquettes : les lettres des cartes ----- */
+      var lab = function(s, P, c, al2, tl){ g.save(); g.globalAlpha = al2 == null ? 1 : al2; txt(a, s, P[0], P[1] + (tl || fs) * .36, c, tl || fs, 'center', B, true); g.restore(); };
+      var dim = function(k2){ return niv[k2] < 1 ? .6 : 1; };
+      lab('1', md === 'compo' ? epiPol(cx, cy, R1 * .22, AP + PI) : epiPol(cx, cy, R1 * .5, AP + PI - .35), col[1], dim(1));
+      lab('3', epiPol(cx, cy, Ro + fs * .8, PI * .75), col[3], dim(3));
+      if(O2.length){
+        var Qa = O2[0], q2 = epiPol(Qa[0], Qa[1], R2 * .6, AP + PI / 2); lab('2', q2, c2, dim(2));
+        var qps = epiPol(cx, cy, R1 * .6, AP), qq = [qps[0] + Math.cos(AP - PI / 2) * (wA2 / 2 + 8), qps[1] - Math.sin(AP - PI / 2) * (wA2 / 2 + 8)];
+        lab('PS', qq, col.P, dim('P'));
+        if(md === 'satellite' || md === 'rotations' || md === 'axe'){ var qo = epiPol(Qa[0], Qa[1], R2 * .55, AP - PI / 2 - .5); lab('O_2', qo, c2, 1, fs - 1); }
+      }
+      if(md === 'satellite' || md === 'planetaires' || md === 'rotations' || md === 'reducteur' || md === 'axe') lab('O', epiPol(cx, cy, 15, AP + PI + .95), ink, 1);
+      if(md === 'contacts'){
+        var Ii = epiPol(cx, cy, R1, AP), Jj = epiPol(cx, cy, R3, AP), dI = [Math.cos(AP - PI / 2) * 10, -Math.sin(AP - PI / 2) * 10];
+        point(a, Ii[0], Ii[1], ink); point(a, Jj[0], Jj[1], ink);
+        lab('I', [Ii[0] + dI[0], Ii[1] + dI[1]], ink); lab('J', [Jj[0] + dI[0], Jj[1] + dI[1]], ink);
+      }
+      /* ----- textes : titre en haut, deux lignes en bas ----- */
+      var T = null, L1 = null, L2 = null, N2a, fin;
+      if(md === 'satellite'){
+        T = [['le satellite 2', c2, B]];
+        L1 = [['son axe ', ink], ['O_2', c2, B], [' n\'est pas fixe : il tourne', ink]];
+        L2 = [['autour de l\'axe fixe O, porté par ', ink], ['PS', cP, B]];
+      }
+      else if(md === 'planetaires'){
+        T = [['planétaire 1', c1, B], ['  et  ', mut], ['couronne 3', c3, B]];
+        L1 = [['1 et 3 tournent autour de l\'axe fixe O', ink]];
+        L2 = [['le satellite 2 roule entre les deux', mut]];
+      }
+      else if(md === 'rotations'){
+        var ph = t < 5.15 ? 0 : t < 10.05 ? 1 : 2;
+        T = ph === 0 ? [['sur son propre axe : ', ink, B], ['ω_{2/PS}', c2, B]] : ph === 1 ? [['son axe tourne avec PS : ', ink, B], ['ω_{PS/0}', cP, B]] : [['les deux à la fois', ink, B]];
+        L1 = ph === 0 ? [['PS immobile : 2 tourne autour de ', ink], ['O_2', c2, B]] : ph === 1 ? [['2 figé sur PS : ', ink], ['O_2', c2, B], [' tourne autour de O', ink]] : [['ω_{2/PS}', c2, B], [' sur lui-même, ', ink], ['ω_{PS/0}', cP, B], [' autour de O', ink]];
+        L2 = ph === 0 ? [['rotation par rapport au porte-satellite', mut]] : ph === 1 ? [['rotation du porte-satellite / bâti 0', mut]] : [['comme la Lune autour de la Terre', mut]];
+      }
+      else if(md === 'trois'){
+        T = [[visS < .5 ? 'un seul satellite' : 'trois satellites à 120°', ink, B]];
+        L1 = visS < .5 ? [['un contact porte ', ink], ['F', ink, B], [' : l\'arbre de 1 est poussé', ink]] : [['trois fois ', ink], ['F/3', ink, B], [' : ', ink], ['ΣF = 0', C.repere, B], [' sur l\'arbre', ink]];
+        L2 = [['vitesses inchangées : ', mut], ['N_{PS/0} = ' + epiN(N[2]) + ' tr/min', cP, B]];
+      }
+      else if(md === 'reducteur'){
+        T = [['couronne 3 bloquée', ink, B]];
+        L1 = [['entrée ', ink], ['1', c1, B], [' et sortie ', ink], ['PS', cP, B], [' sur le même axe O', ink]];
+        L2 = t < t1f + .1 ? [['1 : ' + epiTours(st.a1 / TAU), c1, B], ['     ', ink], ['PS : ' + epiTours(st.aP / TAU), cP, B]]
+           : [[epiTours(tr) + ' de 1 = ' + epiTours(tr * Z1 / (Z1 + Z3)) + ' de PS : rapport ' + epiFrac(Z1, Z1 + Z3), ink, B]];
+      }
+      else if(md === 'axe'){
+        N2a = N[2] - (Z1 / Z2) * (N[0] - N[2]);
+        T = [[kp < .5 ? 'vu depuis le bâti 0' : 'vu depuis le porte-satellite PS', ink, B]];
+        if(kp < .02){ L1 = [['N_{2/0}/N_{1/0} = ' + epiN(N2a) + '/' + epiN(N[0]) + ' = ' + nb(N2a / N[0], 2).replace('-', '−'), ink, B]]; L2 = [['≠ −Z_1/Z_2 = ' + epiN(-Z1 / Z2) + ' : l\'axe ', mut], ['O_2', c2, B], [' se déplace', mut]]; }
+        else if(kp > .98){ L1 = [['N_{2/PS}/N_{1/PS} = ' + epiN(N2a - N[2]) + '/' + epiN(N[0] - N[2]) + ' = ' + nb((N2a - N[2]) / (N[0] - N[2]), 2).replace('-', '−'), ink, B]]; L2 = [['= −Z_1/Z_2 : tous les axes sont fixes', mut]]; }
+        else L1 = [['on se place sur le porte-satellite…', mut]];
+      }
+      else if(md === 'repere'){
+        T = [[kp < .5 ? 'vu depuis le bâti 0' : 'vu depuis le porte-satellite PS', ink, B]];
+        if(kp < .03){ L1 = [['N_{1/0} = ' + epiN(N[0]), c1, B], ['   ', ink], ['N_{3/0} = ' + epiN(N[1]), c3, B], ['   ', ink], ['N_{PS/0} = ' + epiN(N[2]), cP, B]]; L2 = [['en tr/min : les trois tournent', mut]]; }
+        else if(kp > .97){ L1 = [['N_{1/PS} = ' + epiN(N[0] - N[2]), c1, B], ['   ', ink], ['N_{3/PS} = ' + epiN(N[1] - N[2]), c3, B], [' tr/min', mut]]; L2 = [['λ_0 = N_{3/PS}/N_{1/PS} = ' + epiN(N[1] - N[2]) + '/' + epiN(N[0] - N[2]) + ' = −' + epiFrac(Z1, Z3), ink, B]]; }
+        else L1 = [['on tourne avec le porte-satellite…', mut]];
+      }
+      else if(md === 'contacts'){
+        T = [['vu depuis PS : un train simple', ink, B]];
+        fin = t >= 13.05;
+        L1 = fin ? [['1 : 1 tour', c1, B], ['  →  ', ink], ['3 : −' + epiFrac(Z1, Z3) + ' tour', c3, B], ['  (' + Z1 + ' dents sur ' + Z3 + ')', mut]]
+                 : [['en I : ', ink], [nI + ' dents de 1', c1, B], ['    en J : ', ink], [nJ + ' dents de 3', c3, B]];
+        L2 = !fin ? [['I : contact extérieur (−)   J : intérieur (+)', mut]]
+           : p.chiffres ? [['λ_0 = −Z_1/Z_3 = −' + Z1 + '/' + Z3 + ' = −' + epiFrac(Z1, Z3), ink, B]] : [['λ_0 = (−Z_1/Z_2)(+Z_2/Z_3) = −Z_1/Z_3', ink, B]];
+      }
+      else if(md === 'compo'){
+        var d1 = Math.round(st.a1 * 180 / PI), dP = Math.round(st.aP * 180 / PI);
+        fin = t >= 11.3;
+        T = fin ? [['θ_{1/PS} = θ_{1/0} − θ_{PS/0}', ink, B]] : [['angles mesurés depuis le bâti 0', ink, B]];
+        L1 = [['θ_{1/0} = ' + d1 + '°', c1, B], ['   ', ink], ['θ_{PS/0} = ' + dP + '°', cP, B], ['   ', ink], ['θ_{1/PS} = ' + (d1 - dP) + '°', ink, B]];
+        L2 = fin ? [['en dérivant : ω_{1/PS} = ω_{1/0} − ω_{PS/0}', ink, B]] : [['assis sur PS, on voit 1 tourner de θ_{1/PS}', mut]];
+      }
+      else if(md === 'bloque'){
+        fin = t >= t1f + .1;
+        if(bq === 'PS'){
+          T = [['N_{1/0} = ' + epiN(Ne), c1, B], ['  →  ', ink], ['N_{3/0} = ' + epiN(N[1]) + ' tr/min', c3, B]];
+          L1 = [['porte-satellite bloqué : un train simple', ink]];
+          L2 = fin ? [['1 : ' + epiTours(tr) + ', 3 : ' + epiTours(tr * l0) + ' (sens inverse)', ink, B]] : [['1 : ' + epiTours(st.a1 / TAU), c1, B], ['     ', ink], ['3 : ' + epiTours(st.a3 / TAU), c3, B]];
+        }
+        else if(bq === '1'){
+          T = [['N_{3/0} = ' + epiN(Ne), c3, B], ['  →  ', ink], ['N_{PS/0} = ' + epiN(N[2]) + ' tr/min', cP, B]];
+          L1 = [['planétaire 1 bloqué', ink]];
+          L2 = fin ? [['3 : ' + epiTours(tr) + ', PS : ' + epiTours(tr * Z3 / (Z1 + Z3)) + ' (même sens)', ink, B]] : [['3 : ' + epiTours(st.a3 / TAU), c3, B], ['     ', ink], ['PS : ' + epiTours(st.aP / TAU), cP, B]];
+        }
+        else {
+          T = p.N ? [['N_{1/0} = ' + epiN(Ne), c1, B], ['  →  ', ink], ['N_{PS/0} = ' + epiN(N[2]) + ' tr/min', cP, B]]
+                  : [['Z_1 = ' + Z1, c1, B], ['   ', ink], ['Z_2 = ' + Z2, c2, B], ['   ', ink], ['Z_3 = ' + Z3, c3, B]];
+          if(kp > .5){ L1 = [['vu de PS, la couronne bloquée tourne :', ink]]; L2 = [['N_{3/PS} = 0 − ' + epiN(N[2]) + ' = ' + epiN(-N[2]) + ' tr/min', c3, B]]; }
+          else {
+            L1 = fin && !p.N ? [['rapport Z_1/(Z_1 + Z_3) = ' + Z1 + '/' + (Z1 + Z3) + ' = ' + epiFrac(Z1, Z1 + Z3), ink]] : [['couronne 3 bloquée', ink]];
+            L2 = fin ? [[epiTours(tr) + ' de 1 = ' + epiTours(tr * Z1 / (Z1 + Z3)) + ' de PS', ink, B]] : [['1 : ' + epiTours(st.a1 / TAU), c1, B], ['     ', ink], ['PS : ' + epiTours(st.aP / TAU), cP, B]];
+          }
+        }
+      }
+      else {
+        var n3 = N3t(t), nps = wil(1200, n3);
+        T = [['1 et 3 entraînés, PS en sortie (tr/min)', ink, B]];
+        L1 = [['N_{1/0} = 1200', c1, B], ['  ', ink], ['N_{3/0} = ' + epiN(n3), c3, B], ['  →  ', ink], ['N_{PS/0} = ' + epiN(nps), cP, B]];
+        L2 = Math.abs(nps) < 20 ? [['PS immobile : N_{3/0} = λ_0 N_{1/0}', mut]] : Math.abs(n3 - 1200) < 20 ? [['N_{3/0} = N_{1/0} : tout tourne en bloc', mut]]
+           : [['Willis : N_{PS/0} = (N_{1/0} + 2 N_{3/0})/3', mut]];
+      }
+      if(T) epiLigne(a, T, W / 2, yT, fs, lw);
+      if(L1) epiLigne(a, L1, W / 2, y1, fs, lw);
+      if(L2) epiLigne(a, L2, W / 2, y2, fs, lw);
     }
   };
 
