@@ -15871,7 +15871,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 520;
+const APP_BUILD = 521;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -28125,6 +28125,31 @@ const JURY_DATA = [
    text:"En thermochimie, un bilan d’énergie est associé à un tableau d’avancement : il est nécessaire de relier rigoureusement la quantité de matière de l’un des réactifs à l’avancement de la réaction."},
   {concours:'ccinp', year:2024, subject:'maths', theme:'Algèbre linéaire', type:'citation',
    text:"Les hypothèses du théorème spectral ne sont pas connues correctement pour une proportion encore trop importante des candidats, notamment le caractère réel de la matrice."},
+  /* ——— Centrale-Supélec TSI 2026 — écrit de physique-chimie 2 ; écrit de sciences industrielles de l'ingénieur — source : https://www.concours-centrale-supelec.fr/sites/default/files/documents/Concours%20Centrale-Sup%C3%A9lec%202026%20-%20rapport%20du%20jury%20sur%20les%20%C3%A9preuves%20de%20la%20fili%C3%A8re%20TSI.pdf ——— */
+  {concours:'centrale', year:2026, subject:'physique', theme:'Électricité & électromagnétisme', type:'citation',
+   text:"Un certain nombre de candidats considèrent à tort que dans la modélisation en tant que condensateur, une intensité circule entre les armatures."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Électricité & électromagnétisme', type:'citation',
+   text:"Le tracé du cycle d’hystérésis doit être précis, en indiquant les grandeurs utiles sur les axes comme demandé, mais aussi en fléchant dans le bon sens les parties du cycle correspondant aux commutations."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Mécanique', type:'synthese',
+   text:"Synthèse (statique des fluides, barrière anti-inondation) : le moment résultant des forces de pression s'obtient en intégrant les moments élémentaires, ce que très peu de candidats perçoivent. Le jury attend aussi un vecteur unitaire correct pour diriger la force pressante élémentaire, une expression juste de la surface $\\mathrm{d}S$, et regrette que peu de candidats s'aident d'un dessin des forces."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Chimie', type:'synthese',
+   text:"Synthèse (dissolution d'un sel, cristal ionique) : $\\mathrm{H_2O}$ ne doit pas figurer dans l'équation d'une réaction de dissolution. Rappel pour le chlorure de sodium : $\\mathrm{NaCl_{(s)}=Na^+_{(aq)}+Cl^-_{(aq)}}$. En cristallographie, beaucoup de candidats oublient que chaque entité $\\mathrm{NaCl}$ contient deux ions."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Thermodynamique', type:'synthese',
+   text:"Synthèse (liquéfaction du $\\mathrm{CO_2}$, système ouvert) : écrire $\\Delta H=Q$ est inapproprié ici, il faut le premier principe pour un système en écoulement ; la distinction entre les formulations du second principe en système fermé et en système ouvert est souvent floue. Sur le diagramme $(P,h)$, ne pas tracer les isentropes sous la courbe de saturation comme des isothermes. Rappel : dans cette zone diphasée, l'isotherme est horizontale, l'isentropique ne l'est pas."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Méthode & rédaction', type:'citation',
+   text:"Les énoncés incluent toujours des questions du type « Commenter ». […] Souvent, le commentaire attendu tient en une ou deux phrases, un long développement en paragraphe est a priori à éviter."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Statique & dynamique', type:'synthese',
+   text:"Synthèse (télésiège, puissance de la pesanteur) : le jury pénalise un cosinus écrit à la place du sinus de la pente, car l'effet de la pesanteur diminuerait alors quand la pente augmente. Il faut aussi dire pourquoi seule la charge des nacelles montantes intervient : les poids des nacelles elles-mêmes se compensent. Réflexe : tester l'expression en faisant varier l'angle."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Asservissement (SLCI)', type:'synthese',
+   text:"Synthèse (marges de stabilité) : la vérification de la marge de gain est souvent oubliée. Le gain correctif qui assure la marge de phase est parfois calculé à l'envers : ici, il fallait baisser la courbe de gain, et certains calculs revenaient à la faire monter."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Asservissement (SLCI)', type:'synthese',
+   text:"Synthèse (réglage du gain d'adaptation de la consigne) : trop de candidats affirment une réponse, parfois fausse, sans explication. Le jury valorise bien plus les arguments que la relation finale : relier l'écart aux vitesses de consigne et de sortie, ou écrire l'égalité entre le gain de la boucle de retour et le produit des gains amont et aval. Rappel : l'idée est d'avoir un écart nul quand la sortie est égale à la consigne."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Chaîne de puissance', type:'synthese',
+   text:"Synthèse (moteur asynchrone) : le couplage ne se choisit pas au hasard, ses critères de choix sont explicitement au programme. Rappel : chaque enroulement doit recevoir sa tension nominale. Sur un réseau $400\\ \\mathrm{V}$ entre phases, un moteur $230/400\\ \\mathrm{V}$ se couple donc en étoile et un moteur $400/690\\ \\mathrm{V}$ en triangle."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Cinématique & mouvement', type:'synthese',
+   text:"Synthèse (chaîne de transmission) : trois erreurs faussent les rapports de transmission et les vitesses : conversion fausse des $\\mathrm{tr\\cdot min^{-1}}$ en $\\mathrm{rad\\cdot s^{-1}}$, confusion entre rayon et diamètre de la poulie, inversion des rapports des réducteurs (d'où des vitesses de moteur très faibles). L'unité du rapport entre vitesse linéaire et vitesse du moteur, $\\mathrm{m\\cdot rad^{-1}}$, est exigée."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Méthode & rédaction', type:'citation',
+   text:"le jury rappelle que l’indication USI est inacceptable, de même que l’association des unités des éléments de l’expression."},
 ];
 
 const JURY_THEMES_BY_SUBJECT = {
