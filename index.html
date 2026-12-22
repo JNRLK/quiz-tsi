@@ -1097,93 +1097,6 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
     .modal-close,.obj-btn,#goalEdit,.sel-all-btn{min-height:44px; min-width:44px;
       display:inline-flex; align-items:center; justify-content:center}
   }
-  /* ═══ DÉMONSTRATIONS ═══════════════════════════════════════════════════════════
-     Mise en page des polycopiés de colle : une chaîne d'égalités alignées sur le « = »,
-     la justification de chaque passage à droite. L'alignement à l'intérieur d'une chaîne
-     vient d'un \phantom de la tête répété sur chaque ligne (chaque ligne reste une formule
-     autonome, donc masquable et défilante) ; le CENTRAGE du bloc, lui, vient de la grille
-     .dm-chain : deux colonnes dimensionnées sur leur contenu, l'ensemble centré. On obtient
-     la page d'un polycopié — calcul au milieu, justifications en marge — et non un texte
-     collé au bord gauche. Tailles en em : le plein écran n'a qu'à grossir le conteneur. */
-  .dm-badge{display:inline-flex; align-items:center; font:600 11px/1.3 'Lexend',sans-serif; letter-spacing:.01em; text-transform:none;
-    border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line)); color:var(--accent-soft);
-    background:color-mix(in srgb,var(--accent) 10%,transparent); border-radius:999px; padding:3px 9px; white-space:nowrap; flex:none}
-  .dm-avenir{flex:none; font-size:.72em; color:var(--muted); white-space:nowrap;
-    border:1px solid var(--line); border-radius:999px; padding:2px 9px; background:var(--panel)}
-  .dm-lab{display:flex; align-items:center; gap:8px; font:600 13px/1.3 'Lexend',sans-serif; letter-spacing:0; text-transform:none; color:var(--ink); margin-bottom:8px}
-  .dm-lab::before{content:""; width:7px; height:7px; border-radius:50%; flex:none; background:var(--grad-accent); box-shadow:0 0 8px var(--a1)}
-  .dm-enonce{background:var(--block-bg); border:1px solid var(--line); border-left:3px solid var(--accent);
-    border-radius:12px; padding:15px 19px; margin:4px 0 12px; font-size:.92em; line-height:1.85}
-  .dm-avert{display:flex; gap:9px; align-items:flex-start; font-size:.78em; line-height:1.6; color:var(--warn-text);
-    background:color-mix(in srgb,var(--warn-text) 8%,transparent); border:1px solid color-mix(in srgb,var(--warn-text) 28%,var(--line));
-    border-radius:10px; padding:9px 13px; margin:0 0 12px}
-  .dm-outils{margin:0 0 14px}
-  .dm-chip{display:inline-block; border:1px solid var(--line); background:var(--panel-2); color:var(--muted);
-    border-radius:999px; padding:3px 11px; font-size:.76em; margin:0 6px 6px 0}
-  .dm-bar{position:sticky; bottom:calc(env(safe-area-inset-bottom,0px) + 12px); z-index:3; display:flex; align-items:center; gap:8px; margin:18px 0 0;
-    padding:8px 8px 8px 14px; border:1px solid var(--tile-line); border-radius:22px; background:var(--panel); box-shadow:var(--sh-card)}
-  .dm-bar[hidden]{display:none}
-  .dm-consigne{margin:2px 0 14px; font-size:.82em; color:var(--muted); line-height:1.6}
-  .dm-btns{display:flex; gap:8px; flex-wrap:wrap}
-  .dm-part{font:600 1.02em/1.35 'Lexend',sans-serif; margin:28px 0 12px; padding-left:11px; border-left:3px solid var(--c,var(--accent)); color:var(--ink)}
-  .dm-sep{border-top:1px dashed var(--line); margin:30px 0 6px}
-  .dm-p{margin:12px 0; font-size:.93em; line-height:1.85}
-  .dm-ul{margin:8px 0 12px; padding-left:22px; font-size:.93em; line-height:1.85}
-  .dm-ul li{margin:5px 0}
-  .dm-s[hidden]{display:none}
-  /* Une chaîne de calcul = une grille à deux colonnes (formules, justifications) centrée
-     en bloc. minmax(0,…) autorise la colonne à se resserrer : une formule trop large défile
-     alors dans son propre cadre au lieu de pousser la page. */
-  .dm-chain{display:grid; grid-template-columns:minmax(0,auto) minmax(0,clamp(130px,25%,250px));
-    justify-content:center; column-gap:clamp(12px,3.5vw,46px); align-items:start; margin:14px 0 18px}
-  .dm-l{display:contents}
-  .dm-l[hidden]{display:none}
-  .dm-x{min-width:0; padding:5px 0}
-  .dm-x mjx-container[display="true"]{margin:0 !important; text-align:left !important}
-  .dm-just{color:var(--muted); font-size:.78em; line-height:1.55; padding-top:11px}
-  .dm-eq{width:100%; margin:12px 0; padding:0}
-  .dm-eq mjx-container[display="true"]{text-align:center !important}
-  .dm-just-bas{width:100%; text-align:center; padding-top:2px; margin-bottom:10px}
-  .dm-res{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin:18px 0 6px}
-  .dm-box{border:1px solid var(--ink); border-radius:8px; padding:8px 17px; background:var(--block-bg); font-size:1.02em}
-  .dm-tab{border-collapse:collapse; margin:10px auto 16px; font-size:.92em}
-  .dm-tab th,.dm-tab td{border:1px solid var(--line); padding:7px 17px; text-align:center; font-weight:400}
-  .dm-tab th{background:var(--panel-2); text-align:left}
-  .dm-foot{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:26px; padding-top:16px; border-top:1px solid var(--line)}
-  .dm-note{color:var(--muted); font-size:.72em; line-height:1.5; flex:1 1 160px}
-  /* Plein écran « étude » : la démonstration prend l'écran, en colonne centrée et aérée,
-     comme la page d'un polycopié. Même mécanique que le quiz (classe .fs-active), mais
-     ALIGNÉE EN HAUT : une démonstration se lit du début à la fin, elle ne se centre pas
-     verticalement — et elle doit pouvoir défiler. */
-  #demoScreen.fs-active{
-    position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh;
-    max-width:none; margin:0; z-index:1000;
-    background:var(--bg); border:none; border-radius:0; box-shadow:none;
-    overflow:auto; -webkit-overflow-scrolling:touch;
-    padding-top:calc(max(env(safe-area-inset-top,0px),14px) + 58px);
-    padding-left:clamp(18px,5vw,56px); padding-right:clamp(18px,5vw,56px);
-    padding-bottom:max(env(safe-area-inset-bottom,0px),60px);
-    font-size:1.16em; line-height:1.8;
-  }
-  #demoScreen.fs-active > *:not(.modal-overlay){width:min(880px,100%); margin-left:auto; margin-right:auto}
-  #demoScreen.fs-active .dm-enonce{padding:18px 22px}
-  #demoScreen.fs-active .dm-x{padding:8px 0}
-  #demoScreen.fs-active .dm-p{margin:15px 0}
-  #demoScreen.fs-active .dm-part{margin:34px 0 15px}
-  #demoScreen.fs-active .dm-chain{margin:18px 0 22px}
-  #demoScreen.fs-active .dm-bar{margin-top:22px}
-  #demoScreen.fs-active .dm-fs{position:fixed; top:max(env(safe-area-inset-top,0px),14px); right:16px; z-index:1002}
-  /* Mobile : la justification passe SOUS la formule (une colonne de marge écraserait la chaîne)
-     et la grille redevient un simple empilement. */
-  @media (max-width:640px){
-    .dm-chain{display:block; margin:12px 0 16px}
-    .dm-l{display:block}
-    .dm-x{padding:4px 0}
-    .dm-just{padding-top:2px; padding-left:2px; font-size:.8em}
-    .dm-enonce{padding:13px 15px}
-    #demoScreen.fs-active{font-size:1.06em; padding-left:16px; padding-right:16px}
-  }
-
   /* ═══ AURORA (v403) ═════════════════════════════════════════════════════════════════
      Habillage et mise en page de la refonte. Rien ici ne touche à la logique : la navigation
      clique les boutons d'origine, l'accueil garde tous les identifiants que le script utilise.
@@ -3231,108 +3144,220 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
   .ds-zoom > .modal-close{position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); right:calc(env(safe-area-inset-right,0px) + 12px); width:44px; height:44px;
     background:var(--panel); color:var(--ink); box-shadow:var(--sh-card)}
 
-  /* — Démonstrations : liste (badge sous le titre, chapitre en pastille qui s'abrège), vue (vrai titre, barre collante) */
-  #demoScreen .aur-chead{flex-wrap:nowrap}
-  #demoScreen .aur-ctag{min-width:0; max-width:100%}
-  #demoScreen .aur-ctag > span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  #demoScreen .aur-chead-n{flex:none; white-space:nowrap}
-  #demoScreen .aur-nitem-n svg.i{width:14px; height:14px}
-  .aur-nitem-s .dm-badge{margin:3px 0 0 6px; vertical-align:1px}
-  .aur-nitem-s .dm-badge:first-child{margin-left:0}
-  .dm-src{white-space:nowrap}
-  .dm-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 4px}
-  .dm-title{margin:10px 0 6px; font:600 clamp(22px,5vw,30px)/1.2 'Literata',serif; color:var(--ink); letter-spacing:-.005em}
-  .dm-sous{margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--muted)}
-  .dm-avert > svg.i{width:16px; height:16px; flex:none; margin-top:2px}
-  /* barre collante : au-dessus de la barre d'onglets sous 1024 px (hors plein écran) */
-  @media (max-width:1023px){ #demoScreen:not(.fs-active) .dm-bar{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)} }
-  .dm-cpt{display:flex; flex-direction:column; gap:5px; flex:none; min-width:40px; font:600 13px/1.2 'JetBrains Mono',monospace; color:var(--muted)}
-  .dm-cpt b{color:var(--ink)}
-  .dm-prog{display:block; width:40px; height:4px; border-radius:99px; background:var(--line); overflow:hidden}
-  .dm-next-court{display:none}
-  .dm-prog i{display:block; height:100%; border-radius:inherit; background:var(--c,var(--accent))}
-  .dm-bar .btn, .dm-foot .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; margin:0; padding:11px 18px; font-size:15px; border:1.5px solid transparent}
-  .dm-bar .btn.ghost, .dm-foot .btn.ghost{border-color:var(--line)}
-  .dm-bar .dm-ib{width:46px; padding:0; flex:none}
-  .dm-bar .dm-next{flex:1; min-width:0; white-space:nowrap}
-  .dm-bar .btn svg.i, .dm-foot .btn svg.i{width:18px; height:18px}
-  .dm-foot-btns{display:flex; gap:8px; flex-wrap:wrap}
-  .dm-sue[aria-pressed="true"]{color:var(--ok-text); background:color-mix(in srgb,var(--poly) 8%,var(--panel)); border-color:color-mix(in srgb,var(--poly) 50%,transparent)}
-  [data-theme="contraste"] .dm-sue[aria-pressed="true"]{background:#000; color:#fff; border-color:#000}
-  /* étape dévoilée : au-dessus de la barre collante ; fondu aussi sur les lignes de chaîne (créneau sans boîte) */
-  .dm-s, .dm-l > .dm-x, .dm-l > .dm-just{scroll-margin-bottom:88px}
-  .dm-l.card-in > *{animation:cardFade .34s cubic-bezier(.2,.85,.25,1) backwards}
-  /* chaîne trop large sur ordinateur : empilée, justification dessous */
-  .dm-chain.dm-wide{display:block}
-  .dm-chain.dm-wide > .dm-l{display:block}
-  .dm-chain.dm-wide .dm-just{padding:0 0 8px 14px}
-  .dm-chain.dm-wide .dm-x{font-size:92%}
-  /* résultat encadré, tableau, puces d'outils : un élément flexible ou une cellule grandissait avec sa formule et élargissait
-     la page (jusqu'à +247 px à 375) ; ils se resserrent et la formule défile dans son cadre (fondu .mjx-ovf, F1) */
-  .dm-res > *{min-width:0; max-width:100%}
-  .dm-box{overflow-x:auto; overflow-y:hidden}
-  .dm-tab{display:block; max-width:100%; width:max-content; overflow-x:auto}
-  .dm-chip{max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:top}
+  /* ═══ DÉMONSTRATIONS (refonte du 22/12/2026) ═══════════════════════════════════════════════════
+     Accueil : suivi, rangement (chapitre ou colle), recherche, filtres, sections dépliables.
+     Page : la démonstration se lit comme une page de cours. Texte en Literata, une seule couleur d'accent (--c, celle
+     du chapitre) sur les numéros de partie et la conclusion ; ni panneau ni cadre autour des calculs. Hiérarchie des
+     résultats : intermédiaire = fond léger, conclusion = seul vrai cadre. */
+  .dm-mat{margin-bottom:8px}
+  .dm-seg{display:inline-flex; gap:3px; padding:4px; border-radius:999px; background:var(--panel-2); border:1px solid var(--tile-line)}
+  .dm-seg button{min-height:36px; padding:7px 16px; border:0; border-radius:999px; background:none; color:var(--muted); font:600 13.5px/1.2 'Lexend',sans-serif; cursor:pointer; white-space:nowrap}
+  .dm-seg button[aria-pressed="true"]{background:var(--panel); color:var(--ink); box-shadow:0 1px 3px rgba(20,15,50,.16)}
+  [data-theme="contraste"] .dm-seg button[aria-pressed="true"]{background:#000; color:#fff}
+  .dm-seg button:focus-visible, .dm-row:focus-visible, .dm-sec-h:focus-visible, .dm-lien:focus-visible, .dm-tirer-sec:focus-visible, .dm-plan button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  /* — Accueil — */
+  .dm-prep{display:flex; align-items:center; gap:14px 24px; margin:16px 0 14px; padding:16px 18px; border:1px solid var(--tile-line); border-radius:20px; background:var(--panel)}
+  .dm-prep-t{flex:1; min-width:0}
+  .dm-prep-t p{margin:0 0 9px; font-size:14px; color:var(--muted)}
+  .dm-prep-t p b{font:700 22px/1 'Literata',serif; color:var(--ink)}
+  .dm-prep .btn{display:inline-flex; align-items:center; gap:8px; margin:0; min-height:46px; padding:11px 20px; white-space:nowrap}
+  .dm-prep .btn svg.i{width:18px; height:18px}
+  .dm-jauge{display:flex; height:6px; border-radius:99px; background:var(--line); overflow:hidden}
+  .dm-jauge i{display:block; height:100%}
+  [data-theme="contraste"] :is(.dm-jauge, .dm-pas i){background:#fff; box-shadow:inset 0 0 0 1px #000}
+  .dm-jauge .sue, .dm-rond.sue{background:var(--ok-text)}
+  .dm-jauge .revoir, .dm-rond.revoir{background:var(--hot-text)}
+  .dm-rond{width:8px; height:8px; border-radius:50%; flex:none}
+  .dm-rond.apprendre{border:1.5px solid var(--muted)}
+  .dm-tools{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .dm-rech{flex:1; min-width:0; display:flex; align-items:center; gap:9px; min-height:46px; padding:0 15px; border:1px solid var(--tile-line); border-radius:999px; background:var(--panel); color:var(--muted)}
+  .dm-rech:focus-within{border-color:var(--accent)}
+  .dm-rech svg.i{width:17px; height:17px; flex:none}
+  .dm-rech input{flex:1; min-width:0; border:0; outline:0; background:none; color:var(--ink); font:500 16px 'Lexend',sans-serif; padding:0}
+  .dm-rech input::placeholder{color:var(--muted); font-size:14px}
+  .dm-fil{margin-bottom:14px}
+  .dm-fil small{font-size:11.5px; font-weight:500; opacity:.8}
+  .dm-sec{margin-bottom:8px; border:1px solid var(--tile-line); border-radius:18px; background:var(--panel); overflow:hidden}
+  .dm-sec-h{display:flex; align-items:center; gap:13px; width:100%; padding:12px 16px 12px 13px; border:0; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer}
+  .dm-sec-h:focus-visible{outline-offset:-3px; border-radius:18px}
+  .dm-sec-t{flex:1; min-width:0}
+  .dm-sec-t b{display:block; font-size:15px; font-weight:600; line-height:1.3}
+  .dm-sec-t span{display:block; margin-top:2px; font-size:12.5px; color:var(--muted)}
+  .dm-sec-h .dm-jauge{width:110px; flex:none}
+  .dm-sec-h > svg.i{width:16px; height:16px; flex:none; color:var(--muted); transform:rotate(90deg); transition:transform .18s}
+  .dm-sec-h[aria-expanded="true"] > svg.i{transform:rotate(-90deg)}
+  .dm-rows{padding:0 8px 8px}
+  .dm-rows[hidden]{display:none}
+  .dm-tirer-sec{display:inline-flex; align-items:center; gap:7px; min-height:40px; margin:0 0 4px 8px; padding:4px 4px; border:0; background:none; color:var(--accent-soft); font:600 13px 'Lexend',sans-serif; cursor:pointer}
+  .dm-tirer-sec svg.i{width:16px; height:16px}
+  .dm-row{display:flex; align-items:center; gap:13px; width:100%; min-height:56px; padding:10px 12px; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer}
+  .dm-row-t{flex:1; min-width:0}
+  .dm-row-t b{display:block; font-size:14.5px; font-weight:600; line-height:1.45}
+  .dm-row-t > span{display:block; margin-top:1px; font-size:13px; line-height:1.5; color:var(--muted)}
+  .dm-row-t > .dm-row-ch{display:flex; align-items:center; gap:7px; font-size:12px}
+  .dm-row-ch::before{content:""; width:7px; height:7px; border-radius:50%; flex:none; background:var(--c)}
+  .dm-row-d{flex:none; text-align:right; font-size:12px; line-height:1.5; color:var(--muted); white-space:nowrap}
+  .dm-pt{width:24px; height:24px; border-radius:50%; flex:none; display:grid; place-items:center; border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent)}
+  .dm-pt.sue{background:var(--ok-text); border-color:var(--ok-text); color:var(--panel)}
+  .dm-pt.revoir{border-color:var(--hot-text); color:var(--hot-text)}
+  .dm-pt svg.i{width:13px; height:13px; stroke-width:2.6}
+  .dm-vides{margin:16px 4px 0; font-size:12.5px; line-height:1.6; color:var(--muted)}
+  @media (hover:hover){ .dm-row:hover{background:var(--inset-soft)} .dm-sec-h:hover b, .dm-lien:hover{color:var(--accent-soft)} }
   @media (max-width:640px){
-    .dm-x mjx-mphantom{display:none}   /* retrait d'alignement inutile quand la chaîne est empilée */
-    .dm-chain > .dm-l:not(:first-child) > .dm-x{padding-left:14px}
+    .dm-prep{flex-direction:column; align-items:stretch; padding:15px 16px}
+    .dm-prep .btn{justify-content:center}
+    .dm-tools{flex-direction:column; align-items:stretch}
+    .dm-tools .dm-seg{display:flex}
+    .dm-tools .dm-seg button{flex:1}
+    .dm-rech{flex:none}
+    .dm-sec-h .dm-jauge{display:none}
+    .dm-rows{padding:0 4px 6px}
+    .dm-row{gap:11px; padding:10px 9px}
+    .dm-fil{gap:5px}
+    .dm-fil .aur-pill{padding:6px 9px; gap:4px; font-size:12px}
+    .dm-fil .dm-rond{display:none}
   }
-  @media (max-width:600px){
-    .dm-foot-btns{display:grid; grid-template-columns:1fr 1fr; width:100%}
-    .dm-foot-btns > .btn:only-child{grid-column:1 / -1}
-    .dm-foot .btn{padding:11px 10px}
-    .dm-bar{gap:6px; padding:7px 7px 7px 12px}
-    .dm-bar .dm-ib{width:42px}
-    .dm-bar .dm-next{padding:11px 10px; gap:6px}
-  }
-  @media (max-width:430px){ .dm-next-long{display:none} .dm-next-court{display:inline} }
-  @media (max-width:360px){ .dm-bar .dm-next svg.i{display:none} }
-  @media (max-width:400px){ .dm-x{font-size:94%} }
-  /* Lisibilité : la couleur du chapitre (--c) sert de fil conducteur. Calculs dans un panneau teinté, justification
-     accrochée à sa ligne par un filet, étapes nommées en pastille, « Point clé » et « Piège » en encadrés, résultat
-     cerclé de la couleur du chapitre. --dm-t fond teinté, --dm-b bordure, --dm-k texte coloré lisible dans les 3 thèmes. */
-  #demoBody{--dm-t:color-mix(in srgb,var(--c,var(--accent)) 7%,var(--panel)); --dm-b:color-mix(in srgb,var(--c,var(--accent)) 32%,var(--line));
-    --dm-k:color-mix(in srgb,var(--c,var(--accent)) 72%,var(--ink))}
-  [data-theme="contraste"] #demoBody{--dm-t:#fff; --dm-b:#000; --dm-k:#000}
-  #demoBody .dm-enonce{border-left-color:var(--c,var(--accent))}
-  #demoBody .dm-chip{background:var(--dm-t); border-color:var(--dm-b); color:var(--ink)}
-  #demoBody .dm-part{display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--dm-b); border-radius:12px;
-    background:var(--dm-t); color:var(--dm-k)}
-  #demoBody .dm-part::before{content:""; flex:none; align-self:stretch; width:4px; border-radius:99px; background:var(--c,var(--accent))}
+
+  /* — Page d'une démonstration — */
+  /* le fil d'Ariane et le bouton plein écran sur une rangée : le vrai titre est celui de la démonstration */
+  #demoScreen[data-niv="demo"] > .aur-head{margin-bottom:10px !important}
+  #demoScreen[data-niv="demo"] > .aur-head > .aur-title{display:none !important}
+  #demoScreen[data-niv="demo"] > .aur-head > #demoBack{grid-column:1}
+  .dm-tete{max-width:760px; margin:0 auto 20px}
+  .dm-head{display:flex; flex-wrap:wrap; align-items:center; gap:3px 0; margin:0; font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .dm-head span:not(:last-child)::after{content:"·"; margin:0 7px; font-weight:400; color:var(--muted)}
+  .dm-ch{font-weight:600; color:var(--ink)}
+  .dm-ch::before{content:""; display:inline-block; width:8px; height:8px; margin-right:8px; border-radius:50%; background:var(--c,var(--accent))}
+  .dm-title{margin:8px 0 4px; font:600 clamp(23px,5vw,31px)/1.25 'Literata',serif; color:var(--ink); letter-spacing:-.005em; overflow-wrap:anywhere}
+  .dm-sous{margin:0; font-size:14px; line-height:1.55; color:var(--muted)}
+  .dm-tete .dm-seg{margin-top:15px}
+  .dm-cols{max-width:760px; margin:0 auto}
+  .dm-haut, .dm-corps, .dm-aside{min-width:0}
+  .dm-lab{display:block; margin-bottom:6px; font:600 12.5px/1.3 'Lexend',sans-serif; color:var(--muted)}
+  .dm-enonce{padding:14px 20px 16px; border-left:4px solid var(--c,var(--accent)); border-radius:4px 14px 14px 4px; background:var(--inset-soft); font:400 1.06em/1.75 'Literata',serif}
+  .dm-avert{display:flex; gap:9px; align-items:flex-start; margin-top:12px; padding:9px 13px; border-radius:10px; font-size:.84em; line-height:1.6; color:var(--warn-text); background:color-mix(in srgb,var(--warn-text) 9%,transparent)}
+  .dm-avert > svg.i{width:16px; height:16px; flex:none; margin-top:3px}
+  .dm-aside{display:flex; flex-direction:column; gap:18px; margin-top:20px}
+  .dm-aside ol, .dm-aside ul{margin:0; padding:0; list-style:none; font-size:13.5px; line-height:1.55}
+  .dm-outils li{position:relative; padding:3px 0 3px 17px}
+  .dm-outils li::before{content:""; position:absolute; left:3px; top:.92em; width:5px; height:5px; border-radius:50%; background:var(--c,var(--accent))}
+  .dm-outils .btn{display:inline-flex; align-items:center; gap:7px; min-height:42px; margin:0; padding:9px 15px; font-size:13.5px}
+  .dm-outils .btn svg.i{width:16px; height:16px}
+  .dm-plan button{display:flex; align-items:flex-start; gap:10px; width:100%; padding:5px 0; border:0; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer}
+  .dm-num{flex:none; min-width:22px; height:22px; padding:0 5px; border-radius:99px; display:inline-grid; place-items:center; font:700 12px/1 'Lexend',sans-serif;
+    color:color-mix(in srgb,var(--c,var(--accent)) var(--c-mix),var(--ink)); background:color-mix(in srgb,var(--c,var(--accent)) 17%,var(--panel))}
+  [data-theme="contraste"] .dm-num{background:#000; color:#fff}
+  .dm-cols.refaire .dm-plan button:not(.vu){color:var(--muted); cursor:default; font-style:italic}
+  /* le corps du texte */
+  .dm-part{display:flex; align-items:flex-start; gap:12px; margin:38px 0 12px; font:600 1.14em/1.45 'Lexend',sans-serif; color:var(--ink); scroll-margin-top:16px}
+  .dm-part .dm-num{min-width:28px; height:28px; font-size:14px}
+  .dm-part > span:last-child{min-width:0; padding-top:1px}
+  .dm-corps{padding-top:2px}
+  .dm-p, .dm-ul{font:400 1.06em/1.8 'Literata',serif}
+  .dm-p{margin:13px 0}
+  .dm-ul{margin:10px 0 14px; padding-left:22px}
+  .dm-ul li{margin:5px 0}
+  .dm-s[hidden]{display:none}
+  .dm-nb{white-space:nowrap}   /* une formule et la ponctuation qui la suit */
   .dm-etape{margin-top:20px}
-  .dm-tag{display:inline-block; margin-right:7px; padding:1px 10px; border-radius:99px; vertical-align:1px;
-    font:600 .84em/1.65 'Lexend',sans-serif; color:var(--dm-k); background:color-mix(in srgb,var(--c,var(--accent)) 15%,var(--panel));
-    border:1px solid var(--dm-b)}
-  .dm-call{margin:16px 0; padding:11px 15px; border:1px solid; border-radius:12px; font-size:.9em; line-height:1.75}
-  .dm-call-lab{display:flex; align-items:center; gap:7px; margin-bottom:3px; font:600 11.5px/1.3 'Lexend',sans-serif; letter-spacing:.06em; text-transform:uppercase}
+  .dm-tag{margin-right:8px; font:600 .93em/1.6 'Lexend',sans-serif; color:color-mix(in srgb,var(--c,var(--accent)) var(--c-mix),var(--ink))}
+  .dm-tag::after{content:"."}
+  .dm-call{margin:18px 0; padding:2px 0 2px 16px; border-left:3px solid; font:400 1em/1.75 'Literata',serif}
+  .dm-call-lab{display:flex; align-items:center; gap:7px; font:600 13px/1.6 'Lexend',sans-serif}
   .dm-call-lab svg.i{width:15px; height:15px; flex:none}
-  .dm-cle{background:var(--dm-t); border-color:var(--dm-b)}
-  .dm-cle .dm-call-lab{color:var(--dm-k)}
-  .dm-piege{background:color-mix(in srgb,var(--warn-text) 8%,var(--panel)); border-color:color-mix(in srgb,var(--warn-text) 32%,var(--line))}
-  .dm-piege .dm-call-lab{color:var(--warn-text)}
-  [data-theme="contraste"] .dm-piege{background:#fff; border-color:#000}
-  #demoBody .dm-chain{padding:12px clamp(12px,3vw,22px); border:1px solid var(--dm-b); border-left:3px solid var(--c,var(--accent));
-    border-radius:12px; background:var(--dm-t)}
-  #demoBody .dm-chain .dm-just{align-self:stretch; margin:4px 0; padding:6px 0 6px 12px; border-left:2px solid var(--dm-b); color:var(--dm-k)}
-  #demoBody .dm-chain .dm-just:empty{border-left-color:transparent}
-  #demoBody .dm-just-bas, #demoBody .dm-res .dm-just{color:var(--dm-k)}
-  #demoBody .dm-box{border:2px solid var(--c,var(--accent)); border-radius:12px; padding:10px 18px; background:var(--dm-t);
-    box-shadow:0 6px 18px -10px var(--c,var(--accent))}
-  [data-theme="contraste"] #demoBody .dm-box{border-color:#000; box-shadow:none}
+  .dm-cle{border-color:var(--accent)} .dm-cle .dm-call-lab{color:var(--accent-soft)}
+  .dm-piege{border-color:var(--warn-text)} .dm-piege .dm-call-lab{color:var(--warn-text)}
+  /* Une chaîne de calcul = deux colonnes, formules et justifications, centrées en bloc. L'alignement sur le « = » vient
+     d'un \phantom de la tête répété sur chaque ligne. minmax(0,…) autorise une colonne à se resserrer. */
+  .dm-chain{display:grid; grid-template-columns:minmax(0,auto) minmax(0,clamp(130px,30%,230px)); justify-content:center; align-items:center; column-gap:clamp(14px,3vw,34px); margin:14px 0 18px}
+  .dm-chain[hidden]{display:none !important}
+  .dm-l{display:contents}
+  .dm-l[hidden]{display:none}
+  .dm-x{min-width:0; padding:6px 0}
+  .dm-x mjx-container[display="true"]{margin:0 !important; text-align:left !important}
+  #demoBody mjx-container.dm-tient{overflow:hidden !important; -webkit-mask-image:none !important; mask-image:none !important}
+  .dm-just{font-size:13.5px; line-height:1.55; color:var(--muted)}
+  .dm-chain .dm-just:not(:empty){padding-left:12px; border-left:2px solid var(--line)}
+  .dm-chain.dm-wide, .dm-chain.dm-wide > .dm-l:not([hidden]){display:block}
+  .dm-chain.dm-wide .dm-just:not(:empty){margin:0 0 8px 14px}
+  .dm-eq{margin:12px 0}
+  .dm-eq mjx-container[display="true"]{text-align:center !important}
+  .dm-just-bas{margin:-6px 0 14px; text-align:center}
+  .dm-res{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 16px; margin:18px 0}
+  .dm-res > *{min-width:0; max-width:100%}
+  .dm-box{padding:9px 18px; border-radius:10px; background:var(--inset-soft); overflow-x:auto; overflow-y:hidden}
+  .dm-fin .dm-box{padding:11px 20px; background:none; border:2px solid var(--c,var(--accent))}
+  [data-theme="contraste"] .dm-box{border:1px solid #000} [data-theme="contraste"] .dm-fin .dm-box{border:3px solid #000}
+  .dm-tab{display:block; width:max-content; max-width:100%; margin:12px auto 16px; border-collapse:collapse; overflow-x:auto}
+  .dm-tab th, .dm-tab td{border:1px solid var(--line); padding:7px 17px; text-align:center; font-weight:400}
+  .dm-tab th{background:var(--inset-soft); text-align:left}
+  .dm-l.card-in > *{animation:cardFade .34s cubic-bezier(.2,.85,.25,1) backwards}
+  /* mode Refaire : invite à l'endroit où l'on en est, barre collante */
+  .dm-front{display:flex; flex-wrap:wrap; gap:2px 10px; margin:26px 0 0; padding:18px 20px; border:1.5px dashed color-mix(in srgb,var(--muted) 60%,transparent); border-radius:14px; font-size:14.5px; line-height:1.6; color:var(--muted); scroll-margin-bottom:96px}
+  .dm-front[hidden], .dm-bar[hidden], .dm-foot[hidden]{display:none}
+  .dm-front b{color:var(--ink); font-weight:600}
+  .dm-bar{position:sticky; bottom:calc(env(safe-area-inset-bottom,0px) + 12px); z-index:3; display:flex; align-items:center; gap:8px; margin:16px 0 0; padding:8px; border:1px solid var(--tile-line); border-radius:999px; background:var(--panel); box-shadow:var(--sh-card)}
+  .dm-pas{flex:1; min-width:36px; display:flex; gap:4px; padding:0 8px 0 12px}
+  .dm-pas i{flex:1; height:6px; border-radius:99px; background:var(--line); overflow:hidden}
+  .dm-pas b{display:block; height:100%; border-radius:inherit; background:var(--c,var(--accent)); transition:width .25s}
+  .dm-bar .btn, .dm-foot .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; margin:0; padding:10px 18px; font-size:15px; border:1.5px solid transparent; white-space:nowrap}
+  .dm-bar .btn.ghost, .dm-foot .btn.ghost{border-color:var(--line)}
+  .dm-bar .btn svg.i, .dm-foot .btn svg.i{width:18px; height:18px; flex:none}
+  .dm-s, .dm-l > .dm-x, .dm-l > .dm-just{scroll-margin-top:16px; scroll-margin-bottom:96px}
+  /* pied */
+  .dm-foot{display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:40px; padding-top:24px; border-top:1px solid var(--line)}
+  .dm-foot p{margin:0}
+  .dm-bilan{font-size:14.5px; line-height:1.6; text-align:center}
+  .dm-choixs{display:flex; justify-content:center; gap:8px; flex-wrap:wrap}
+  .dm-choix.sue[aria-pressed="true"]{color:var(--panel); background:var(--ok-text); border-color:var(--ok-text)}
+  .dm-choix.revoir[aria-pressed="true"]{color:var(--panel); background:var(--hot-text); border-color:var(--hot-text)}
+  .dm-suite{display:flex; justify-content:center; flex-wrap:wrap; gap:4px 22px; max-width:100%}
+  .dm-lien{display:inline-flex; align-items:center; gap:8px; min-width:0; max-width:100%; min-height:44px; padding:4px 2px; border:0; background:none; color:var(--ink); font:600 14px/1.5 'Lexend',sans-serif; text-align:left; cursor:pointer}
+  .dm-lien svg.i{width:16px; height:16px; flex:none; color:var(--muted)}
+  .dm-note{font-size:12px; color:var(--muted)}
   @media (max-width:640px){
-    #demoBody .dm-chain{padding:10px 12px}
-    #demoBody .dm-chain .dm-just{margin:0 0 10px 6px; padding:2px 0 2px 10px}
-    #demoBody .dm-chain .dm-just:empty{display:none}
-    #demoBody .dm-chain > .dm-l:not(:first-child) > .dm-x{padding-left:6px}
+    .dm-tete .dm-seg{display:flex}
+    .dm-tete .dm-seg button{flex:1; min-height:42px}
+    .dm-enonce{padding:12px 15px 14px}
+    .dm-chain, .dm-l:not([hidden]){display:block}
+    .dm-chain{margin:12px 0 16px}
+    .dm-x{padding:4px 0}
+    .dm-x mjx-mphantom{display:none}   /* retrait d'alignement inutile quand la chaîne est empilée */
+    .dm-chain > .dm-l:not(:first-child) > .dm-x{padding-left:12px}
+    .dm-chain .dm-just:not(:empty){margin:4px 0 9px 14px}
+    .dm-cols.refaire .dm-plan{display:none}   /* la barre dit déjà où l'on en est */
+    .dm-pas{flex:1 1 34px; padding:0 4px 0 10px}
+    .dm-bar .btn{padding:10px 14px; font-size:14.5px}
+    .dm-choixs{display:grid; grid-template-columns:auto 1fr; width:100%}
+    .dm-foot .btn{padding:10px 12px; font-size:14.5px}
+    .dm-foot #dmAToi{width:100%}
   }
-  /* plein écran : sans l'en-tête de la rubrique (seul le bouton de sortie reste), défilement confiné */
+  @media (max-width:400px){ .dm-x{font-size:94%} }
+  /* Ordinateur : plan et outils dans la marge, toujours sous les yeux */
+  @media (min-width:1180px){
+    .dm-cols.deux{display:grid; grid-template-columns:minmax(0,1fr) 220px; grid-template-rows:auto 1fr; column-gap:40px; max-width:none}
+    .dm-cols.deux > .dm-haut{grid-area:1/1} .dm-cols.deux > .dm-corps{grid-area:2/1}
+    .dm-cols.deux > .dm-aside{grid-area:1/2/3/3; align-self:start; position:sticky; top:20px; margin:0; max-height:calc(100vh - 40px); overflow-y:auto}
+    .dm-tete:has(+ .dm-cols.deux){max-width:none}
+  }
+  /* Téléphone et tablette : pendant l'étude, la barre d'onglets s'efface (sortie par le fil d'Ariane ou le retour) */
+  body.dm-etude[data-ecran="demo"] .aur-tabbar{transform:translateY(140%); opacity:0; visibility:hidden; pointer-events:none;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s, visibility 0s .35s}
+
+  /* — Plein écran — la démonstration prend l'écran, en colonne centrée, alignée EN HAUT : elle se lit du début à la fin.
+     Même mécanique que le quiz (classe .fs-active) ; sans l'en-tête de la rubrique, seul le bouton de sortie reste. */
+  #demoScreen.fs-active{position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh; max-width:none; margin:0; z-index:1000;
+    background:var(--bg); border:none; border-radius:0; box-shadow:none; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+    padding:calc(max(env(safe-area-inset-top,0px),14px) + 58px) clamp(18px,5vw,56px) max(env(safe-area-inset-bottom,0px),40px);
+    scroll-padding-top:calc(max(env(safe-area-inset-top,0px),14px) + 58px); scroll-padding-bottom:calc(max(env(safe-area-inset-bottom,0px),40px) + 12px);
+    font-size:1.12em; line-height:1.8}
+  #demoScreen.fs-active > *:not(.modal-overlay){width:min(1080px,100%); margin-left:auto; margin-right:auto}
   #demoScreen.fs-active > .aur-head{margin:0 !important}
   #demoScreen.fs-active > .aur-head > :not(#demoFs){display:none !important}
-  #demoScreen.fs-active{overscroll-behavior:contain; scroll-padding-top:calc(max(env(safe-area-inset-top,0px),14px) + 58px)}
-  /* Plein écran : la barre collante se cale sur le bas rembourré du conteneur (padding-bottom + 12 px) ; l'étape
-     dévoilée doit finir au-dessus d'elle (88 px de marge d'étape + ce rembourrage ≥ hauteur de la barre + 8 px). */
-  #demoScreen.fs-active{scroll-padding-bottom:calc(max(env(safe-area-inset-bottom,0px),60px) + env(safe-area-inset-bottom,0px) + 12px)}
+  #demoScreen.fs-active .dm-fs{position:fixed; top:max(env(safe-area-inset-top,0px),14px); right:16px; z-index:1002}
   #demoScreen.fs-active #demoFs{background:var(--panel); box-shadow:var(--sh-card)}
+  @media (max-width:640px){ #demoScreen.fs-active{font-size:1.06em; padding-left:16px; padding-right:16px} }
   @media (max-height:500px){
     #demoScreen.fs-active{padding-top:calc(max(env(safe-area-inset-top,0px),8px) + 46px); scroll-padding-top:calc(max(env(safe-area-inset-top,0px),8px) + 46px)}
     #demoScreen.fs-active .dm-fs{top:max(env(safe-area-inset-top,0px),6px)}
@@ -15871,7 +15896,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 522;
+const APP_BUILD = 523;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -24717,11 +24742,26 @@ const DEMOS = [
   {"id":"m2-se-lemme-abel","topics":["m2_series_entieres"],"titre":"Lemme d'Abel","sous":"Si $(a_nr^{n})$ est bornée, $\\sum a_nz^{n}$ converge absolument pour $|z|&lt;r$","source":"Colle 12 (TSI2)","niveau":"exigible","outils":["Définition d’une suite bornée","Série géométrique de raison $\\frac{|z|}{r}$","Comparaison des séries à termes positifs"],"enonce":"Soit $\\sum a_nz^{n}$ une série entière. On suppose qu'il existe un réel $r&gt;0$ tel que la suite $(a_nr^{n})$ soit bornée. Montrer que, pour tout complexe $z$ tel que $|z|&lt;r$, la série $\\sum a_nz^{n}$ converge absolument.","parties":[{"nom":"Démonstration","blocs":[{"t":"p","x":"La suite $(a_nr^{n})$ est bornée : il existe $M\\geqslant0$ tel que, pour tout $n\\in\\mathbb{N}$, $|a_nr^{n}|\\leqslant M$."},{"t":"p","x":"Soient $z\\in\\mathbb{C}$ tel que $|z|&lt;r$, et $n\\in\\mathbb{N}$."},{"t":"calc","tete":"|a_nz^{n}|","l":[{"e":"\\left|a_nr^{n}\\times\\dfrac{z^{n}}{r^{n}}\\right|","j":"on fait apparaître $r^{n}\\neq0$"},{"e":"|a_nr^{n}|\\left(\\dfrac{|z|}{r}\\right)^{n}","j":"module d'un produit, $r&gt;0$"}]},{"t":"res","x":"0\\leqslant|a_nz^{n}|\\leqslant M\\left(\\dfrac{|z|}{r}\\right)^{n}","j":"$|a_nr^{n}|\\leqslant M$"},{"t":"p","x":"Or $0\\leqslant\\dfrac{|z|}{r}&lt;1$ : la série géométrique de raison $\\dfrac{|z|}{r}$ converge, donc $\\sum M\\left(\\dfrac{|z|}{r}\\right)^{n}$ aussi."},{"t":"p","x":"Par comparaison de séries à termes positifs, $\\sum|a_nz^{n}|$ converge."},{"t":"res","x":"\\textstyle\\sum a_nz^{n}\\ \\text{converge absolument}"},{"t":"p","x":"<b>Piège :</b> on ne peut rien dire si $|z|=r$. Avec $a_n=1$ et $r=1$, la suite $(a_nr^{n})$ est bornée, mais $\\sum z^{n}$ diverge en $z=1$."}]}]},
 ];
 
-/* ── Index, état, mémoire locale ──────────────────────────────────────────────── */
+/* ── Index, état, mémoire locale ──────────────────────────────────────────────────
+   Refonte du 22/12/2026 : la rubrique sert à APPRENDRE des démonstrations.
+     Accueil : où j'en suis, ce qu'il me reste (filtres), par chapitre ou par colle, « Interroge-moi ».
+     Page    : deux modes. LIRE = toute la démonstration d'un coup, comme une page de cours, avec son plan.
+               REFAIRE = l'énoncé seul ; on écrit au brouillon, puis on vérifie partie par partie ; « Indice »
+               ne donne que la ligne suivante. À la fin, l'élève dit s'il la sait.
+   Suivi : DEMO_LS (« sues », clé d'origine, inchangée : { id: vrai }) et DEMO_LS_REVOIR ({ id: date }).
+   Une démonstration n'est jamais dans les deux. Local au navigateur, hors SRS et hors cloud. */
+const DEMO_LS_REVOIR = 'quiztsi_demos_revoir';
 let _dmIdx = null;                 // { clé de chapitre : [démonstrations] }
 let _dmSubject = null;             // matière affichée dans l'écran (indépendante de l'accueil)
 let _dmLevel = null;               // année affichée
-let _dmState = null;               // { demo, n, total, steps:[html] } pendant la lecture d'une démonstration
+let _dmState = null;               // { demo, topic, mode, n, total, slots, parts, aides, outils, liste, tire } pendant une démonstration
+let _dmMode = 'lire';              // dernier mode choisi par l'élève (gardé d'une démonstration à l'autre)
+let _dmVue = 'chap';               // rangement de l'accueil : 'chap' | 'colle'
+let _dmFiltre = '';                // '' | 'apprendre' | 'revoir' | 'sue'
+let _dmQ = '';                     // recherche
+const _dmOuverts = new Set();      // sections dépliées (gardées pendant la visite)
+let _dmDernierTire = null;         // « Interroge-moi » : jamais deux fois de suite la même
+let _dmGarderVue = false;          // sortie du plein écran : l'historique recule, la démonstration affichée reste
 
 function dmIndex(){
   if(_dmIdx) return _dmIdx;
@@ -24729,18 +24769,26 @@ function dmIndex(){
   for(const d of DEMOS) for(const t of (d.topics || [])){ (idx[t] = idx[t] || []).push(d); }
   return (_dmIdx = idx);
 }
-function dmSues(){ try{ return JSON.parse(localStorage.getItem(DEMO_LS) || '{}') || {}; }catch(e){ return {}; } }
+function dmLire(cle){ try{ return JSON.parse(localStorage.getItem(cle) || '{}') || {}; }catch(e){ return {}; } }
+function dmEcrire(cle, o){ try{ localStorage.setItem(cle, JSON.stringify(o)); }catch(e){} }
+function dmSues(){ return dmLire(DEMO_LS); }
 function dmEstSue(id){ return !!dmSues()[id]; }
-function dmBasculeSue(id){
-  const o = dmSues();
-  if(o[id]) delete o[id]; else o[id] = 1;
-  try{ localStorage.setItem(DEMO_LS, JSON.stringify(o)); }catch(e){}
-  return !!o[id];
+function dmEtat(id){ return dmSues()[id] ? 'sue' : (dmLire(DEMO_LS_REVOIR)[id] ? 'revoir' : ''); }
+/* Pose l'état ('sue' | 'revoir'), ou l'enlève si c'était déjà celui-là */
+function dmPoserEtat(id, e){
+  const s = dmSues(), r = dmLire(DEMO_LS_REVOIR), deja = dmEtat(id) === e;
+  delete s[id]; delete r[id];
+  if(!deja){ if(e === 'sue') s[id] = Date.now(); else r[id] = Date.now(); }
+  dmEcrire(DEMO_LS, s); dmEcrire(DEMO_LS_REVOIR, r);
 }
 
 /* Matières et années proposées par l'écran. Les années suivent allowedLevels() : un élève
    ne se voit jamais proposer l'année au-dessus de sa classe. */
-function dmMatieres(){ return DEMO_SUBJECTS.filter(s => SUBJECTS[s]); }
+/* Seules les matières qui ont au moins une démonstration : la pastille d'une autre apparaîtra avec sa première. */
+function dmMatieres(){
+  const idx = dmIndex(), avec = new Set(Object.keys(idx).map(k => (TOPICS[k] || {}).subject));
+  const M = DEMO_SUBJECTS.filter(s => SUBJECTS[s] && avec.has(s)); return M.length ? M : ['maths'];
+}
 function dmAnnees(){
   const AL = (typeof allowedLevels === 'function') ? allowedLevels() : ['tsi1', 'tsi2'];
   return ['tsi1', 'tsi2'].filter(l => AL.includes(l));
@@ -24766,139 +24814,217 @@ function dmChapitresDe(subject, level){
     .filter(k => TOPICS[k].subject === subject && TOPICS[k].level === level)
     .map(k => ({ k, n:(idx[k] || []).length }));
 }
+/* Tout ce que couvre l'écran : chapitres, et démonstrations DISTINCTES (la somme des entiers est rangée dans
+   « Sommes » ET dans « Récurrence » : la compter deux fois annoncerait 96 démonstrations là où il y en a 62). */
+function dmPortee(){
+  const { s, l } = dmScope(), idx = dmIndex(), vus = new Set(), demos = [];
+  const chaps = dmChapitresDe(s, l);
+  chaps.forEach(c => (idx[c.k] || []).forEach(d => { if(!vus.has(d.id)){ vus.add(d.id); demos.push({ d, topic:c.k }); } }));
+  return { s, l, chaps, demos };
+}
+/* Numéros de colle lus dans la source (« Colle 9 (TSI2) », « Colles 2-3 »). Une colle de TSI2 ne se mélange pas
+   à celles de TSI1 quand la démonstration est rangée dans les deux années. */
+function dmColles(d, l){
+  const src = String(d.source || '');
+  if((l === 'tsi2') !== /TSI2/.test(src)) return [];
+  const m = /Colles?\s+(?:n°\s*)?(\d+)(?:\s*[-–]\s*(\d+))?/.exec(src); if(!m) return [];
+  const r = []; for(let i = +m[1], b = m[2] ? +m[2] : i; i <= b && r.length < 6; i++) r.push(i);
+  return r;
+}
+function dmSrc(d){ return String(d.source || '').replace(/\s*\(TSI\d\)/, '').replace(/\s*[—–]\s*\d{4}\/\d{4}/, ''); }
 
 /* ── Barre matière × année ────────────────────────────────────────────────────── */
 function dmBarreHTML(){
   const { s, l } = dmScope();
-  /* AURORA (v405) : pastilles de matière, puis d'année */
-  let h = '<div class="aur-pills" style="margin-bottom:8px">'
-    + dmMatieres().map(k => '<button type="button" class="aur-pill' + (k === s ? ' on' : '') + '" data-dsub="' + k + '">' + SUBJECTS[k].name + '</button>').join('')
+  const M = dmMatieres();
+  let h = M.length < 2 ? '' : '<div class="aur-pills dm-mat">'
+    + M.map(k => '<button type="button" class="aur-pill' + (k === s ? ' on' : '') + '" data-dsub="' + k + '">' + SUBJECTS[k].name + '</button>').join('')
     + '</div>';
   const A = dmAnnees().filter(k => dmChapitresDe(s, k).length);   // pas de pastille vers une année sans chapitre
   if(A.length > 1){
-    h += '<div class="aur-pills aur-pills-sm" style="margin-bottom:4px">'
+    h += '<div class="aur-pills aur-pills-sm dm-an">'
       + A.map(k => '<button type="button" class="aur-pill' + (k === l ? ' on' : '') + '" data-dlev="' + k + '">' + LEVELS[k].name + '</button>').join('')
       + '</div>';
   }
   return h;
 }
 function dmBarreWire(host){
-  host.querySelectorAll('[data-dsub]').forEach(b => b.onclick = () => { _dmSubject = b.dataset.dsub; dmRenderChapitres(); });
-  host.querySelectorAll('[data-dlev]').forEach(b => b.onclick = () => { _dmLevel = b.dataset.dlev; dmRenderChapitres(); });
+  const change = () => { _dmFiltre = ''; _dmQ = ''; dmRenderChapitres(); };
+  host.querySelectorAll('[data-dsub]').forEach(b => b.onclick = () => { _dmSubject = b.dataset.dsub; change(); });
+  host.querySelectorAll('[data-dlev]').forEach(b => b.onclick = () => { _dmLevel = b.dataset.dlev; change(); });
 }
 
 /* ── F6 : niveaux, en-tête et historique de l'écran ───────────────────────────────────────────
-   Niveaux chap → liste → demo (→ plein écran) posés sur #demoScreen (data-niv, data-topic) : la CSS du lot F6
-   y règle l'en-tête et les surfaces, et le retour du téléphone (aurOnSub) remonte d'un niveau. */
+   Niveaux chap → demo (→ plein écran) posés sur #demoScreen (data-niv, data-topic) ; le retour du téléphone
+   (aurOnSub) remonte d'un niveau. L'ancien niveau « liste » (un écran par chapitre) est devenu une section
+   dépliable de l'accueil : une entrée d'historique { dm:'liste' } ouvre cette section. */
 function f6DmNiv(niv, topic){
   const sc = $('#demoScreen'); if(sc){ sc.dataset.niv = niv; sc.dataset.topic = topic || ''; }
+  document.body.classList.toggle('dm-etude', niv === 'demo');   // sur téléphone, la barre d'onglets s'efface pendant l'étude (CSS)
 }
 function f6DmNom(info){ return String(info.name || '').replace(/^\s*\d+[.)]\s*/, ''); }   // même nom partout, sans numéro
 function f6DmSub(sub){
   const sc = $('#demoScreen'); if(!sc) return;
-  const cur = sc.dataset.niv || 'chap', fs = dmFsActif();
+  const cur = sc.dataset.niv || 'chap', fs = dmFsActif(), garder = _dmGarderVue; _dmGarderVue = false;
   if(sub && sub.dm === 'fs'){   // en avançant dans l'historique : de retour au plein écran
     if(!fs && cur === 'demo' && _dmState && _dmState.demo.id === sub.id) dmFsEntrer({hist:false});
     return;
   }
   if(fs) dmFsSortir({hist:false});   // le retour sort d'abord du plein écran
-  if(!sub){ if(cur !== 'chap') dmRenderChapitres(sc.dataset.topic); return; }
-  if(sub.dm === 'liste'){
-    if(cur !== 'liste' || sc.dataset.topic !== sub.topic) dmRenderListe(sub.topic, cur === 'demo' && _dmState ? _dmState.demo.id : null);
-    return;
-  }
+  if(!sub){ if(cur !== 'chap') dmRenderChapitres(); return; }
+  if(sub.dm === 'liste'){ _dmOuverts.add('chap:' + sub.topic); dmRenderChapitres(); return; }
   if(sub.dm === 'demo'){
-    if(cur === 'demo' && _dmState && _dmState.demo.id === sub.id) return;   // déjà affichée (sortie du plein écran)
+    if(cur === 'demo' && _dmState){
+      if(_dmState.demo.id === sub.id) return;                              // déjà affichée
+      if(fs || garder){ aurReplaceSub({dm:'demo', id:_dmState.demo.id, topic:_dmState.topic}); return; }   // changée pendant le plein écran
+    }
     const d = DEMOS.find(x => x.id === sub.id);
     if(d) dmRenderDemo(d, sub.topic); else dmRenderChapitres();
   }
 }
 
-/* ── Écran 1 : les chapitres ──────────────────────────────────────────────────── */
-function dmRenderChapitres(depuis){
-  const body = $('#demoBody'); if(!body) return;
-  _dmState = null;
-  f6DmNiv('chap'); body.style.removeProperty('--c');
-  const { s, l } = dmScope();
-  const chaps = dmChapitresDe(s, l);
-  /* Une même démonstration peut vivre dans plusieurs chapitres (la somme des entiers est
-     rangée dans « Sommes » ET dans « Récurrence ») : le résumé compte des démonstrations
-     DISTINCTES, pas des apparitions, sinon il annonce 96 démonstrations là où il y en a 62. */
-  const vues = new Set(), sus = new Set();
-  chaps.forEach(c => (dmIndex()[c.k] || []).forEach(d => { vues.add(d.id); if(dmEstSue(d.id)) sus.add(d.id); }));
-  const nDemos = vues.size, sues = sus.size, nChaps = chaps.filter(c => c.n).length;
-  let html = dmBarreHTML();
-  if(!chaps.length){ body.innerHTML = html + '<div class="empty-state">Aucun chapitre pour cette matière.</div>'; dmBarreWire(body); return; }
-  /* F6 : phrase de synthèse courte (« 64 démonstrations · 27 chapitres ») */
-  html += '<p class="aur-meta-line" style="margin:10px 2px 14px;line-height:1.55">'
-    + (nDemos
-        ? '<b style="color:var(--ink)">' + nDemos + '</b> démonstration' + (nDemos > 1 ? 's' : '')
-          + ' · <b style="color:var(--ink)">' + nChaps + '</b> chapitre' + (nChaps > 1 ? 's' : '')
-          + (sues ? ' · <b style="color:var(--ink)">' + sues + '</b> que tu sais refaire' : '')
-        : 'Aucune démonstration écrite dans cette matière pour l’instant : les chapitres sont prêts à en accueillir.')
-    + '</p>';
-  html += '<div class="aur-cgrid">';
-  for(const { k, n } of chaps){
-    const info = TOPICS[k] || { name:k, raw:'#888' };
-    const ok = (dmIndex()[k] || []).filter(d => dmEstSue(d.id)).length;
-    const m = /^\s*(\d+)[.)]\s*/.exec(info.name || '');
-    const num = m ? m[1].padStart(2, '0') : String(info.name || '·').trim().charAt(0).toUpperCase();
-    html += '<button type="button" class="aur-ccard' + (n ? '' : ' vide') + '" data-dtopic="' + k + '" style="--c:' + info.raw + '">'
-      + '<span class="aur-ccard-ic">' + num + '</span>'
-      + '<span class="aur-ccard-txt"><b>' + (f6DmNom(info) || k) + '</b>'
-      + '<span>' + (n ? n + ' démo' + (n > 1 ? 's' : '') + (ok ? ' · ' + ok + ' sue' + (ok > 1 ? 's' : '') : '') : 'à venir') + '</span></span>'
-      + '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
+/* ── Écran 1 : l'accueil de la rubrique ───────────────────────────────────────── */
+function dmNorm(s){ return String(s || '').toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, ' ').replace(/[\\${}]/g, ' ').replace(/’/g, "'"); }
+const _dmTxt = {};
+function dmTexte(d){
+  return _dmTxt[d.id] || (_dmTxt[d.id] = dmNorm([d.titre, d.sous, d.source, (d.outils || []).join(' '),
+    (d.topics || []).map(t => (TOPICS[t] || {}).name).join(' ')].join(' ')));
+}
+function dmGarde(x){
+  if(_dmFiltre && (dmEtat(x.d.id) || 'apprendre') !== _dmFiltre) return false;
+  const q = dmNorm(_dmQ).trim(); if(!q) return true;
+  const t = dmTexte(x.d); return q.split(/\s+/).every(m => t.includes(m));
+}
+function dmGroupes(p){
+  if(_dmVue === 'colle'){
+    const g = new Map();
+    p.demos.forEach(x => { const c = dmColles(x.d, p.l); (c.length ? c : [0]).forEach(n => { if(!g.has(n)) g.set(n, []); g.get(n).push(x); }); });
+    return [...g.keys()].sort((a, b) => (a || 999) - (b || 999)).map(n => ({ cle:'colle:' + p.l + ':' + n, c:'var(--accent)',
+      nom:n ? 'Colle ' + n : 'Autres démonstrations', ic:n ? String(n) : '·', items:g.get(n) }));
   }
-  body.innerHTML = html + '</div>';
-  dmBarreWire(body);
-  body.querySelectorAll('[data-dtopic]').forEach(b => b.onclick = () => { aurPushSub({dm:'liste', topic:b.dataset.dtopic}); dmRenderListe(b.dataset.dtopic); });
+  return p.chaps.filter(c => c.n).map(({ k }) => {
+    const info = TOPICS[k], m = /^\s*(\d+)[.)]\s*/.exec(info.name || '');
+    return { cle:'chap:' + k, c:info.raw, nom:f6DmNom(info) || k, ic:m ? m[1].padStart(2, '0') : String(info.name || '·').trim().charAt(0).toUpperCase(),
+      items:dmIndex()[k].map(d => ({ d, topic:k })) };
+  });
+}
+const DM_ETATS = { sue:'Je sais la refaire', revoir:'À revoir', '':'À apprendre' };
+function dmPastille(e){
+  return '<span class="dm-pt ' + (e || 'rien') + '" role="img" aria-label="' + DM_ETATS[e] + '" title="' + DM_ETATS[e] + '">'
+    + (e ? '<svg class="i" aria-hidden="true"><use href="#i-' + (e === 'sue' ? 'check' : 'refresh') + '"/></svg>' : '') + '</span>';
+}
+function dmRowHTML(x){
+  const d = x.d, colle = _dmVue === 'colle', info = TOPICS[x.topic] || {};
+  const droite = [colle ? '' : dmSrc(d), d.niveau === 'classique' ? '<i>classique</i>' : ''].filter(Boolean).join('<br>');
+  return '<button type="button" class="dm-row" data-ddemo="' + d.id + '" data-dtopic="' + x.topic + '">' + dmPastille(dmEtat(d.id))
+    + '<span class="dm-row-t"><b>' + d.titre + '</b>' + (d.sous ? '<span>' + d.sous + '</span>' : '')
+    + (colle ? '<span class="dm-row-ch" style="--c:' + (info.raw || '#888') + '">' + f6DmNom(info) + '</span>' : '') + '</span>'
+    + (droite ? '<span class="dm-row-d">' + droite + '</span>' : '') + '</button>';
+}
+function dmJaugeHTML(items){
+  const n = items.length || 1, ok = items.filter(x => dmEtat(x.d.id) === 'sue').length, rv = items.filter(x => dmEtat(x.d.id) === 'revoir').length;
+  return '<span class="dm-jauge" aria-hidden="true"><i class="sue" style="width:' + (100 * ok / n) + '%"></i><i class="revoir" style="width:' + (100 * rv / n) + '%"></i></span>';
+}
+function dmSecCorps(g){
+  return (g.vus.length > 1 ? '<button type="button" class="dm-tirer-sec" data-dtirer="' + g.cle + '"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>'
+      + 'Interroge-moi sur ' + (_dmVue === 'colle' ? 'cette colle' : 'ce chapitre') + '</button>' : '')
+    + g.vus.map(dmRowHTML).join('');
+}
+function dmSecHTML(g, ouvert){
+  const ok = g.items.filter(x => dmEtat(x.d.id) === 'sue').length, rv = g.items.filter(x => dmEtat(x.d.id) === 'revoir').length;
+  const n = g.items.length, filtre = _dmFiltre || dmNorm(_dmQ).trim();
+  const det = filtre ? g.vus.length + ' sur ' + n : [n + ' démonstration' + (n > 1 ? 's' : ''), ok ? ok + ' sue' + (ok > 1 ? 's' : '') : '', rv ? rv + ' à revoir' : ''].filter(Boolean).join(' · ');
+  return '<section class="dm-sec" style="--c:' + g.c + '"><button type="button" class="dm-sec-h" data-dsec="' + g.cle + '" aria-expanded="' + ouvert + '">'
+    + '<span class="aur-ccard-ic">' + g.ic + '</span><span class="dm-sec-t"><b>' + g.nom + '</b><span>' + det + '</span></span>'
+    + dmJaugeHTML(g.items) + '<svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></button>'
+    + '<div class="dm-rows"' + (ouvert ? '>' + dmSecCorps(g) : ' hidden>') + '</div></section>';
+}
+/* La liste seule (recherche et filtres ne redessinent pas le champ de saisie) */
+let _dmGr = [];
+function dmRenderListe(){
+  const el = $('#dmListe'); if(!el) return;
+  const p = dmPortee(), filtre = _dmFiltre || dmNorm(_dmQ).trim();
+  _dmGr = dmGroupes(p).map(g => Object.assign(g, { vus:g.items.filter(dmGarde) })).filter(g => g.vus.length);
+  el.innerHTML = _dmGr.length ? _dmGr.map(g => dmSecHTML(g, !!filtre || _dmGr.length === 1 || _dmOuverts.has(g.cle))).join('')
+    : '<div class="empty-state">' + (_dmQ.trim() ? 'Aucune démonstration ne correspond à cette recherche.'
+        : _dmFiltre === 'revoir' ? 'Rien à revoir pour l’instant.' : _dmFiltre === 'sue' ? 'Aucune pour l’instant : à la fin d’une démonstration, coche « Je sais la refaire ».'
+        : 'Tu sais toutes les refaire.') + '</div>';
+  typeset(el);
+}
+function dmRenderChapitres(){
+  const body = $('#demoBody'); if(!body) return;
+  const der = _dmState ? _dmState.demo.id : null;   // retour d'une démonstration : sa ligne reste en vue
+  _dmState = null; f6DmNiv('chap'); body.style.removeProperty('--c');
   const bk = $('#demoBack'); if(bk) bk.style.display = 'none';
   dmFsMontrer(false);
-  typeset(body);
-  const t = depuis ? body.querySelector('.aur-ccard[data-dtopic="' + depuis + '"]') : null;   // retour : le chapitre quitté reste en vue
-  if(t) t.scrollIntoView({ block:'center' });
-}
-
-/* ── Écran 2 : les démonstrations d'un chapitre ───────────────────────────────── */
-function dmRenderListe(topic, depuis){
-  const body = $('#demoBody'); if(!body) return;
-  _dmState = null;
-  f6DmNiv('liste', topic); body.style.removeProperty('--c');
-  const info = TOPICS[topic] || { name:topic, raw:'#888' };
-  const list = dmIndex()[topic] || [];
-  let html = '<div class="aur-chead" style="--c:' + info.raw + '"><span class="aur-ctag"><span>' + f6DmNom(info) + '</span></span>'
-    + '<span class="aur-chead-n">' + (list.length ? list.length + ' démonstration' + (list.length > 1 ? 's' : '') : '') + '</span></div><div class="aur-nlist">';
-  if(!list.length){
-    html += '<div class="empty-state">Aucune démonstration écrite dans ce chapitre pour l’instant.<br>'
-      + '<span style="font-size:12.5px">La section existe déjà : elle se remplira au fil des colles et des DS.</span></div>';
+  const p = dmPortee(), n = p.demos.length;
+  if(!n){
+    body.innerHTML = dmBarreHTML() + '<div class="empty-state">Aucune démonstration écrite dans cette matière pour l’instant.</div>';
+    dmBarreWire(body); return;
   }
-  list.forEach((d, i) => {
-    const sue = dmEstSue(d.id);
-    /* F6 : badge SOUS le titre, au bout de la ligne de sous-titre (il écrasait le titre sur 4 à 7 lignes) ;
-       « · Colle 2 » insécable */
-    const badge = d.niveau === 'exigible' ? '<span class="dm-badge">À savoir refaire</span>' : '';
-    html += '<button type="button" class="aur-nitem" data-ddemo="' + d.id + '" style="--c:' + info.raw + '">'
-      + '<span class="aur-nitem-n' + (sue ? ' sue' : '') + '">' + (sue ? '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>' : (i + 1)) + '</span>'
-      + '<span class="aur-nitem-t"><b>' + d.titre + '</b>'
-      + (d.sous || d.source || badge
-          ? '<span class="aur-nitem-s">' + (d.sous || '') + (d.source ? (d.sous ? ' ' : '') + '<span class="dm-src">' + (d.sous ? '· ' : '') + d.source + '</span>' : '') + badge + '</span>'
-          : '')
-      + '</span>'
-      + '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
+  const cpt = { sue:0, revoir:0, apprendre:0 }; p.demos.forEach(x => cpt[dmEtat(x.d.id) || 'apprendre']++);
+  const colles = p.demos.some(x => dmColles(x.d, p.l).length); if(!colles) _dmVue = 'chap';
+  const seg = (v, t) => '<button type="button" data-dvue="' + v + '" aria-pressed="' + (_dmVue === v) + '">' + t + '</button>';
+  const fil = (v, t, k) => '<button type="button" class="aur-pill' + (_dmFiltre === v ? ' on' : '') + '" data-dfil="' + v + '" aria-pressed="' + (_dmFiltre === v) + '">'
+    + (v ? '<i class="dm-rond ' + v + '"></i>' : '') + t + ' <small>' + k + '</small></button>';
+  const vides = p.chaps.filter(c => !c.n).map(c => f6DmNom(TOPICS[c.k]));
+  body.innerHTML = dmBarreHTML()
+    + '<div class="dm-prep"><div class="dm-prep-t"><p><b>' + cpt.sue + '</b> sur ' + n + ' que tu sais refaire</p>' + dmJaugeHTML(p.demos) + '</div>'
+    + '<button type="button" class="btn" id="dmTirer"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Interroge-moi</button></div>'
+    + '<div class="dm-tools">' + (colles ? '<div class="dm-seg" role="group" aria-label="Rangement">' + seg('chap', 'Par chapitre') + seg('colle', 'Par colle') + '</div>' : '')
+    + '<label class="dm-rech"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="dmRech" placeholder="Rechercher : Riemann, récurrence…" aria-label="Rechercher une démonstration" autocomplete="off"></label></div>'
+    + '<div class="aur-pills aur-pills-sm dm-fil">' + fil('', 'Toutes', n) + fil('apprendre', 'À apprendre', cpt.apprendre) + fil('revoir', 'À revoir', cpt.revoir) + fil('sue', 'Sues', cpt.sue) + '</div>'
+    + '<div id="dmListe"></div>'
+    + (vides.length ? '<p class="dm-vides">Pas encore de démonstration : ' + vides.join(', ') + '.</p>' : '');
+  dmBarreWire(body);
+  body.querySelectorAll('[data-dvue]').forEach(b => b.onclick = () => { _dmVue = b.dataset.dvue; body.querySelectorAll('[data-dvue]').forEach(o => o.setAttribute('aria-pressed', o === b)); dmRenderListe(); });
+  body.querySelectorAll('[data-dfil]').forEach(b => b.onclick = () => {
+    _dmFiltre = b.dataset.dfil;
+    body.querySelectorAll('[data-dfil]').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+    dmRenderListe();
   });
-  body.innerHTML = html + '</div>';
-  body.querySelectorAll('[data-ddemo]').forEach(b => b.onclick = () => {
-    const d = DEMOS.find(x => x.id === b.dataset.ddemo); if(d){ aurPushSub({dm:'demo', id:d.id, topic}); dmRenderDemo(d, topic); }
-  });
-  const bk = $('#demoBack'); if(bk) f6Crumb(bk, 'Chapitres', () => f6Remonter('demo', () => dmRenderChapitres(topic)));
-  dmFsMontrer(false);
-  typeset(body);
-  const t = depuis ? body.querySelector('.aur-nitem[data-ddemo="' + depuis + '"]') : null;   // retour : la démonstration quittée reste en vue
-  if(t) t.scrollIntoView({ block:'center' }); else window.scrollTo(0, 0);
+  const r = $('#dmRech'); let tm = 0;
+  r.value = _dmQ; r.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { _dmQ = r.value; dmRenderListe(); }, 160); };
+  $('#dmTirer').onclick = () => { const L = p.demos.filter(dmGarde); dmTirer(L.length ? L : p.demos); };
+  $('#dmListe').onclick = e => {
+    const h = e.target.closest('[data-dsec]'), t = e.target.closest('[data-dtirer]'), w = e.target.closest('[data-ddemo]');
+    if(h) dmPlier(h);
+    else if(t){ const g = _dmGr.find(x => x.cle === t.dataset.dtirer); if(g) dmTirer(g.vus); }
+    else if(w){
+      const g = _dmGr.find(x => x.cle === w.closest('.dm-sec').querySelector('[data-dsec]').dataset.dsec), x = g && g.vus.find(y => y.d.id === w.dataset.ddemo);
+      if(x){ _dmOuverts.add(g.cle); dmOuvrir(x, { liste:g.vus }); }
+    }
+  };
+  dmRenderListe();
+  const l = der ? body.querySelector('.dm-row[data-ddemo="' + der + '"]') : null;
+  if(l) l.scrollIntoView({ block:'center' }); else window.scrollTo(0, 0);
+}
+function dmPlier(h){
+  const g = _dmGr.find(x => x.cle === h.dataset.dsec), rows = h.nextElementSibling; if(!g || !rows) return;
+  const on = h.getAttribute('aria-expanded') !== 'true';
+  h.setAttribute('aria-expanded', on); rows.hidden = !on;
+  if(on){ _dmOuverts.add(g.cle); rows.innerHTML = dmSecCorps(g); typeset(rows); } else { _dmOuverts.delete(g.cle); rows.innerHTML = ''; }
+}
+/* « Interroge-moi » : une démonstration au hasard, comme en colle, ouverte sur l'énoncé seul. D'abord celles que
+   l'on ne sait pas (« à revoir » compte double) ; quand tout est su, parmi les plus anciennement cochées. */
+function dmTirer(L){
+  let R = L.filter(x => dmEtat(x.d.id) !== 'sue');
+  if(!R.length){ const s = dmSues(); R = L.slice().sort((a, b) => (+s[a.d.id] || 0) - (+s[b.d.id] || 0)).slice(0, Math.max(2, Math.ceil(L.length / 3))); }
+  if(R.length > 1) R = R.filter(x => x.d.id !== _dmDernierTire);
+  R = R.concat(R.filter(x => dmEtat(x.d.id) === 'revoir'));
+  const x = R[Math.floor(Math.random() * R.length)]; if(!x) return;
+  _dmDernierTire = x.d.id;
+  dmOuvrir(x, { mode:'refaire', liste:L, tire:true });
+}
+/* Ouvre une démonstration : depuis l'accueil elle prend son entrée d'historique, depuis une autre elle la remplace */
+function dmOuvrir(x, opt){
+  const sub = { dm:dmFsActif() ? 'fs' : 'demo', id:x.d.id, topic:x.topic };
+  if($('#demoScreen').dataset.niv === 'demo') aurReplaceSub(sub); else aurPushSub(sub);
+  dmRenderDemo(x.d, x.topic, opt);
 }
 
-/* ── Écran 3 : une démonstration, étape par étape ─────────────────────────────── */
-/* Une étape = un fragment HTML gardé de côté ; il n'entre dans le DOM (et dans MathJax)
+/* ── Écran 2 : une démonstration ──────────────────────────────────────────────── */
+/* Une étape = un fragment HTML gardé de côté ; en mode Refaire il n'entre dans le DOM (et dans MathJax)
    qu'au moment où on le dévoile. Tant qu'il attend, MathJax ne le voit pas : pas de
    formule mesurée dans un conteneur display:none, donc pas de rendu tassé. */
 function dmLigneHTML(tete, rhs, j, premiere){
@@ -24915,90 +25041,102 @@ function dmParaHTML(x){
   if(!m) return '<p class="dm-p">' + x + '</p>';
   const lab = m[1].trim(), reste = x.slice(m[0].length);
   const encadre = (cls, ic) => '<div class="dm-call ' + cls + '"><span class="dm-call-lab"><svg class="i" aria-hidden="true"><use href="#' + ic + '"/></svg>'
-    + lab + '</span>' + reste + '</div>';
+    + lab + '</span>' + reste.charAt(0).toUpperCase() + reste.slice(1) + '</div>';
   if(DM_PIEGE.test(lab)) return encadre('dm-piege', 'i-alert');
   if(DM_CLE.test(lab)) return encadre('dm-cle', 'i-bulb');
   return '<p class="dm-p dm-etape"><span class="dm-tag">' + lab + '</span>' + reste + '</p>';
 }
-function dmBlocHTML(b){
-  if(b.t === 'p')  return dmParaHTML(b.x);
-  if(b.t === 'ul') return '<ul class="dm-ul">' + b.x.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+/* « $H_n$ . » : la ponctuation ne part jamais seule à la ligne après une formule en ligne */
+function dmColle(x){
+  return String(x).replace(/\$\$[\s\S]+?\$\$|(\$[^$]+\$)((?:<\/b>)?(?:[.,)]|[ \u00a0\u202f]?[:;!?»]|&nbsp;[:;!?»])+)/g, (t, f, p) => !f || p.includes('</b>') ? t : '<span class="dm-nb">' + f + p + '</span>');
+}
+function dmBlocHTML(b, fin){
+  if(b.t === 'p')  return dmParaHTML(dmColle(b.x));
+  if(b.t === 'ul') return '<ul class="dm-ul">' + b.x.map(x => '<li>' + dmColle(x) + '</li>').join('') + '</ul>';
   if(b.t === 'eq') return '<div class="dm-x dm-eq">$$' + b.x + '$$</div>'
     + (b.j ? '<div class="dm-just dm-just-bas">' + b.j + '</div>' : '');
-  if(b.t === 'res') return '<div class="dm-res"><span class="dm-box">$' + b.x + '$</span>'
+  if(b.t === 'res') return '<div class="dm-res' + (fin ? ' dm-fin' : '') + '"><span class="dm-box">$' + b.x + '$</span>'
     + (b.j ? '<span class="dm-just">' + b.j + '</span>' : '') + '</div>';
   if(b.t === 'tab') return (b.cap ? '<p class="dm-p"><b>' + b.cap + '</b></p>' : '')
     + '<table class="dm-tab"><tbody>' + b.r.map(row => '<tr>' + row.map((c, i) =>
         (i === 0 ? '<th>' + c + '</th>' : '<td>' + c + '</td>')).join('') + '</tr>').join('') + '</tbody></table>';
   return '';
 }
-function dmRenderDemo(d, topic){
-  const body = $('#demoBody'); if(!body) return;
-  const info = TOPICS[topic] || { name:topic, raw:'#888' };
-  f6DmNiv('demo', topic); body.style.setProperty('--c', info.raw);
-
-  /* Le titre d'une partie et ses blocs de contexte n'apparaissent qu'avec la PREMIÈRE étape
-     de cette partie : sinon « Variance de X » et la formule de König–Huygens s'affichent
-     pendant qu'on cherche encore l'espérance. Ils portent donc l'indice de l'étape qui les
-     suit, et se dévoilent avec elle. */
-  const slots = [];                                   // { st, html, cls } — st = étape qui le fait apparaître
-  let st = 0, attente = [];
-  const flush = () => { if(attente.length){ slots.push({ st, html:attente.join(''), cls:'dm-s' }); attente = []; } };
-
+/* « a) Une somme » : la lettre ou le numéro écrit dans le titre devient la pastille ; sinon, le rang de la
+   partie (ou un point, si d'autres titres de la même démonstration portent déjà leur numéro) */
+function dmTitrePartie(nom, i, mixte){
+  const m = /^(\s*<span>)?\s*([0-9]|[a-h])[.)]\s+(?:et\s+([a-h])[.)]\s+)?/.exec(nom);
+  return m ? { rep:m[2] + (m[3] ? '-' + m[3] : ''), nom:(m[1] || '') + nom.slice(m[0].length) } : { rep:mixte ? '•' : String(i + 1), nom };
+}
+/* Découpe en étapes : slots = { st, html, cls } (st = étape qui le fait apparaître) ; parts = { a, b, nom, rep }, les étapes
+   a … b-1. S'il y a plusieurs parties, le TITRE de chacune est sa première étape : il dit quoi faire, c'est le premier indice.
+   Un bloc de contexte (ctx) apparaît avec l'étape qui le suit, ou avec la dernière de sa partie. */
+function dmEtapes(d){
+  const slots = [], parts = [], multi = d.parties.length > 1, mixte = d.parties.some(p => dmTitrePartie(p.nom, 0, true).rep !== '•');
+  let st = 0, attente = [], fin = null;
+  d.parties.forEach(p => p.blocs.forEach(b => { if(b.t === 'res') fin = b; }));   // le dernier résultat encadré = la conclusion
+  const flush = s => { if(attente.length){ slots.push({ st:s, html:attente.join(''), cls:'dm-s' }); attente = []; } };
   d.parties.forEach((part, pi) => {
-    if(pi) attente.push('<div class="dm-sep"></div>');
-    attente.push('<p class="dm-part">' + part.nom + '</p>');
+    const t = dmTitrePartie(part.nom, pi, mixte), p = { a:st, b:0, nom:t.nom, rep:t.rep }; parts.push(p);
+    if(multi || !/^démonstration$/i.test(part.nom))
+      attente.push('<h4 class="dm-part" data-part="' + pi + '">' + (multi ? '<span class="dm-num">' + t.rep + '</span>' : '') + '<span>' + t.nom + '</span></h4>');
+    if(multi){ flush(st); st++; }
     part.blocs.forEach(b => {
       if(b.ctx){ attente.push(dmBlocHTML(b)); return; }
+      flush(st);
       if(b.t === 'calc'){
-        b.l.forEach((ligne, i) => {
-          flush();
-          /* ouvre/ferme : la chaîne entière vit dans une grille .dm-chain, ce qui centre le
-             bloc de calcul et range les justifications dans une colonne de marge. */
-          slots.push({ st, html:dmLigneHTML(b.tete, ligne.e, ligne.j, i === 0), cls:'dm-s dm-l',
-                       ouvre:(i === 0), ferme:(i === b.l.length - 1) });
-          st++;
-        });
-      }else{
-        flush();
-        slots.push({ st, html:dmBlocHTML(b), cls:'dm-s' });
-        st++;
-      }
+        /* ouvre/ferme : la chaîne entière vit dans une grille .dm-chain, qui range les justifications en marge */
+        b.l.forEach((ligne, i) => { slots.push({ st, html:dmLigneHTML(b.tete, ligne.e, ligne.j, i === 0), cls:'dm-s dm-l', ouvre:(i === 0), ferme:(i === b.l.length - 1) }); st++; });
+      }else{ slots.push({ st, html:dmBlocHTML(b, b === fin), cls:'dm-s' }); st++; }
     });
+    flush(Math.max(p.a, st - 1)); p.b = st;
   });
-  /* Rien après la dernière étape ne doit disparaître : on rattache le reliquat à cette étape. */
-  if(attente.length){ slots.push({ st:Math.max(0, st - 1), html:attente.join(''), cls:'dm-s' }); attente = []; }
-  const total = st;
-
-  /* F6 : le titre de la démonstration est le vrai titre de la page (.dm-title) ; le chapitre en pastille colorée,
-     sans numéro ; la consigne sous l'énoncé ; la barre de commandes (#dmBar) en FIN de contenu, collante en bas. */
-  let html = '<div class="dm-head"><span class="aur-ctag" style="--c:' + info.raw + '"><span>' + f6DmNom(info) + '</span></span>'
-    + (d.niveau === 'exigible' ? '<span class="dm-badge">À savoir refaire</span>' : '') + '</div>'
-    + '<h3 class="dm-title">' + d.titre + '</h3>'
-    + (d.sous || d.source ? '<p class="dm-sous">' + [d.sous, d.source].filter(Boolean).join(' · ') + '</p>' : '')
-    + '<div class="dm-enonce"><span class="dm-lab">Énoncé</span>' + d.enonce + '</div>'
-    + (d.avert ? '<div class="dm-avert"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span>' + d.avert + '</span></div>' : '')
-    + (d.outils && d.outils.length
-        ? '<div class="dm-outils"><span class="dm-lab">Outils</span>' + d.outils.map(o => '<span class="dm-chip">' + o + '</span>').join('') + '</div>'
-        : '')
-    + (total ? '<p class="dm-consigne" id="dmConsigne">Cherche d’abord au brouillon, puis dévoile la démonstration étape par étape.</p>' : '');
-  /* total = 0 : démonstration encore sans étape — on affiche ce qu'il y a, sans commandes. */
+  return { slots, parts, total:st };
+}
+function dmRenderDemo(d, topic, opt){
+  const body = $('#demoBody'); if(!body) return;
+  opt = opt || {};
+  const info = TOPICS[topic] || { name:topic, raw:'#888' }, { slots, parts, total } = dmEtapes(d);
+  const mode = total ? (opt.mode || _dmMode) : 'lire', lire = mode === 'lire', multi = parts.length > 1;
+  f6DmNiv('demo', topic); body.style.setProperty('--c', info.raw);
+  const outils = (d.outils || []).map(o => '<li>' + o + '</li>').join('');
+  const seg = (v, t) => '<button type="button" data-dmode="' + v + '" aria-pressed="' + (mode === v) + '">' + t + '</button>';
+  let html = '<header class="dm-tete"><p class="dm-head"><span class="dm-ch">' + f6DmNom(info) + '</span>'
+      + [dmSrc(d), d.niveau === 'exigible' ? 'à savoir refaire' : 'classique'].filter(Boolean).map(x => '<span>' + x + '</span>').join('') + '</p>'
+    + '<h3 class="dm-title">' + d.titre + '</h3>' + (d.sous ? '<p class="dm-sous">' + d.sous + '</p>' : '')
+    + (total ? '<div class="dm-seg" role="group" aria-label="Mode">' + seg('lire', 'Lire') + seg('refaire', 'Refaire de tête') + '</div>' : '') + '</header>'
+    + '<div class="dm-cols ' + mode + (outils || multi ? ' deux' : '') + '"><div class="dm-haut"><div class="dm-enonce"><span class="dm-lab">Énoncé</span>' + dmColle(d.enonce) + '</div>'
+    + (d.avert ? '<div class="dm-avert"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span>' + d.avert + '</span></div>' : '') + '</div>'
+    + '<aside class="dm-aside">'
+    + (multi ? '<div class="dm-plan"><span class="dm-lab">Plan</span><ol>' + parts.map((p, i) => '<li><button type="button" data-dpart="' + i + '"><span class="dm-num">' + p.rep + '</span><span class="dm-plan-t">'
+        + (lire ? p.nom : 'à trouver') + '</span></button></li>').join('') + '</ol></div>' : '')
+    + (outils ? '<div class="dm-outils"><span class="dm-lab">Outils</span>' + (lire ? '<ul>' + outils + '</ul>'
+        : '<button type="button" class="btn ghost" id="dmOutils"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Voir les outils</button>') + '</div>' : '')
+    + '</aside><div class="dm-corps">';
   slots.forEach((sl, i) => {
-    if(sl.ouvre) html += '<div class="dm-chain">';
-    html += '<div class="' + sl.cls + '" data-slot="' + i + '" data-st="' + sl.st + '"' + (total ? ' hidden' : '') + '>'
-          + (total ? '' : sl.html) + '</div>';
+    if(sl.ouvre) html += '<div class="dm-chain"' + (lire ? '' : ' hidden') + '>';
+    html += '<div class="' + sl.cls + '" data-slot="' + i + '" data-st="' + sl.st + '"' + (lire ? '>' + sl.html : ' hidden>') + '</div>';
     if(sl.ferme) html += '</div>';
   });
-  html += '<div class="dm-bar" id="dmBar" hidden></div><div class="dm-foot" id="dmFoot"></div>';
-
-  body.innerHTML = html;
-  _dmState = { demo:d, topic, n:0, total, slots };
+  body.innerHTML = html + '<div class="dm-front" id="dmFront" hidden></div><div class="dm-bar" id="dmBar" hidden></div><div class="dm-foot" id="dmFoot"></div></div></div>';
+  _dmState = { demo:d, topic, mode, n:lire ? total : 0, total, slots, parts, aides:0, liste:opt.liste || null, tire:!!opt.tire };
   dmFsMontrer(true);
   dmMajBarre();
-  f6TypesetPuis(body, () => { if(innerWidth <= 640) f6DmResserrer(body); });   // l'énoncé aussi, resserré sur téléphone
+  f6TypesetPuis(body, () => dmAjuster(body));
+  body.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => { if(b.dataset.dmode !== _dmState.mode) dmChangerMode(b.dataset.dmode); });
+  body.querySelectorAll('[data-dpart]').forEach(b => b.onclick = () => {
+    const h = body.querySelector('.dm-part[data-part="' + b.dataset.dpart + '"]'); if(h && h.offsetParent) h.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  const ou = $('#dmOutils');   // compte comme un indice
+  if(ou) ou.onclick = () => { _dmState.aides++; const u = document.createElement('ul'); u.innerHTML = outils; ou.replaceWith(u); f6TypesetPuis(u, () => dmAjuster(u)); };
   const bk = $('#demoBack');
-  if(bk) f6Crumb(bk, f6DmNom(info), () => f6Remonter('demo', () => dmRenderListe(topic, d.id)));
-  window.scrollTo(0, 0);
+  if(bk) f6Crumb(bk, 'Démonstrations', () => f6Remonter('demo', () => dmRenderChapitres()));
+  f6DmHaut(true);
+}
+function dmChangerMode(m){
+  const s = _dmState; if(!s) return;
+  _dmMode = m; dmRenderDemo(s.demo, s.topic, { mode:m, liste:s.liste, tire:s.tire });
+  const b = document.querySelector('#demoBody [data-dmode="' + m + '"]'); if(b) try{ b.focus({ preventScroll:true }); }catch(e){}
 }
 
 /* F6 : typeset puis suite (défilement vers ce qui vient d'apparaître, mesure des chaînes larges). Même chemin que
@@ -25009,95 +25147,123 @@ function f6TypesetPuis(el, fn){
     mjRendre(el).then(() => { aurWideMath(el); fn(); }, () => fn());   // G2 : rendu en file
   } else { typeset(el); fn(); }
 }
-/* Ordinateur : une chaîne dont une formule déborde de sa colonne est empilée (justification dessous) */
-function f6DmLarge(el){
-  if(innerWidth <= 640){ f6DmResserrer(el); return; }
-  const ch = el.closest && el.closest('.dm-chain');
-  if(!ch || ch.classList.contains('dm-wide') || innerWidth <= 640) return;
-  const trop = [...ch.querySelectorAll('.dm-x > mjx-container')].some(m => m.scrollWidth > m.clientWidth + 1);
-  if(trop){ ch.classList.add('dm-wide'); aurWideMath(ch); }
-}
-/* Téléphone : une formule centrée (ou celle du résultat encadré) trop large est d'abord resserrée (jusqu'à 72 % de sa taille), et ne défile que
-   si cela ne suffit pas. MathJax pose déjà une échelle en ligne (font-size) sur le conteneur : on la multiplie. */
-function f6DmResserrer(el){
+/* Largeur réelle d'une formule centrée (celle de son mjx-math) : scrollWidth compte aussi l'intérieur des barres et
+   flèches extensibles de MathJax, et voyait déborder des formules qui tiennent. */
+function dmTrop(m){ const f = m.firstElementChild; return f && m.clientWidth ? f.offsetWidth / m.clientWidth : 0; }
+/* Après un rendu. Ordinateur : une chaîne dont une formule déborde de sa colonne est empilée (justification dessous).
+   Téléphone : une formule trop large est d'abord resserrée (jusqu'à 72 % de sa taille) et ne défile que si cela ne suffit
+   pas. MathJax pose déjà une échelle en ligne (font-size) sur le conteneur : on la multiplie. */
+function dmAjuster(el){
+  const chaines = [...(el.querySelectorAll ? el.querySelectorAll('.dm-chain') : [])], c0 = el.closest && el.closest('.dm-chain'); if(c0) chaines.push(c0);
+  if(innerWidth > 640){
+    chaines.forEach(ch => { if(!ch.classList.contains('dm-wide') && [...ch.querySelectorAll('.dm-x > mjx-container')].some(m => dmTrop(m) > 1.002)) ch.classList.add('dm-wide'); });
+  }
   const ms = [...el.querySelectorAll('mjx-container[display="true"], .dm-box > mjx-container')];
-  const r = ms.map(m => (m.clientWidth && m.scrollWidth > m.clientWidth) ? Math.max(.72, .98 * m.clientWidth / m.scrollWidth) : 0);
-  ms.forEach((m, i) => {
-    if(!r[i]) return;
-    const base = parseFloat(m.style.fontSize) || 100;
-    m.style.fontSize = (base * r[i]).toFixed(1) + '%';
-  });
-  if(r.some(Boolean)) aurWideMath(el);
+  const r = ms.map(m => { const t = dmTrop(m); return t > 1.002 ? Math.max(.72, .98 / t) : 0; });
+  ms.forEach((m, i) => { if(r[i]) m.style.fontSize = ((parseFloat(m.style.fontSize) || 100) * r[i]).toFixed(1) + '%'; });
+  ms.forEach(m => m.classList.toggle('dm-tient', dmTrop(m) <= 1.002));
+  /* outils et plan : une longue formule est resserrée dans sa colonne */
+  const os = [...el.querySelectorAll('.dm-outils li mjx-container, .dm-plan-t mjx-container')], ro = os.map(m => { const p = m.closest('li, .dm-plan-t'), av = p.clientWidth - (p.tagName === 'LI' ? 18 : 0); return av > 0 ? m.firstElementChild.offsetWidth / av : 0; });
+  os.forEach((m, i) => { if(ro[i] > 1) m.style.fontSize = ((parseFloat(m.style.fontSize) || 100) * Math.max(.7, .98 / ro[i])).toFixed(1) + '%'; });
+  aurWideMath(el);
 }
 /* Dévoile jusqu'à l'étape `n` (exclue) et typesette CE QUI VIENT D'APPARAÎTRE : tant qu'une
    étape attend, son LaTeX n'est pas dans le DOM, donc MathJax ne mesure jamais dans du vide. */
 function dmDevoiler(n){
   if(!_dmState) return;
   const body = $('#demoBody'); if(!body) return;
-  const avant = _dmState.n;
-  const cible = Math.max(0, Math.min(n, _dmState.total));
-  const nouveaux = [];
+  const avant = _dmState.n, cible = Math.max(0, Math.min(n, _dmState.total)), nouveaux = [];
   body.querySelectorAll('.dm-s[data-slot]').forEach(el => {
     const st = +el.dataset.st, k = +el.dataset.slot;
     if(st < cible){
       if(el.hidden){ el.innerHTML = _dmState.slots[k].html; el.hidden = false; el.classList.add('card-in'); nouveaux.push(el); }
     }else if(!el.hidden){ el.hidden = true; el.innerHTML = ''; el.classList.remove('card-in'); }
   });
+  body.querySelectorAll('.dm-chain').forEach(c => { c.hidden = !c.querySelector('.dm-l:not([hidden])'); });
   _dmState.n = cible;
   dmMajBarre();
   if(!nouveaux.length) return;
-  /* F6 : une ligne de chaîne (.dm-l) n'a pas de boîte au-delà de 640 px (display:contents) : on vise sa formule.
-     Une étape : la ligne dévoilée vient au-dessus de la barre collante. « Tout afficher » : le début reste en vue.
-     Le défilement attend la mise en forme MathJax (la hauteur de la formule change). */
+  /* Une ligne de chaîne (.dm-l) n'a pas de boîte au-delà de 640 px (display:contents) : on vise sa formule.
+     Un indice : la ligne et l'invite « à toi » restent au-dessus de la barre. Une partie entière : on la lit depuis son début. */
   const boite = el => (el.classList.contains('dm-l') && el.firstElementChild) || el;
-  const vise = boite(cible - avant > 1 ? nouveaux[0] : nouveaux[nouveaux.length - 1]);
+  const lot = cible - avant > 1, front = $('#dmFront');
+  const vise = lot || !front || front.hidden ? boite(nouveaux[0]) : front;
   let reste = nouveaux.length;
   nouveaux.forEach(el => f6TypesetPuis(el, () => {
-    f6DmLarge(el);
-    if(--reste === 0 && vise.isConnected && vise.scrollIntoView) vise.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    dmAjuster(el);
+    if(--reste === 0 && vise.isConnected && vise.scrollIntoView) vise.scrollIntoView({ behavior:'smooth', block:lot ? 'start' : 'nearest' });
   }));
 }
 
-/* Barre de commandes (collante, en bas) + pied : compteur, boutons, « je sais la refaire ».
-   F6 : une rangée — compteur et progression, « Masquer » et « Tout afficher » en boutons-icônes, « Étape suivante »
-   en grand ; masquée quand tout est dévoilé (le pied propose alors « Refaire pas à pas »). */
+/* Mode Refaire : barre collante (où j'en suis, Indice, Voir la partie), invite « à toi » à l'endroit où l'on en est,
+   plan qui se découvre. Mode Lire : rien ne recouvre le texte. Pied, commun aux deux : est-ce que je la sais, et la suite. */
+function dmPartieEnCours(){ const s = _dmState; return s.parts.findIndex(p => p.b > s.n); }
 function dmMajBarre(){
-  if(!_dmState) return;
-  const bar = $('#dmBar'), foot = $('#dmFoot'), cons = $('#dmConsigne');
-  const { n, total, demo } = _dmState;
-  const fini = n >= total;
-  if(cons) cons.hidden = n > 0;
+  const s = _dmState; if(!s) return;
+  const bar = $('#dmBar'), front = $('#dmFront'), foot = $('#dmFoot'), body = $('#demoBody');
+  const fini = s.n >= s.total, k = dmPartieEnCours(), P = s.parts, multi = P.length > 1;
+  const actif = document.activeElement && bar && bar.contains(document.activeElement) ? document.activeElement.id : '';
   if(bar){
-    const focusSuivant = document.activeElement && document.activeElement.id === 'dmNext';
-    bar.hidden = !total || fini;
-    if(!total || fini) bar.innerHTML = '';
+    bar.hidden = fini;
+    if(fini) bar.innerHTML = '';
     else {
-      bar.innerHTML = '<span class="dm-cpt"><span><b>' + n + '</b>/' + total + '</span><span class="dm-prog" aria-hidden="true"><i style="width:' + Math.round(100 * n / total) + '%"></i></span></span>'
-        + (n > 0 ? '<button type="button" class="btn ghost dm-ib" id="dmReset" aria-label="Tout masquer" title="Tout masquer"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>' : '')
-        + '<button type="button" class="btn ghost dm-ib" id="dmAll" aria-label="Tout afficher" title="Tout afficher"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></button>'
-        + '<button type="button" class="btn dm-next" id="dmNext">' + (n === 0 ? 'Commencer' : '<span class="dm-next-long">Étape suivante</span><span class="dm-next-court">Suivante</span>')
-        + '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
-      bar.setAttribute('aria-label', 'Étape ' + n + ' sur ' + total);
-      const nx = $('#dmNext'); if(nx){ nx.onclick = () => dmDevoiler(_dmState.n + 1); if(focusSuivant) try{ nx.focus({preventScroll:true}); }catch(e){} }
-      const al = $('#dmAll'); if(al) al.onclick = () => dmDevoiler(_dmState.total);
-      const rs = $('#dmReset'); if(rs) rs.onclick = () => { dmDevoiler(0); f6DmHaut(); };
+      const debut = s.n === P[k].a, voir = !debut ? 'Voir la suite' : multi ? 'Voir la partie ' + (k + 1) : 'Voir la démonstration';
+      bar.innerHTML = '<span class="dm-pas" role="img" aria-label="Partie ' + (k + 1) + ' sur ' + P.length + '">'
+        + P.map(p => '<i><b style="width:' + Math.round(100 * Math.max(0, Math.min(1, (s.n - p.a) / (p.b - p.a)))) + '%"></b></i>').join('') + '</span>'
+        + '<button type="button" class="btn ghost" id="dmIndice"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Indice</button>'
+        + '<button type="button" class="btn" id="dmVoir">' + voir + '</button>';
+      $('#dmIndice').onclick = () => { s.aides++; dmDevoiler(s.n + 1); };
+      $('#dmVoir').onclick = () => dmDevoiler(P[k].b);
+      const f = actif && document.getElementById(actif); if(f) try{ f.focus({ preventScroll:true }); }catch(e){}
     }
   }
-  if(foot){
-    const sue = dmEstSue(demo.id);
-    foot.innerHTML = '<div class="dm-foot-btns"><button type="button" class="btn ghost dm-sue" id="dmSue" aria-pressed="' + sue + '">'
-      + (sue ? '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>' : '') + 'Je sais la refaire</button>'
-      + (fini && total ? '<button type="button" class="btn ghost" id="dmAgain"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg>Refaire pas à pas</button>' : '')
-      + '</div><span class="dm-note">Repère local à ce navigateur — les démonstrations ne passent pas par la révision quotidienne.</span>';
-    const sb = $('#dmSue'); if(sb) sb.onclick = () => { dmBasculeSue(demo.id); dmMajBarre(); const b2 = $('#dmSue'); if(b2) try{ b2.focus({preventScroll:true}); }catch(e){} };
-    const ag = $('#dmAgain'); if(ag) ag.onclick = () => { dmDevoiler(0); f6DmHaut(); };
+  if(front){
+    front.hidden = fini;
+    if(!fini) front.innerHTML = '<b>À toi' + (multi ? ' : partie ' + (k + 1) + ' sur ' + P.length : '') + '</b><span>'
+      + (s.n === P[k].a ? 'Écris-la au brouillon, puis vérifie.' : 'Continue au brouillon, puis vérifie.') + '</span>';
   }
+  if(s.mode === 'refaire') body.querySelectorAll('[data-dpart]').forEach(b => {
+    const p = P[+b.dataset.dpart], vu = s.n > p.a, t = b.querySelector('.dm-plan-t');
+    if(b.classList.contains('vu') !== vu){ b.classList.toggle('vu', vu); t.innerHTML = vu ? p.nom : 'à trouver'; if(vu) typeset(t); }
+  });
+  if(foot){ foot.hidden = !fini; if(fini) dmPied(foot); }
 }
-/* Retour au début de la démonstration (Masquer, Refaire) : en haut de la page, ou du plein écran */
-function f6DmHaut(){
-  const s = $('#demoScreen');
-  if(s && s.classList.contains('fs-active')) s.scrollTo({ top:0, behavior:'smooth' }); else window.scrollTo({ top:0, behavior:'smooth' });
+function dmPied(foot){
+  const s = _dmState, e = dmEtat(s.demo.id), L = s.liste || (dmIndex()[s.topic] || []).map(d => ({ d, topic:s.topic }));
+  const i = L.findIndex(x => x.d.id === s.demo.id), suiv = s.tire ? null : L[i + 1];
+  const choix = (v, ic) => '<button type="button" class="btn ghost dm-choix ' + v + '" data-detat="' + v + '" aria-pressed="' + (e === v) + '"><svg class="i" aria-hidden="true"><use href="#i-' + ic + '"/></svg>' + DM_ETATS[v] + '</button>';
+  foot.innerHTML = (s.mode === 'lire'
+      ? (s.total ? '<button type="button" class="btn" id="dmAToi">À toi : refais-la de tête</button>' : '')
+      : '<p class="dm-bilan">' + (s.aides ? 'Terminée, avec ' + s.aides + ' indice' + (s.aides > 1 ? 's' : '') + '.' : 'Terminée, sans indice.') + ' Compare avec ton brouillon : aurais-tu tout écrit ?</p>')
+    + '<div class="dm-choixs" role="group" aria-label="Où en es-tu ?">' + choix('revoir', 'refresh') + choix('sue', 'check') + '</div>'
+    + '<div class="dm-suite">' + (s.mode === 'refaire' ? '<button type="button" class="dm-lien" id="dmAgain"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg>Recommencer</button>' : '')
+    + (s.tire && L.length > 1 ? '<button type="button" class="dm-lien" id="dmAutre"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Une autre au hasard</button>' : '')
+    + (suiv ? '<button type="button" class="dm-lien dm-svt" id="dmSuiv"><span>Suivante : ' + suiv.d.titre + '</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>' : '') + '</div>'
+    + '<p class="dm-note">Ton suivi est gardé sur cet appareil.</p>';
+  foot.querySelectorAll('[data-detat]').forEach(b => b.onclick = () => {
+    dmPoserEtat(s.demo.id, b.dataset.detat); const e2 = dmEtat(s.demo.id);
+    foot.querySelectorAll('[data-detat]').forEach(o => o.setAttribute('aria-pressed', o.dataset.detat === e2));
+  });
+  const on = (id, fn) => { const b = document.getElementById(id); if(b) b.onclick = fn; };
+  on('dmAToi', () => dmChangerMode('refaire'));
+  on('dmAgain', () => { s.aides = 0; dmRenderDemo(s.demo, s.topic, { mode:'refaire', liste:s.liste, tire:s.tire }); });
+  on('dmAutre', () => dmTirer(L));
+  on('dmSuiv', () => dmOuvrir(suiv, { liste:s.liste, mode:s.mode }));
+  if(suiv) typeset(foot.querySelector('.dm-svt'));
 }
+/* Haut de la démonstration : haut de la page, ou du plein écran */
+function f6DmHaut(sec){
+  const s = $('#demoScreen'), o = { top:0, behavior:sec ? 'auto' : 'smooth' };
+  if(s && s.classList.contains('fs-active')) s.scrollTo(o); else window.scrollTo(o);
+}
+/* Clavier (mode Refaire) : flèche droite = indice, espace = vérifier la partie. Rien si un bouton ou un champ a le focus. */
+document.addEventListener('keydown', e => {
+  const s = _dmState, sc = $('#demoScreen');
+  if(!s || s.mode !== 'refaire' || s.n >= s.total || !sc || sc.classList.contains('hidden') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.target.closest && e.target.closest('button, a, input, textarea, select, [contenteditable], .modal-overlay')) return;
+  const b = e.key === 'ArrowRight' ? $('#dmIndice') : e.key === ' ' ? $('#dmVoir') : null;
+  if(b){ e.preventDefault(); b.click(); }
+});
 
 /* ── Plein écran « étude » ───────────────────────────────────────────────────────
    Une démonstration se lit comme la page d'un polycopié : on lui donne tout l'écran,
@@ -25126,7 +25292,7 @@ function f6DmHautVue(){
 function f6DmAncre(){
   const body = $('#demoBody'); if(!body) return null;
   const haut = f6DmHautVue();
-  const els = body.querySelectorAll('.dm-head, .dm-title, .dm-sous, .dm-enonce, .dm-avert, .dm-outils, .dm-consigne, .dm-s:not([hidden]) > *, .dm-bar, .dm-foot');
+  const els = body.querySelectorAll('.dm-head, .dm-title, .dm-sous, .dm-tete .dm-seg, .dm-enonce, .dm-avert, .dm-s:not([hidden]) > *, .dm-front, .dm-foot');
   for(const el of els){ const r = el.getBoundingClientRect(); if(r.height && r.bottom > haut + 4) return { el, delta:r.top - haut }; }
   return null;
 }
@@ -25183,7 +25349,7 @@ function dmFsSortir(opt){
   /* l'entrée « plein écran » de l'historique est retirée, sauf quand c'est le retour du téléphone qui sort
      ou quand l'écran vient d'être quitté (la navigation gère alors l'historique) */
   const st = aurEtat();
-  if(!(opt && opt.hist === false) && AUR_HIST && st.sub && st.sub.dm === 'fs' && !st.modal && !s.classList.contains('hidden')) history.back();
+  if(!(opt && opt.hist === false) && AUR_HIST && st.sub && st.sub.dm === 'fs' && !st.modal && !s.classList.contains('hidden')){ _dmGarderVue = true; history.back(); }
 }
 /* Le bouton ne sert que sur une démonstration : sur les listes de chapitres et de
    démonstrations on le cache, et on quitte le plein écran s'il était en cours. */
