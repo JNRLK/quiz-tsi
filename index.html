@@ -2382,8 +2382,9 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;pa
   .aur-hero .srs-cnt .f2-alleger{flex-basis:100%; justify-content:flex-start; min-height:32px; margin:0; padding:0 0 0 15px; white-space:nowrap}
   #aurAlleger .modal{max-width:520px}
   .alg-msg{margin:4px 0 14px; font-size:14.5px; line-height:1.55; color:var(--ink)}
-  .alg-aide{margin:0 0 10px; font-size:13.5px; line-height:1.45; color:var(--muted)}
+  .alg-aide{display:flex; align-items:center; justify-content:space-between; gap:4px 12px; flex-wrap:wrap; margin:0 0 10px; font-size:13.5px; line-height:1.45; color:var(--muted)}
   .alg-aide b{font-weight:600; color:var(--ink)}
+  .alg-aide .aur-link{flex:none; min-height:32px}
   .alg-list{border:0; margin:0 0 4px; padding:0 0 20px; min-width:0; display:flex; flex-direction:column; gap:6px; max-height:min(36vh,320px); overflow-y:auto;
     -webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent); mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}   /* fondu : iOS cache la barre de défilement, rien ne disait qu'il y a une suite */
   .alg-list legend{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
@@ -15761,7 +15762,7 @@ let _entrySnap = null;   // instantané de la carte actuellement affichée (pous
 let _inUndo = false;     // garde : ré-affichage pendant une annulation (ne pas réinitialiser le chrono ni la pile)
 let sessionStartedAt = 0;   // début de session quiz (durée de connexion) — capture analytique
 let _sessionFlushed = false;   // garde anti-doublon : une session n'est sauvée qu'une fois (bilan OU abandon OU pagehide)
-// Session de révision : pioche à la demande (dues → nouvelles → entraînement libre), bornée par un objectif.
+// Session de révision : pioche à la demande (dues + nouvelles du jour → retard), bornée par un objectif.
 // null = quiz normal à pool fixe. lastSessionKind/restartSession pilotent le bouton du bilan.
 let reviewSession = null;
 let lastSessionKind = 'quiz';   // 'review' | 'quiz'
@@ -15898,7 +15899,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 525;
+const APP_BUILD = 526;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -19354,10 +19355,10 @@ function updateSrsBar(){
   const newAvail = Math.min(newRemaining, counts.new);       // nouvelles cartes que la session peut introduire
   const sessionSize = totalDue + newAvail + L.ready;          // travail faisable MAINTENANT (les paliers prêts en font partie)
   // Bouton + sélecteur d'objectif : toujours visibles. Le bouton reflète l'OBJECTIF choisi (cohérence
-  // avec le sélecteur) et propose un entraînement libre même quand on est à jour (révision illimitée).
+  // avec le sélecteur) ; quand tout est fait, il mène au quiz par chapitre (24/12/2026 : plus d'entraînement libre).
   const _revTgt = getReviewTarget();
   const _revGoalTxt = isFinite(_revTgt) ? ` (${_revTgt})` : '';
-  const _revStartLabel = (sessionSize>0 ? 'Réviser' : 'Entraînement libre') + _revGoalTxt;   // F2 : sans « → », l'icône le dit
+  const _revStartLabel = sessionSize>0 ? 'Réviser' + _revGoalTxt : 'Choisir un chapitre';   // F2 : sans « → », l'icône le dit
 
   /* AURORA (v403) : même contenu et mêmes identifiants (#srsStartBtn, #srsHelp, #objOpts) ; l'anneau
      montre la part du programme maîtrisée, le titre le travail faisable maintenant (sessionSize). */
@@ -19400,7 +19401,7 @@ function updateSrsBar(){
           <button type="button" class="obj-btn" data-t="10">10</button>
           <button type="button" class="obj-btn" data-t="20">20</button>
           <button type="button" class="obj-btn" data-t="40">40</button>
-          <button type="button" class="obj-btn" data-t="inf" aria-label="Sans limite">∞</button>
+          <button type="button" class="obj-btn" data-t="inf" aria-label="Toutes les cartes du jour" title="Toutes les cartes du jour">∞</button>
         </div>
       </div>
     </div>
@@ -19420,7 +19421,7 @@ function updateSrsBar(){
   document.querySelectorAll('.aur-badge-rev').forEach(b=>{ b.textContent = sessionSize>99 ? '99+' : String(sessionSize); b.hidden = !sessionSize; });
   { const p = document.querySelector('.aur-tab-play'); if(p) p.setAttribute('aria-label', sessionSize ? 'Réviser, '+(sessionSize>99 ? '99+' : sessionSize)+(sessionSize>1 ? ' cartes' : ' carte') : 'Réviser'); }   // F1 : nombre annoncé
 
-  const sb=$('#srsStartBtn'); if(sb) sb.onclick=startSrsReview;
+  const sb=$('#srsStartBtn'); if(sb) sb.onclick = sessionSize>0 ? startSrsReview : choisirChapitre;
   const sh=$('#srsHelp'); if(sh) sh.onclick=openOnboarding;
   const sa=$('#srsAlleger'); if(sa) sa.onclick=openAlleger;
   // sélecteur d'objectif de session (10/20/40/∞), persisté côté client
@@ -19465,7 +19466,7 @@ function openAlleger(){
     m.innerHTML = '<div class="modal"><button type="button" class="modal-close" aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>'
       + '<div class="modal-h"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><h2 id="aurAllegerTitre">Alléger les cartes à consolider</h2></div>'
       + '<p class="alg-msg">Garde-en quelques-unes pour maintenant : les autres redeviennent des cartes à apprendre dans leur chapitre et reviendront peu à peu, avec les nouvelles (' + NEW_PER_DAY + ' par jour au plus).</p>'
-      + '<p class="alg-aide" aria-hidden="true"><b>Chapitres à alléger.</b> Décoche ceux que tu veux garder en entier.</p>'
+      + '<div class="alg-aide"><span aria-hidden="true"><b>Coche les chapitres à alléger</b></span><button type="button" class="aur-link" id="algTout"></button></div>'
       + '<fieldset class="alg-list" id="algList"></fieldset>'
       + '<div class="alg-garder"><span id="algGarderLbl">Cartes à garder</span><span class="alg-step">'
       +   '<button type="button" class="obj-btn" data-d="-1" aria-label="Une carte de moins">−</button>'
@@ -19478,35 +19479,37 @@ function openAlleger(){
     aurDialog(m);
   }
   const list = m.querySelector('#algList'), inp = m.querySelector('#algGarder');
-  const ok = m.querySelector('#algOk'), bil = m.querySelector('#algBilan');
-  let html = '<legend>Chapitres à alléger : décoche ceux que tu veux garder en entier</legend>', matCour = null;
+  const ok = m.querySelector('#algOk'), bil = m.querySelector('#algBilan'), tout = m.querySelector('#algTout');
+  let html = '<legend>Coche les chapitres à alléger, les autres restent en entier</legend>', matCour = null;
   topics.forEach(t => {
     const s = mat(t);
     if(s !== matCour){ matCour = s; html += '<div class="alg-mat">' + esc((SUBJECTS[s] || {}).name || s) + '</div>'; }
-    html += '<label class="alg-row" style="--c:' + esc(TOPICS[t].raw || 'var(--accent)') + '"><input type="checkbox" value="' + esc(t) + '" checked>'
+    html += '<label class="alg-row" style="--c:' + esc(TOPICS[t].raw || 'var(--accent)') + '"><input type="checkbox" value="' + esc(t) + '">'
           + '<span class="alg-nom">' + esc(TOPICS[t].name) + '</span><b class="alg-n">' + par[t].length + '</b></label>';
   });
   list.innerHTML = html;
   inp.value = String(allegerSeuil());
-  let aRemettre = [], maxi = 0;
   const totalFen = topics.reduce((s, t) => s + par[t].length, 0);
+  let aRemettre = [], maxi = totalFen;   // borne du nombre à garder : les cartes cochées, ou toutes tant que rien n'est coché
   const maj = () => {
     const coches = [...list.querySelectorAll('input:checked')].map(i => i.value);
     const tous = [].concat(...coches.map(t => par[t] || [])).sort((a, b) => b.r - a.r);
-    maxi = tous.length;
+    maxi = tous.length || totalFen;
+    tout.textContent = coches.length === topics.length ? 'Tout décocher' : 'Tout cocher';
     const n = parseInt(inp.value, 10), vide = !isFinite(n);   // champ vide = saisie en cours, pas « 0 carte »
     const garde = Math.min(vide ? 0 : Math.max(0, n), tous.length);
     aRemettre = vide ? [] : tous.slice(garde).map(x => x.h);
-    const k = aRemettre.length, autres = totalFen - tous.length;   // cartes des chapitres décochés : gardées telles quelles
+    const k = aRemettre.length, autres = totalFen - tous.length;   // cartes des chapitres non cochés : gardées telles quelles
     if(!coches.length) bil.textContent = 'Coche au moins un chapitre.';
     else if(vide) bil.textContent = 'Indique combien de cartes garder.';
-    else if(!k) bil.textContent = 'Rien à remettre : tu gardes ' + (tous.length > 1 ? 'les ' + tous.length + ' cartes cochées.' : 'la carte cochée.');
+    else if(!k) bil.textContent = 'Rien à remettre : tu gardes ' + (tous.length > 1 ? 'les ' + tous.length + ' cartes cochées' : 'la carte cochée') + '. Baisse le nombre à garder ou coche un autre chapitre.';
     else bil.textContent = k + ' carte' + (k > 1 ? 's redeviennent' : ' redevient') + ' à apprendre. Il en restera ' + (garde + autres) + ' à consolider'
-      + (autres ? ' : ' + garde + ' ici et ' + autres + ' dans les chapitres décochés.' : '.');
+      + (autres ? ' : ' + garde + ' ici et ' + autres + ' dans les chapitres non cochés.' : '.');
     ok.textContent = k ? 'Remettre ' + k + ' à apprendre' : 'Remettre à apprendre';
     ok.disabled = !k;
   };
   list.onchange = maj;
+  tout.onclick = () => { const c = [...list.querySelectorAll('input')], v = c.some(i => !i.checked); c.forEach(i => { i.checked = v; }); maj(); };
   inp.oninput = () => { clearTimeout(selTimer); const v = inp.value.replace(/\D/g, ''); if(v !== inp.value) inp.value = v; maj(); };
   /* 24/12/2026 : taper « 20 » après le « 5 » affiché donnait « 520 », donc « rien à remettre » et un bouton bloqué.
      Tout est sélectionné à l'entrée : le nombre tapé remplace l'ancien. iOS replace le curseur APRÈS le focus. */
@@ -20323,7 +20326,9 @@ function melangerSaufNouvelles(qs){
 
 /* Source de cartes à la demande pour une session de révision.
    Ordre : 1) cartes DUES + NOUVELLES du jour (le « travail SRS » réel, entrelacé),
-           2) puis ENTRAÎNEMENT LIBRE : tout le programme, mélangé, recyclé à l'infini.
+           2) puis le RESTE DES CARTES DÉJÀ VUES qui sont dues (retard au-delà de MAX_REVIEWS_PER_DAY).
+   Jamais de nouvelle au-delà de NEW_PER_DAY, même en séance « Sans limite » (24/12/2026, décision d'Arthur) :
+   la pile « à consolider » regonflait à chaque séance. Source vide → bilan ; pour s'avancer, un quiz.
    primaryCount = taille du travail SRS du jour (sert à la barre de progression en illimité). */
 function makeReviewSource(){
   const d = SRS._d();
@@ -20361,7 +20366,7 @@ function makeReviewSource(){
     fresh = tirage;
   }
   const primary = entrelacer(shuffle(due), fresh);      // travail du jour : dues mélangées, nouvelles dans l'ordre du cours
-  const freeAll = QUESTIONS.filter(q => advAllowed(q) && reviewScopeOk(q));   // réservoir d'entraînement libre, même périmètre
+  const freeAll = QUESTIONS.filter(q => advAllowed(q) && reviewScopeOk(q));   // réservoir des révisions en retard, même périmètre
   let freeBag = [];
   let pi = 0, lastH = null;
   const seen = new Set();                                 // cartes déjà servies cette session (pour la réinjection d'apprentissage)
@@ -20395,22 +20400,13 @@ function makeReviewSource(){
       const learn = SRS.dueLearning(seen, SRS_LEARN_COLLAPSE_MS).filter(h => h !== lastH);
       if(learn.length){ const h = learn[0]; lastH = h; return hMap[h] || null; }
       this.lastKind = 'free';
-      // 3) ENTRAÎNEMENT LIBRE : on recycle le programme, mais JAMAIS une carte planifiée dans le futur
-      //    (due > maintenant). Sinon une carte notée « Correct, +2 j » reviendrait le jour même et serait
-      //    re-planifiée en double, cassant le timing SRS. État relu À FRAIS à chaque rechargement du sac
-      //    (pour tenir compte des cartes notées depuis le début de la session). Sac vide → plus rien à
-      //    réviser ni à pratiquer aujourd'hui → la session se termine sur le bilan « à jour ».
+      // 3) RETARD : les cartes DÉJÀ VUES et dues qui dépassent le plafond du jour, jamais une carte planifiée
+      //    dans le futur (notée « Correct, +2 j », elle reviendrait le jour même et casserait le timing SRS), ni
+      //    une carte jamais vue : elles ne passent que par le quota ci-dessus. État relu À FRAIS à chaque
+      //    rechargement. Sac vide → plus rien à réviser → la session se termine sur le bilan.
       if(!freeBag.length){
         const dd = SRS._d(), nowT = Date.now();
-        /* ORDRE DU COURS (02/12/2026) : les cartes JAMAIS VUES qui passent par l'entraînement libre y sont
-           introduites dans l'ordre du cours (chapitres en alternance) ; seules les cartes déjà vues sont
-           mélangées. AVANT : tout le sac était mélangé, et une séance « Sans limite » introduisait les
-           cartes d'un chapitre au hasard (Diagonalisation vue aux rangs 2, 5, 6, 9… le 01/12). */
-        /* 24/12/2026 : une carte REMISE À APPRENDRE (« Alléger ») n'y passe pas : elle revient par le quota des
-           nouvelles, comme la fenêtre le promet. AVANT : une séance « Sans limite » les resservait le jour même. */
-        const remises = dd.remises || {};
-        const dispo = freeAll.filter(q => { const h = qHash(q.q), c = dd.cards[h]; return c ? SRS.isDue(c, nowT) : !remises[h]; });
-        freeBag = entrelacer(shuffle(dispo.filter(q => dd.cards[qHash(q.q)])), ordreDuCours(dispo.filter(q => !dd.cards[qHash(q.q)])));
+        freeBag = shuffle(freeAll.filter(q => { const c = dd.cards[qHash(q.q)]; return !!c && SRS.isDue(c, nowT); }));
       }
       let q = freeBag.shift() || null;
       if(q && qHash(q.q) === lastH && freeBag.length){ freeBag.push(q); q = freeBag.shift(); } // pas deux fois de suite
@@ -20420,14 +20416,26 @@ function makeReviewSource(){
   };
 }
 
+/* Plus rien à servir (24/12/2026) : on dit quand revenir et on propose le quiz, qui n'a pas de plafond. */
+function rienAReviser(){
+  const L = learningScoped(), msg = [];
+  if(L.waiting) msg.push(`${L.waiting} carte${L.waiting>1?'s':''} à consolider reviendr${L.waiting>1?'ont':'a'} ${consolidHint({...L, ready:0})}.`);
+  if(SRS.dailyNewCount() >= NEW_PER_DAY) msg.push(`Tu as découvert tes ${NEW_PER_DAY} nouvelles cartes du jour, les prochaines arrivent demain.`);
+  msg.push('Pour t\'avancer, choisis un chapitre et lance un quiz.');
+  aurConfirm(msg.join(' '), {titre:'Révisions du jour faites', ok:'Choisir un chapitre', cancel:'Fermer'}).then(oui => { if(oui) choisirChapitre(); });
+}
+function choisirChapitre(){
+  if($('#startScreen').classList.contains('hidden')){ hideScreens(); goHomeFromQuiz(); }
+  const cq = document.querySelector('#startScreen .cq'); if(!cq) return;
+  cq.open = true;
+  try{ cq.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+  const s = cq.querySelector('summary'); if(s) try{ s.focus({preventScroll:true}); }catch(e){}
+}
 function startSrsReview(){
   if(!revisionAllowed()){ showAccessGate(); return; }
   const src = makeReviewSource();
   const first = src.next();
-  if(!first){
-    alert('Rien à réviser pour l\'instant. Lance un quiz pour découvrir des cartes.');
-    return;
-  }
+  if(!first){ rienAReviser(); return; }
   srsMode = true;
   lastSessionKind = 'review';
   restartSession = startSrsReview;
@@ -20454,14 +20462,16 @@ function reviewAdvance(){
   // objectif fixe atteint → bilan
   if(isFinite(reviewSession.target) && reviewSession.count >= reviewSession.target){ finishReview(); return; }
   const card = reviewSession.src.next();
-  if(!card){ finishReview(); return; }   // garde-fou (réservoir vide) ; en pratique l'entraînement libre ne tarit pas
-  pool.push({...toFlashCard(card), _rk: reviewSession.src.lastKind});   // _rk : travail du jour ou entraînement libre (barre)
+  if(!card){ finishReview(true); return; }   // plus rien à servir aujourd'hui
+  pool.push({...toFlashCard(card), _rk: reviewSession.src.lastKind});   // _rk : travail du jour ou retard au-delà du plafond (barre)
   idx = pool.length - 1;
   renderQuestion();
 }
-function finishReview(){
+function finishReview(toutFait){
   // bilan de la session (showResults s'appuie sur `pool`, qui contient les cartes traitées)
   showResults();
+  const n = $('#aurEndNote');
+  if(toutFait && n) n.textContent = 'Les cartes du jour sont faites. Pour t\'avancer, lance un quiz sur un chapitre.';
   reviewSession = null;
 }
 
@@ -22500,7 +22510,7 @@ function startSprint(days){
   const fresh = ordreDuCours(QUESTIONS.filter(q=> inScope(q) && !d.cards[qHash(q.q)]));   // découverte dans l'ordre du cours
   let queue = [...seenDue.map(x=>x.q), ...fresh];   // révisions prioritaires d'abord, puis découverte
   if(!queue.length){
-    const pi=$('#poolInfo'); if(pi){ pi.textContent='Rien à réviser d’ici cette date sur ces chapitres — tu es à jour ! Lance un entraînement libre pour t’avancer.'; pi.style.color='#4ade80'; }
+    const pi=$('#poolInfo'); if(pi){ pi.textContent='Rien à réviser d’ici cette date sur ces chapitres — tu es à jour ! Lance un quiz pour t’entraîner.'; pi.style.color='#4ade80'; }
     return;
   }
   const SPRINT_CAP = 80;
@@ -29899,7 +29909,7 @@ function aurNavGo(key){
   if(key === 'revise'){
     const qz = $('#quizScreen');
     if(qz && !qz.classList.contains('hidden')) return;          // déjà en séance
-    const b = $('#srsStartBtn'); if(b){ b.click(); return; }
+    if($('#srsStartBtn')){ startSrsReview(); return; }          // rien à réviser : la fenêtre dit quand revenir
     goHomeSite(); return;
   }
   const b = document.getElementById(AUR_NAV_BTN[key]); if(b) b.click();
