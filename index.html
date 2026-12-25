@@ -13069,19 +13069,6 @@ const QUESTIONS = [
    answer:"Le degré sortant se lit d'un coup avec <code>len</code> ; le degré entrant demande de parcourir tous les sommets :",
    exp:"C'est l'asymétrie de la liste d'adjacence : les arcs sortants sont immédiats, les arcs entrants coûtent un parcours complet, en $O(|S|+|A|)$."},
 
-  {topic:'i1_graphes', mode:'code', q:"Écris la fonction <b>destinations_aeroport(graphe, aeroport)</b> qui renvoie la liste des aéroports accessibles par un vol direct au départ de l'aéroport donné.",
-   code:{
-     setup:"graphe_vols_minutes = {\n    \"CDG\": {\"ABJ\": 400, \"CMN\": 185, \"DEL\": 500, \"CAI\": 270},\n    \"DEL\": {\"CDG\": 595, \"CAI\": 340, \"KTM\": 105},\n    \"CAI\": {\"CDG\": 280, \"CMN\": 330, \"DEL\": 395},\n    \"CMN\": {\"CDG\": 180, \"CAI\": 290, \"ABJ\": 270},\n    \"KTM\": {\"DEL\": 130, \"LUA\": 30},\n    \"LUA\": {},\n    \"ABJ\": {\"CDG\": 395, \"CMN\": 260}\n}",
-     start:"def destinations_aeroport(graphe, aeroport):\n    return []\n",
-     requires:['destinations_aeroport'],
-     tests:[{call:'sorted(destinations_aeroport(graphe_vols_minutes, "CDG"))', eq:'["ABJ", "CAI", "CMN", "DEL"]'},
-            {call:'sorted(destinations_aeroport(graphe_vols_minutes, "KTM"))', eq:'["DEL", "LUA"]'},
-            {call:'destinations_aeroport(graphe_vols_minutes, "LUA")', eq:'[]', label:'destinations_aeroport(graphe_vols_minutes, "LUA")  # cas limite'}],
-     sol:"def destinations_aeroport(graphe, aeroport):\n    return list(graphe[aeroport].keys())\n"},
-   answer:"Les destinations sont exactement les <b>clés</b> du dictionnaire des voisins :",
-   exp:"<code>list(...)</code> transforme la vue des clés en une vraie liste. Coût : $O(d^+)$, le nombre de vols au départ — aucun parcours du reste du graphe.",
-   vig:"Erreur classique : <code>for sommet in aeroport</code> parcourt la <b>chaîne</b> «&nbsp;CDG&nbsp;» caractère par caractère, et la fonction renvoie la liste des lettres. L'aéroport n'est qu'une <b>clé</b> : ce qu'il faut parcourir, c'est <code>graphe[aeroport]</code>, le dictionnaire de ses voisins."},
-
   {topic:'i1_graphes', mode:'code', q:"Écris la fonction <b>origines_aeroport(graphe, aeroport)</b> qui renvoie la liste des aéroports ayant l'aéroport donné comme destination directe.",
    code:{
      setup:"graphe_vols_minutes = {\n    \"CDG\": {\"ABJ\": 400, \"CMN\": 185, \"DEL\": 500, \"CAI\": 270},\n    \"DEL\": {\"CDG\": 595, \"CAI\": 340, \"KTM\": 105},\n    \"CAI\": {\"CDG\": 280, \"CMN\": 330, \"DEL\": 395},\n    \"CMN\": {\"CDG\": 180, \"CAI\": 290, \"ABJ\": 270},\n    \"KTM\": {\"DEL\": 130, \"LUA\": 30},\n    \"LUA\": {},\n    \"ABJ\": {\"CDG\": 395, \"CMN\": 260}\n}",
@@ -15378,7 +15365,7 @@ const QUESTIONS = [
   {topic:"m2_proba_denombrable",mode:"flash",q:"Dé lancé indéfiniment, $S_n$ : « le $n$-ième lancer donne six ». Écris le contraire de « au moins un lancer donne six ».",answer:"$$\\overline{\\bigcup_{n\\ge1}S_n}=\\bigcap_{n\\ge1}\\overline{S_n}$$ : <b>aucun</b> lancer ne donne six.",exp:"Exemple 2 du cours. Lois de De Morgan pour une suite : $\\overline{\\bigcup A_n}=\\bigcap\\overline{A_n}$ et $\\overline{\\bigcap A_n}=\\bigcup\\overline{A_n}$ (marquées HP dans le cours, mais d'usage constant)."},
   {topic:"m2_proba_denombrable",mode:"flash",q:"Quand une suite $(A_n)_{n\\in\\N}$ d'évènements est-elle un système complet d'évènements ?",answer:"Quand les $A_n$ sont <b>deux à deux incompatibles</b> ($A_i\\cap A_j=\\emptyset$ pour $i\\ne j$) et <b>recouvrent</b> $\\Omega$ : $\\bigcup_{n\\in\\N}A_n=\\Omega$.",exp:"Au programme de TSI2 ; même définition que pour une famille finie. Exemple : « premier six au $n$-ième lancer » ($n\\ge1$), complété par « jamais de six » ($n=0$)."},
   {topic:"m2_proba_denombrable",mode:"flash",q:"On lance un dé jusqu'à obtenir six ; $S_k$ : « le $k$-ième lancer donne six ». Exprime $A_n$ : « le premier six sort au $n$-ième lancer ».",answer:"$$A_n=\\overline{S_1}\\cap\\dots\\cap\\overline{S_{n-1}}\\cap S_n.$$",exp:"Exemple 3 du cours. « Jamais de six » s'écrit $A_0=\\bigcap_{k\\ge1}\\overline{S_k}$. Les $A_n$ ($n\\in\\N$) forment un système complet : le premier six n'a qu'un rang, ou n'existe pas."},
-  {topic:"m2_proba_denombrable",mode:"flash",q:"Définis une probabilité $P$ sur un univers dénombrable $\\Omega$.",answer:"Une application $P:\\mathcal P(\\Omega)\\to[0,1]$ telle que <b>$P(\\Omega)=1$</b> et, pour toute suite $(A_n)$ d'évènements <b>deux à deux incompatibles</b>, $\\sum P(A_n)$ converge et $$P\\Big(\\bigcup_{n=0}^{+\\infty}A_n\\Big)=\\sum_{n=0}^{+\\infty}P(A_n).$$",exp:"Au programme de TSI2 ; c'est la <b>$\\sigma$-additivité</b>. Les évènements sont toutes les parties de $\\Omega$ : la notion de tribu est hors programme."},
+  {topic:"m2_proba_denombrable",mode:"flash",q:"Définis une probabilité $P$ sur un univers dénombrable $\\Omega$.",answer:"Une application $P:\\mathcal P(\\Omega)\\to[0,1]$ telle que <b>$P(\\Omega)=1$</b> et, pour toute suite $(A_n)$ d'évènements <b>deux à deux incompatibles</b>, $\\sum P(A_n)$ converge et $$P\\Big(\\bigcup_{n=0}^{+\\infty}A_n\\Big)=\\sum_{n=0}^{+\\infty}P(A_n)$$ (<b>$\\sigma$-additivité</b>).",exp:"Au programme de TSI2. La $\\sigma$-additivité étend l'additivité finie $P(A\\cup B)=P(A)+P(B)$ (pour $A\\cap B=\\varnothing$) aux réunions <b>dénombrables</b> d'évènements incompatibles. Les évènements sont toutes les parties de $\\Omega$ : la notion de tribu est hors programme."},
   {topic:"m2_proba_denombrable",mode:"flash",q:"$\\Omega=\\{\\omega_n\\mid n\\in\\N\\}$. À quelle condition sur $(p_n)$ existe-t-il une probabilité $P$ telle que $P(\\{\\omega_n\\})=p_n$ pour tout $n$ ?",answer:"Ssi <b>$p_n\\ge0$</b> pour tout $n$ et <b>$\\sum p_n$ converge, de somme $1$</b>.",exp:"Propriété 4 du cours (caractérisation atomique). $P$ est alors unique et $P(A)=\\sum_{\\omega_n\\in A}p_n$ : une probabilité est fixée par ses valeurs sur les évènements élémentaires."},
   {topic:"m2_proba_denombrable",mode:"flash",q:"Pourquoi n'existe-t-il pas de probabilité uniforme sur $\\N$ ?",answer:"Si $P(\\{n\\})=p$ pour tout $n$, la série $\\sum p$ ne converge que si $p=0$, et sa somme vaut alors $0\\ne1$.",exp:"Remarque du cours : sur un univers dénombrable, les évènements élémentaires ne peuvent pas être équiprobables."},
   {topic:"m2_proba_denombrable",mode:"saisie",q:"Sur $\\N$, on pose $P(\\{n\\})=\\dfrac{1}{2^{n+1}}$. Quelle est la probabilité d'obtenir un entier pair ?",answer:"$\\dfrac23$",accept:["2/3","frac23","dfrac23","0,67","0.67","0,667","0.667","0,666","0.666"],exp:"Exemple 5 du cours. $p_n\\ge0$ et $\\sum_{n\\ge0}\\frac{1}{2^{n+1}}=1$, donc $P$ est bien une probabilité. Puis $$\\begin{aligned}P(\\text{pair})&=\\sum_{k\\ge0}\\frac{1}{2^{2k+1}}\\\\&=\\frac12\\cdot\\frac{1}{1-\\frac14}=\\frac23.\\end{aligned}$$"},
@@ -15899,7 +15886,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 526;
+const APP_BUILD = 527;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
