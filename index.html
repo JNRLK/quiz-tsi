@@ -16080,7 +16080,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 528;
+const APP_BUILD = 529;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -28548,6 +28548,27 @@ const JURY_DATA = [
    text:"Synthèse (chaîne de transmission) : trois erreurs faussent les rapports de transmission et les vitesses : conversion fausse des $\\mathrm{tr\\cdot min^{-1}}$ en $\\mathrm{rad\\cdot s^{-1}}$, confusion entre rayon et diamètre de la poulie, inversion des rapports des réducteurs (d'où des vitesses de moteur très faibles). L'unité du rapport entre vitesse linéaire et vitesse du moteur, $\\mathrm{m\\cdot rad^{-1}}$, est exigée."},
   {concours:'centrale', year:2026, subject:'si', theme:'Méthode & rédaction', type:'citation',
    text:"le jury rappelle que l’indication USI est inacceptable, de même que l’association des unités des éléments de l’expression."},
+  /* ——— Centrale-Supélec TSI 2026 — oral de physique-chimie, oral de physique-chimie-informatique, TP de physique-chimie, TP de sciences industrielles de l'ingénieur — source : https://www.concours-centrale-supelec.fr/sites/default/files/documents/Concours%20Centrale-Sup%C3%A9lec%202026%20-%20rapport%20du%20jury%20sur%20les%20%C3%A9preuves%20de%20la%20fili%C3%A8re%20TSI.pdf ——— */
+  {concours:'centrale', year:2026, subject:'physique', theme:'Thermodynamique', type:'citation',
+   text:"les candidats ne maitrisent pas la différence entre les grandeurs d’état et les énergies échangées."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Ondes', type:'synthese',
+   text:"Synthèse : l'optique est le thème le moins réussi des oraux 2026. Lois de Descartes : toujours un schéma, angles mesurés par rapport à la normale, plan d'incidence défini (en incidence normale, le rayon n'est pas dévié). Interférences à deux ondes : connaître différence de marche, ordre d'interférence et formule de Fresnel. Réseaux (N ondes) : savoir établir la formule des réseaux, qui donne les positions des franges brillantes, bien plus fines qu'à deux ondes."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Méthode & rédaction', type:'citation',
+   text:"mesurer ne veut pas dire appliquer une formule théorique, vérifier expérimentalement la forme d’une loi n’implique pas de chercher à la démontrer."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Électricité & électromagnétisme', type:'citation',
+   text:"Le bouton de configuration automatique des oscilloscopes (« autoset ») est à utiliser avec une grande précaution (pour ne pas dire en dernier recours) car il modifie de nombreux paramètres sans réelle maitrise."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Électricité & électromagnétisme', type:'synthese',
+   text:"Synthèse (TP) : pour un filtre, visualiser à la fois l'entrée et la sortie, afin de vérifier la linéarité (pas de saturation, même fréquence en entrée et en sortie). Sur un diagramme de Bode de passe-bas, la constante de temps se lit plus précisément à l'intersection des asymptotes ou à la fréquence de coupure à $-3$ dB que sur la seule asymptote haute fréquence. Ne pas confondre fréquence et pulsation, ni tension crête et crête-à-crête."},
+  {concours:'centrale', year:2026, subject:'physique', theme:'Chimie', type:'synthese',
+   text:"Synthèse (TP de chimie) : pipette jaugée seulement pour prélever un volume précis, éprouvette graduée pour un volume imprécis ; un bécher ne sert pas à prélever. Burette : la rincer avec la solution titrante et ajuster le zéro sans bulle au bas. Pour une solution par dissolution, exploiter la masse réellement pesée, non la masse visée. Un protocole de titrage justifie le caractère quantitatif de la réaction (constante d'équilibre ou diagramme)."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Statique & dynamique', type:'citation',
+   text:"Une épreuve orale exige la même rigueur scientifique qu’une épreuve écrite : système isolé, bilan exhaustif des actions mécaniques extérieures, théorème utilisé (TRD, TMD ou TEC), direction éventuelle de projection, point de réduction pour le théorème du moment, hypothèses de modélisation, etc."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Asservissement (SLCI)', type:'citation',
+   text:"L’identification de modèles comportementaux doit être mieux maîtrisée (2e ordre ou 1er ordre sous forme canonique) même lorsque le type de modèle n’est pas explicitement donné."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Méthode & rédaction', type:'synthese',
+   text:"Synthèse (TP) : toute comparaison mesure/simulation doit être chiffrée (valeur maximale, valeur finale, dépassement…) ; vérifier l'ordre de grandeur des paramètres identifiés face au système présent sur le poste ; justifier un correcteur par des arguments quantifiés tirés du cahier des charges, sans inventer d'exigences. La synthèse finale (3 min au plus, devant un examinateur qui ne vous a pas suivi) conclut sur les performances obtenues, chiffres à l'appui."},
+  {concours:'centrale', year:2026, subject:'si', theme:'Chaîne de puissance', type:'synthese',
+   text:"Synthèse (TP) : le jury relève une moindre aisance sur les composants et machines électriques. Savoir analyser seul un convertisseur statique simple (formes des tensions et des courants, relations caractéristiques), situer chaque constituant de la chaîne de puissance sur le système réel (alimentation, pré-actionneur, actionneur, effecteur) en s'aidant des diagrammes SysML fournis, et, pour identifier des paramètres électriques en sinusoïdal, utiliser les amplitudes mesurées."},
 ];
 
 const JURY_THEMES_BY_SUBJECT = {
