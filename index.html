@@ -16080,7 +16080,7 @@ const MODE_LABEL = {qcm:'QCM', trou:'À trou', saisie:'Réponse libre', flash:'F
 /* hors-ligne 27/11 : numéro de version de CETTE page, égal à celui du cache du Service Worker. Réécrit par
    deploiement.sh à chaque livraison : ne pas le changer à la main (une seule ligne, motif exact). Il estampille chaque
    écriture de la progression (srsPar) : une page plus ancienne que le dernier écrivain passe en lecture seule. */
-const APP_BUILD = 530;
+const APP_BUILD = 531;
 const STATS_KEY = 'quiztsi_srs_v1';
 
 /* Paramètres de planification.
@@ -26944,6 +26944,39 @@ function edtOuvrirMenu(){
   const btn = document.getElementById('rubriquesBtn');
   if(btn) btn.onclick = edtOuvrirMenu;
   document.addEventListener('keydown', e => { if(e.key === 'Escape') edtFermerMenu(); });
+})();
+
+/* ═══ LIENS DIRECTS DES LIVRES CQFD (29/12/2026) ═══════════════════════════════════════════
+   Les QR codes imprimés ouvrent ?c=<clé de TOPICS> (un chapitre) ou ?r=<rubrique> (demo, ds, jury…).
+   Un livre ne se corrige pas : si une clé change un jour, ajouter l'ancienne dans QR_ALIAS.
+   Chapitre avec fiches → ses fiches de cours ; sinon l'accueil, sur la bonne matière et le bon chapitre.
+   Rien ne s'ouvre par-dessus une séance. L'adresse est nettoyée aussitôt ; la demande reste une minute en
+   sessionStorage, pour survivre au rechargement automatique d'une nouvelle version. */
+const QR_ALIAS = {};
+(function(){
+  const CLE = 'quiztsi_lien';
+  let c = null, r = null;
+  try{
+    const p = new URLSearchParams(location.search); c = p.get('c'); r = p.get('r');
+    if(c || r) sessionStorage.setItem(CLE, JSON.stringify({c, r, t:Date.now()}));
+    else { const m = JSON.parse(sessionStorage.getItem(CLE) || 'null'); if(m && Date.now() - m.t < 60000){ c = m.c; r = m.r; } else sessionStorage.removeItem(CLE); }
+  }catch(e){}
+  if(!c && !r) return;
+  const ouvrir = () => {
+    try{ if(location.search) history.replaceState(history.state, '', location.pathname + location.hash); }catch(e){}
+    if(document.body.classList.contains('aur-focus')) return;
+    if(r){ if(AUR_NAV_BTN[r] && r !== 'admin') aurNavGo(r); return; }
+    c = QR_ALIAS[c] || c;
+    const t = Object.prototype.hasOwnProperty.call(TOPICS, c) ? TOPICS[c] : null; if(!t) return;
+    if((courseIndex()[c] || []).length){
+      window.showCourse();
+      setTimeout(() => {   // après l'entrée d'historique de la rubrique : le retour du téléphone remonte aux chapitres
+        _courseSubject = t.subject; _courseState = {topic:c, i:0}; renderCourseNotions(); aurPushSub({cours:'notions', topic:c});
+      }, 60);
+    } else selTrayGo(c);
+  };
+  const pret = () => setTimeout(ouvrir, 0);
+  if(document.readyState === 'complete') pret(); else window.addEventListener('load', pret, {once:true});
 })();
 
 /* Retour à l'accueil GLOBAL + boutons d'en-tête (🏠 Accueil, 🏅 Classement). */
